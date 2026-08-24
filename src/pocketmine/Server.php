@@ -1488,14 +1488,14 @@ class Server{
 	}
 
 	public function about(){
-	 	$version = implode(",",ProtocolInfo::MINECRAFT_VERSION);
+		$version = implode(",",ProtocolInfo::MINECRAFT_VERSION);
 		$string = "
 		
- _   _    ____    _____   
-| \ | |  / ___|  |_   _|  |   New GenisysTurbo Server (" . $this->getShortGitCommit() . ")
-|  \| | | |  _     | |    |   By XinYueNeko
-| |\  | | |_| |    | |    |   Codname \"" . $this->getCodename() . "\"
-|_| \_|  \____|    |_|    |   Version: $version
+ _   _    ____   _____   
+| \ | |  / ___| |_   _|  |   New GenisysTurbo Server (" . $this->getShortGitCommit() . ")
+|  \| | | |  _    | |    |   By XinYueNeko
+| |\  | | |_| |   | |    |   Codname \"" . $this->getCodename() . "\"
+|_| \_|  \____|   |_|    |   Version: $version
 		";
 		$this->logger->info($string);
 	}
