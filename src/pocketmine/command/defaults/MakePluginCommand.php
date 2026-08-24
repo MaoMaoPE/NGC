@@ -118,7 +118,14 @@ class MakePluginCommand extends VanillaCommand{
 			$list .= $plugin->isEnabled() ? TextFormat::GREEN : TextFormat::RED;
 			$list .= $plugin->getDescription()->getFullName();
 		}
-
+		$les = "
+ _   _    ____    _____ 
+| \ | |  / ___|  |_   _|
+|  \| | | |  _     | |  
+| |\  | | |_| |    | |  
+|_| \_|  \____|    |_|  
+		";
+		$sender->sendMessage($les);
 		$sender->sendMessage(new TranslationContainer("pocketmine.command.plugins.success", [count($plugins), $list]));
 	}
 }
