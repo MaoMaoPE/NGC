@@ -55,6 +55,10 @@ nether:
  #The name of nether's level
  level-name: "nether"
 
+ender:
+ allow-ender: true
+ level-name: "ender"
+
 server:
  #Choose if spawning iron golem is allowed
  allow-iron-golem: false

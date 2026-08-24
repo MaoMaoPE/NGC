@@ -41,7 +41,6 @@ class Installer{
 		"DEFAULT",
 		"FLAT",
 		"NORMAL",
-		"NORMAL2",
 		"HELL", //nether type, in case anyone wants to generate a blue-skies nether, which actually does look pretty awesome
 		"VOID"
 	];
@@ -53,7 +52,7 @@ class Installer{
 	}
 
 	public function run(){
-		echo "[*] GenisysPro set-up wizard\n";
+		echo "[*] GenisysTurbo set-up wizard\n";
 		echo "[*] Please select a language:\n";
 		foreach(InstallerLang::$languages as $short => $native){
 			echo " $native => $short\n";

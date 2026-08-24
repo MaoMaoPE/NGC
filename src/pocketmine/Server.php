@@ -282,6 +282,10 @@ class Server{
 	public $netherEnabled = false;
 	public $netherName = "nether";
 	public $netherLevel = null;
+
+	public $enderEnabled = false;
+	public $enderName = "ender";
+	public $enderLevel = null;
 	public $weatherRandomDurationMin = 6000;
 	public $weatherRandomDurationMax = 12000;
 	public $lightningTime = 200;
@@ -317,7 +321,7 @@ class Server{
 	 * @return string
 	 */
 	public function getName() : string{
-		return "GenisysTubro";
+		return "GenisysTurbo";
 	}
 
 	/**
@@ -404,14 +408,6 @@ class Server{
 	 */
 	public function getApiVersion(){
 		return \pocketmine\API_VERSION;
-	}
-
-
-	/**
-	 * @return string
-	 */
-	public function getiTXApiVersion(){
-		return \pocketmine\GENISYS_API_VERSION;
 	}
 
 	/**
@@ -1495,11 +1491,11 @@ class Server{
 	 	$version = implode(",",ProtocolInfo::MINECRAFT_VERSION);
 		$string = "
 		
- _   _    ____    _____ 
-| \ | |  / ___|  |_   _|    New GenisysTubro Server (" . $this->getShortGitCommit() . ")
-|  \| | | |  _     | |      By XinYueNeko
-| |\  | | |_| |    | |      Codname \"" . $this->getCodename() . "\"
-|_| \_|  \____|    |_|      Version: $version
+ _   _    ____    _____   
+| \ | |  / ___|  |_   _|  |   New GenisysTurbo Server (" . $this->getShortGitCommit() . ")
+|  \| | | |  _     | |    |   By XinYueNeko
+| |\  | | |_| |    | |    |   Codname \"" . $this->getCodename() . "\"
+|_| \_|  \____|    |_|    |   Version: $version
 		";
 		$this->logger->info($string);
 	}
@@ -1516,6 +1512,8 @@ class Server{
 		$this->loadIncompatibleAPI = $this->getAdvancedProperty("developer.load-incompatible-api", true);
 		$this->netherEnabled = $this->getAdvancedProperty("nether.allow-nether", false);
 		$this->netherName = $this->getAdvancedProperty("nether.level-name", "nether");
+		$this->enderEnabled = $this->getAdvancedProperty("ender.allow-ender", false);
+		$this->enderName = $this->getAdvancedProperty("ender.level-name", "ender");
 		$this->weatherRandomDurationMin = $this->getAdvancedProperty("level.weather-random-duration-min", 6000);
 		$this->weatherRandomDurationMax = $this->getAdvancedProperty("level.weather-random-duration-max", 12000);
 		$this->lightningTime = $this->getAdvancedProperty("level.lightning-time", 200);
@@ -1901,13 +1899,19 @@ class Server{
 				return;
 			}
 
-		if($this->netherEnabled){
-			if(!$this->loadLevel($this->netherName)){
-				$this->logger->info("正在生成地狱 ".$this->netherName);
-				$this->generateLevel($this->netherName, time(), Generator::getGenerator("nether"));
+			if($this->netherEnabled){
+				if(!$this->loadLevel($this->netherName)){
+					$this->generateLevel($this->netherName, time(), Generator::getGenerator("nether"));
+				}
+				$this->netherLevel = $this->getLevelByName($this->netherName);
 			}
-			$this->netherLevel = $this->getLevelByName($this->netherName);
-		}
+
+			if ($this->enderEnabled) {
+				if(!$this->loadLevel($this->enderName)){
+					$this->generateLevel($this->enderName, time(), Generator::getGenerator("ender"));
+				}
+				$this->enderLevel = $this->getLevelByName($this->enderName);
+			}
 
 			if($this->getProperty("ticks-per.autosave", 6000) > 0){
 				$this->autoSaveTicks = (int) $this->getProperty("ticks-per.autosave", 6000);
