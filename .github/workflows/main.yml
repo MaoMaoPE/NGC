@@ -8,14 +8,19 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
+            #- name: Setup PHP
+              #uses: shivammathur/setup-php@v2
+              #with:
+                #php-version: '7.0'
+                #extensions: sockets, pthreads, xdebug, curl, yaml, zlib
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
-              with:
-                php-version: '7.0'
-                extensions: sockets, pthreads, xdebug, curl, yaml, zlib
+              run: |
+                  curl.exe -L -o bin.zip https://github.com/GenisysPro/GenisysPro/files/1184876/PHP-7.0.21-WinNT-x64.zip
+                  Expand-Archive -Path bin.zip -DestinationPath . -Force
+                  Remove-Item bin.zip
 
             - name: Run Build
-              run: php -dphar.readonly ci/run.php
+              run: .\bin\php\php.exe -d phar.readonly=0 .\ci\run.php
 
             - name: Rename Phar
               run: mv plugins/GenisysPro/GenisysTubro*.phar plugins/GenisysPro/GenisysTubro.phar
