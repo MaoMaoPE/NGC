@@ -13,7 +13,7 @@ jobs:
               uses: shivammathur/setup-php@v2
               with:
                 php-version: '7.0'
-                tools: phpstan:^0.12
+                tools: phpstan:0.12.99
 
             - name: Run PHPStan
               run: phpstan analyse -l 0 src --no-progress --memory-limit=2G
