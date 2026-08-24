@@ -15,7 +15,7 @@ jobs:
                 extensions: sockets, pthreads, xdebug, curl, yaml, zlib
 
             - name: Run Build
-              run: ./ci/run.sh
+              run: php -dphar.readonly ci/run.php
 
             - name: Rename Phar
               run: mv plugins/GenisysPro/GenisysTubro*.phar plugins/GenisysPro/GenisysTubro.phar
