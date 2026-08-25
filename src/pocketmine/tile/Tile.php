@@ -36,6 +36,7 @@ abstract class Tile extends Position{
 	
 	const BREWING_STAND = "BrewingStand";
 	const CHEST = "Chest";
+	const DAY_LIGHT_DETECTOR = "DayLightDetector";
 	const ENCHANT_TABLE = "EnchantTable";
 	const FLOWER_POT = "FlowerPot";
 	const FURNACE = "Furnace";

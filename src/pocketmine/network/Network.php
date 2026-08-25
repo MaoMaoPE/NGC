@@ -265,7 +265,7 @@ class Network {
 			while($stream->offset < $len){
 				$buf = $stream->getString();
 				$protocol = $p->getProtocol() ?? Info::CURRENT_PROTOCOL;
-				if(($pk = $this->getPacket(ord($buf{0}), $protocol)) !== null){
+				if(($pk = $this->getPacket(ord($buf[0]), $protocol)) !== null){
 					if($pk::NETWORK_ID === Info::BATCH_PACKET){
 						throw new \InvalidStateException("Invalid BatchPacket inside BatchPacket");
 					}
