@@ -202,7 +202,7 @@ class Config{
 				if($async){
 					Server::getInstance()->getScheduler()->scheduleAsyncTask(new FileWriteTask($this->file, $content));
 				}else{
-					file_put_contents($this->file, $content);
+					@file_put_contents($this->file, $content);
 				}
 			}catch(\Throwable $e){
 				$logger = Server::getInstance()->getLogger();
