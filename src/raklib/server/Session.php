@@ -97,6 +97,9 @@ class Session{
 	private $reliableWindow = [];
 	private $lastReliableIndex = -1;
 
+	private $pingAverage = [0.025];
+
+
 	public function __construct(SessionManager $sessionManager, $address, $port){
 		$this->sessionManager = $sessionManager;
 		$this->address = $address;
@@ -527,6 +530,10 @@ class Session{
 				}
 			}
 		}
+	}
+
+	public function getPing(){
+		return round((array_sum($this->pingAverage) / count($this->pingAverage)) * 1000);
 	}
 
 	public function close(){
