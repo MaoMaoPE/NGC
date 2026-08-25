@@ -9,7 +9,7 @@ if exist bin\php\php.exe (
 	set PHP_BINARY=php
 )
 
-if exist GenisysTurbo*.phar (
+if exist Genisys*.phar (
 	set POCKETMINE_FILE=Genisys*.phar
 ) else (
 	if exist PocketMine-MP.phar (
@@ -18,7 +18,7 @@ if exist GenisysTurbo*.phar (
 	    if exist src\pocketmine\PocketMine.php (
 	        set POCKETMINE_FILE=src\pocketmine\PocketMine.php
 		) else (
-			if exist GenisysTurbo.phar (
+			if exist Genisys.phar (
 				set POCKETMINE_FILE=Genisys.phar
 			) else (
 		        echo "[ERROR] Couldn't find a valid Genisys installation."

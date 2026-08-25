@@ -40,11 +40,11 @@ class ExtractPharCommand extends VanillaCommand{
 			file_put_contents($folderPath . str_replace($pharPath, "", $path), file_get_contents($path));
 		}
 		$les = "
- _   _    ____    _____ 
-| \ | |  / ___|  |_   _|
-|  \| | | |  _     | |  
-| |\  | | |_| |    | |  
-|_| \_|  \____|    |_|  
+ _   _    ____    ____ 
+| \ | |  / ___|  / ___|
+|  \| | | |  _  | |    
+| |\  | | |_| | | |___ 
+|_| \_|  \____|  \____|
 		";
 		$sender->sendMessage($les);
 		$sender->sendMessage("Source Phar $args[0] has been created on $folderPath");

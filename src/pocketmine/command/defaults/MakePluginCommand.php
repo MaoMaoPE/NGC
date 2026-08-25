@@ -99,7 +99,7 @@ class MakePluginCommand extends VanillaCommand{
 				continue;
 			}
 			$phar->addFile($file, $path);
-			$sender->sendMessage("[GenisysTubro] Adding $path");
+			$sender->sendMessage("[GenisysPro] Adding $path");
 		}
 
 
@@ -119,11 +119,11 @@ class MakePluginCommand extends VanillaCommand{
 			$list .= $plugin->getDescription()->getFullName();
 		}
 		$les = "
- _   _    ____    _____ 
-| \ | |  / ___|  |_   _|
-|  \| | | |  _     | |  
-| |\  | | |_| |    | |  
-|_| \_|  \____|    |_|  
+ _   _    ____    ____ 
+| \ | |  / ___|  / ___|
+|  \| | | |  _  | |    
+| |\  | | |_| | | |___ 
+|_| \_|  \____|  \____|
 		";
 		$sender->sendMessage($les);
 		$sender->sendMessage(new TranslationContainer("pocketmine.command.plugins.success", [count($plugins), $list]));
