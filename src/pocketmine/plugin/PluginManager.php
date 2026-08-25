@@ -770,7 +770,7 @@ class PluginManager{
 					$type = $param->getType();
 
 					if($type !== null && !$type->isBuiltin()){
-						$class = $type->getName();
+						$class = (string) $type; //$class = $type->getName();
 						if(is_subclass_of($class, Event::class)){
 							$reflection = new \ReflectionClass($class);
 							if(strpos((string) $reflection->getDocComment(), "@deprecated") && $this->server->getProperty("settings.deprecated-verbose", true)){

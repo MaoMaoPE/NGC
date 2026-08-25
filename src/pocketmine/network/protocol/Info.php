@@ -35,7 +35,7 @@ interface Info{
 	 */
 	const CURRENT_PROTOCOL = 107;
 	const ACCEPTED_PROTOCOLS = [100,101,102,105,106,107];
-	const MINECRAFT_VERSION = ["v1.0.0","v1.0.1","v1.0.2","v1.0.5","v1.0.6","v1.0.7"];
+	const MINECRAFT_VERSION = ["v1.0.0","v1.0.3","v1.0.4","v1.0.5","v1.0.6","v1.0.7"];
 	const MINECRAFT_VERSION_NETWORK = "1.0.7";
 
 	const LOGIN_PACKET = 0x01;
