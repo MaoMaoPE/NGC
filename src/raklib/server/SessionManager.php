@@ -73,6 +73,7 @@ class SessionManager{
 	protected $ipSec = [];
 
 	public $portChecking = true;
+	public $serverId;
 
 	public function __construct(RakLibServer $server, UDPServerSocket $socket){
 		$this->server = $server;

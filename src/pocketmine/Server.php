@@ -316,12 +316,13 @@ class Server{
 	public $allowInventoryCheats = false;
 	public $folderpluginloader = true;
 	public $mapEnabled = true;//TODO: 配置文件
+	public $loadIncompatibleAPI;
 
 	/**
 	 * @return string
 	 */
 	public function getName() : string{
-		return "GenisysCore";
+		return "GenisysPro";
 	}
 
 	/**
@@ -1499,7 +1500,7 @@ class Server{
 		";*/
 		$string = "
  _   _    ____    ____   
-| \ | |  / ___|  / ___|  |  New GenisysCore Server (" . $this->getShortGitCommit() . ")
+| \ | |  / ___|  / ___|  |  Neko's Genisys Core Server (" . $this->getShortGitCommit() . ")
 |  \| | | |  _  | |      |  Made by XinYueNeko
 | |\  | | |_| | | |___   |  Codename \"" . $this->getCodename() . "\" PHP Version: " . PHP_VERSION . "
 |_| \_|  \____|  \____|  |  Version: $version
