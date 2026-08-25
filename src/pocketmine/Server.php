@@ -321,7 +321,7 @@ class Server{
 	 * @return string
 	 */
 	public function getName() : string{
-		return "GenisysTurbo";
+		return "GenisysCore";
 	}
 
 	/**
@@ -1489,13 +1489,20 @@ class Server{
 
 	public function about(){
 		$version = implode(",",ProtocolInfo::MINECRAFT_VERSION);
-		$string = "
+		/*$string = "
 		
  _   _    ____   _____   
 | \ | |  / ___| |_   _|  |   New GenisysTurbo Server (" . $this->getShortGitCommit() . ")
 |  \| | | |  _    | |    |   Made by XinYueNeko
 | |\  | | |_| |   | |    |   Codename \"" . $this->getCodename() . "\" PHP Version: " . PHP_VERSION . "
 |_| \_|  \____|   |_|    |   Version: $version
+		";*/
+		$string = "
+ _   _    ____    ____   
+| \ | |  / ___|  / ___|  |  New GenisysCore Server (" . $this->getShortGitCommit() . ")
+|  \| | | |  _  | |      |  Made by XinYueNeko
+| |\  | | |_| | | |___   |  Codename \"" . $this->getCodename() . "\" PHP Version: " . PHP_VERSION . "
+|_| \_|  \____|  \____|  |  Version: $version
 		";
 		$this->logger->info($string);
 	}

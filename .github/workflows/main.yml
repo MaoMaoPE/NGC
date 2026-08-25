@@ -21,12 +21,12 @@ jobs:
               run: sh ./ci/build.sh
 
             - name: Rename phar file
-              run: mv plugins/GenisysPro/GenisysTurbo*.phar plugins/GenisysPro/GenisysTurbo.phar
+              run: mv plugins/GenisysPro/GenisysCore*.phar plugins/GenisysPro/PocketMine-MP.phar
 
             - name: Upload Phar
               uses: actions/upload-artifact@v7
               with:
-                name: GenisysTurbo.phar
-                path: ./plugins/GenisysPro/GenisysTurbo.phar
+                name: 'PocketMine-MP.phar'
+                path: './plugins/GenisysPro/PocketMine-MP.phar'
                 archive: 'false'
                 if-no-files-found: 'error'
