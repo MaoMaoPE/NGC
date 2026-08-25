@@ -1913,7 +1913,8 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 
 		$this->timings->stopTiming();
 
-		//TODO: remove this workaround (broken client MCPE 1.0.0)
+		//TODO: KEPT for backward compatibility: MCPE 1.0.0 - 1.0.4 clients require batched raw text
+		//TODO: 屎山遗留, 删掉这个会导致1.0.0 ~ 1.0.4发消息不会显示
 		if(count($this->messageQueue) > 0){
 			$pk = new TextPacket();
 			$pk->type = TextPacket::TYPE_RAW;

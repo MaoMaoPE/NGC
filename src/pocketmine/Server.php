@@ -1493,8 +1493,8 @@ class Server{
 		
  _   _    ____   _____   
 | \ | |  / ___| |_   _|  |   New GenisysTurbo Server (" . $this->getShortGitCommit() . ")
-|  \| | | |  _    | |    |   By XinYueNeko
-| |\  | | |_| |   | |    |   Codname \"" . $this->getCodename() . "\"
+|  \| | | |  _    | |    |   Made by XinYueNeko
+| |\  | | |_| |   | |    |   Codename \"" . $this->getCodename() . "\" PHP Version: " . PHP_VERSION . "
 |_| \_|  \____|   |_|    |   Version: $version
 		";
 		$this->logger->info($string);
@@ -1846,11 +1846,10 @@ class Server{
 
 			Generator::addGenerator(Flat::class, "flat");
 			Generator::addGenerator(Normal::class, "normal");
-			Generator::addGenerator(Normal2::class, "default");
+			Generator::addGenerator(Normal::class, "default");
 			Generator::addGenerator(Nether::class, "hell");
 			Generator::addGenerator(Nether::class, "nether");
 			Generator::addGenerator(Void::class, "void");
-			Generator::addGenerator(Normal2::class, "normal2");
 
 			foreach((array) $this->getProperty("worlds", []) as $name => $worldSetting){
 				if($this->loadLevel($name) === false){
