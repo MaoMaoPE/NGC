@@ -162,7 +162,7 @@ class SubChunk{
 			}
 		}
 
-		return -1; //highest block not in this subchunk
+		return 0; //highest block not in this subchunk
 	}
 
 	public function getBlockIdColumn(int $x, int $z) : string{

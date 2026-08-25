@@ -765,17 +765,24 @@ class PluginManager{
 				}
 
 				$parameters = $method->getParameters();
-				if(count($parameters) === 1 and $parameters[0]->getClass() instanceof \ReflectionClass and is_subclass_of($parameters[0]->getClass()->getName(), Event::class)){
-					$class = $parameters[0]->getClass()->getName();
-					$reflection = new \ReflectionClass($class);
-					if(strpos((string) $reflection->getDocComment(), "@deprecated") !== false and $this->server->getProperty("settings.deprecated-verbose", true)){
-						$this->server->getLogger()->warning($this->server->getLanguage()->translateString("pocketmine.plugin.deprecatedEvent", [
-							$plugin->getName(),
-							$class,
-							get_class($listener) . "->" . $method->getName() . "()"
-						]));
+				if(count($parameters) === 1){
+					$param = $parameters[0];
+					$type = $param->getType();
+
+					if($type !== null && !$type->isBuiltin()){
+						$class = $type->getName();
+						if(is_subclass_of($class, Event::class)){
+							$reflection = new \ReflectionClass($class);
+							if(strpos((string) $reflection->getDocComment(), "@deprecated") && $this->server->getProperty("settings.deprecated-verbose", true)){
+								$this->server->getLogger()->warning($this->server->getLanguage()->translateString("pocketmine.plugin.deprecatedEvent", [
+									$plugin->getName(),
+									$class,
+									get_class($listener) . "->" . $method->getName() . "()"
+								]));
+							}
+							$this->registerEvent($class, $listener, $priority, new MethodEventExecutor($method->getName()), $plugin, $ignoreCancelled);
+						}
 					}
-					$this->registerEvent($class, $listener, $priority, new MethodEventExecutor($method->getName()), $plugin, $ignoreCancelled);
 				}
 			}
 		}

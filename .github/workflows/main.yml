@@ -3,17 +3,31 @@ name: CI
 on: [push]
 
 jobs:
-    phpstan:
-        name: PHPStan analysis
+    build:
+        name: Build Phar
         runs-on: ubuntu-24.04
+
         steps:
             - uses: actions/checkout@v7
 
             - name: Setup PHP
-              uses: shivammathur/setup-php@v2
-              with:
-                php-version: '7.0'
-                tools: phpstan:0.12.99
+              uses: MaoMaoPE/setup-php-action@3.2.1
 
-            - name: Run PHPStan
-              run: phpstan analyse -l 0 src --no-progress --memory-limit=2G
+              with:
+                install-path: '8.0'
+                php-version: './bin'
+                pm-version-major: '4'
+
+            - name: Run Build
+              run: ./ci/run.sh
+
+            - name: Rename phar file
+              run: mv plugins/GenisysPro/GenisysTurbo*.phar plugins/GenisysPro/GenisysTurbo.phar
+
+            - name: Upload Phar
+              uses: actions/upload-artifact@v7
+              with:
+                name: GenisysTurbo.phar
+                path: ./plugins/GenisysPro/GenisysTurbo.phar
+                archive: 'false'
+                if-no-files-found: 'error'
