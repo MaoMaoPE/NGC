@@ -1,12 +1,19 @@
 <?php
-/**
- * pthreads extension stub file for code completion purposes
+
+/*
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
- * WARNING: Do not include this file
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
  *
- * @author  Lisachenko Alexander <lisachenko.it@gmail.com>, updated by Shoghi Cervantes <shoghicp@gmail.com>
- * @version 3.0.0
- * @link    https://github.com/krakjoe/pthreads/blob/master/examples/stub.php
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  */
 
 /**
