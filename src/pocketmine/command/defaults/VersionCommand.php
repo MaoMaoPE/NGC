@@ -57,26 +57,12 @@ class VersionCommand extends VanillaCommand {
 		}
 
 		if(\count($args) === 0){
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended.title"));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended1", [
-				$sender->getServer()->getName(),
-				$sender->getServer()->getFormattedVersion("-"),
-				$sender->getServer()->getShortGitCommit(),
-				$sender->getServer()->getCodename()
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended2", [
-				phpversion()
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended3", [
-				$sender->getServer()->getApiVersion()
-
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended4", [
-				$sender->getServer()->getVersion()
-			]));
-			$sender->sendMessage(new TranslationContainer("pocketmine.server.info.extended5", [
-				ProtocolInfo::CURRENT_PROTOCOL
-			]));
+			$version = implode(",",ProtocolInfo::MINECRAFT_VERSION);
+			$sender->sendMessage("--------------- Server information --------------");
+			$sender->sendMessage("Neko's Genisys (" . $sender->getServer()->getName() . ") core server (" . $sender->getServer()->getShortGitCommit() . ")");
+			$sender->sendMessage("Made by XinYueNeko");
+			$sender->sendMessage("Codename \"". $sender->getServer()->getCodename() . "\" & PHP Version \"" . PHP_VERSION . "\"");
+			$sender->sendMessage("MCPE Version: " . $version);
 		}else{
 			$pluginName = \implode(" ", $args);
 			$exactPlugin = $sender->getServer()->getPluginManager()->getPlugin($pluginName);
