@@ -6,7 +6,7 @@ use pocketmine\event\entity\EntityDamageByChildEntityEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\EntityDamageEvent;
 use pocketmine\event\entity\ProjectileHitEvent;
-use pocketmine\item\Item;
+use pocketmine\item\Item as ItemItem;
 use pocketmine\item\enchantment\Enchantment;
 use pocketmine\level\Level;
 use pocketmine\level\particle\BubbleParticle;
@@ -68,7 +68,7 @@ class FishingHook extends Projectile {
 		$this->setDataProperty(self::DATA_FLAG_TEMPTED, self::DATA_TYPE_LONG, 0);
 	}
 
-	public function setRod(Item $rod){
+	public function setRod(ItemItem $rod){
 		$this->rod = $rod;
 		$this->checkLure();
 	}
@@ -280,19 +280,19 @@ class FishingHook extends Projectile {
 		$this->close();
 	}
 
-	private function getFishingResult() : Item {
+	private function getFishingResult() : ItemItem {
 		$rand = mt_rand(1, 100);
 		if ($rand <= 85) { # 鱼
-			$fishTypes = [Item::RAW_FISH, Item::RAW_SALMON, Item::CLOWN_FISH, Item::PUFFER_FISH];
-			return Item::get($fishTypes[array_rand($fishTypes)], 0, 1);
+			$fishTypes = [ItemItem::RAW_FISH, ItemItem::RAW_SALMON, ItemItem::CLOWN_FISH, ItemItem::PUFFER_FISH];
+			return ItemItem::get($fishTypes[array_rand($fishTypes)], 0, 1);
 		} elseif ($rand <= 95) { # 宝藏
-			$treasures = [Item::BOW, Item::ENCHANTED_BOOK, Item::NAMETAG, Item::SADDLE];
-			$item = Item::get($treasures[array_rand($treasures)]);
-			if ($item->getId() === Item::BOW) {
+			$treasures = [ItemItem::BOW, ItemItem::ENCHANTED_BOOK, ItemItem::NAMETAG, ItemItem::SADDLE];
+			$item = ItemItem::get($treasures[array_rand($treasures)]);
+			if ($item->getId() === ItemItem::BOW) {
 				$item->addEnchantment(Enchantment::getEnchantment(Enchantment::TYPE_BOW_POWER)->setLevel(mt_rand(1, 3)));
 			}
-			if ($item->getId() === Item::ENCHANTED_BOOK) { # 随机附魔书
-				$item = Item::get(Item::BOOK);
+			if ($item->getId() === ItemItem::ENCHANTED_BOOK) { # 随机附魔书
+				$item = ItemItem::get(ItemItem::BOOK);
 				$ench = Enchantment::getEnchantment(mt_rand(0, 24));
 				if ($ench !== null) {
 					$item->addEnchantment($ench->setLevel(mt_rand(1, mt_rand(1,5))));
@@ -300,8 +300,8 @@ class FishingHook extends Projectile {
 			}
 			return $item;
 		} else { # 垃圾
-			$junks = [Item::LILY_PAD, Item::BOWL, Item::LEATHER_BOOTS, Item::ROTTEN_FLESH, Item::STRING, Item::BONE];
-			return Item::get($junks[array_rand($junks)], 0, 1);
+			$junks = [ItemItem::LILY_PAD, ItemItem::BOWL, ItemItem::LEATHER_BOOTS, ItemItem::ROTTEN_FLESH, ItemItem::STRING, ItemItem::BONE];
+			return ItemItem::get($junks[array_rand($junks)], 0, 1);
 		}
 	}
 
