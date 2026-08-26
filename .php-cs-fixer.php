@@ -2,7 +2,6 @@
 
 $finder = PhpCsFixer\Finder::create()
 	->in(__DIR__ . '/src');
-	//->notName('PocketMine.php');
 
 return (new PhpCsFixer\Config())
 	->setRiskyAllowed(true)

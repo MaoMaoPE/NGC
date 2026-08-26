@@ -31,3 +31,6 @@ Desktop.ini
 /docs/build/
 !/docs/requirements.txt
 .project
+
+# PHP-CS-Fixer
+*.cache
