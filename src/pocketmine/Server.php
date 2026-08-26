@@ -317,6 +317,7 @@ class Server{
 	public $folderpluginloader = true;
 	public $mapEnabled = true;//TODO: 配置文件
 	public $loadIncompatibleAPI;
+	public $expCache;
 
 	/**
 	 * @return string
