@@ -1,0 +1,20 @@
+name: phpstan
+
+on: [push]
+
+jobs:
+    phpstan:
+        name: PHPStan analysis
+        runs-on: ubuntu-24.04
+
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Setup PHP
+              uses: shivammathur/setup-php@v2
+              with:
+                php-version: 8.0
+                tools: phpstan:2.2.9
+
+            - name: Run PHPStan
+              run: phpstan analyse --memory-limit=1G

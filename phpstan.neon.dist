@@ -3,6 +3,7 @@ parameters:
     scanFiles:
         - src/pocketmine/PocketMine.php
     paths:
+    	- ci
         - src
     stubFiles:
         - src/spl/stubs/leveldb.php
