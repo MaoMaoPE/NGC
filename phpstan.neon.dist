@@ -1,12 +1,10 @@
 parameters:
-    level: 0
-    scanFiles:
-        - src/pocketmine/PocketMine.php
-    paths:
-    	- ci
-        - src
-    stubFiles:
-        - src/spl/stubs/leveldb.php
-        - src/spl/stubs/pthreads.php
-        - src/spl/stubs/weakref.php
-        - src/spl/stubs/yaml.php
+  level: 0
+  paths:
+    - ci/phpstan
+    - src
+  stubFiles:
+    - src/spl/stubs/leveldb.php
+    - src/spl/stubs/pthreads.php
+    - src/spl/stubs/weakref.php
+    - src/spl/stubs/yaml.php

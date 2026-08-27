@@ -17,4 +17,4 @@ jobs:
                 tools: phpstan:2.2.9
 
             - name: Run PHPStan
-              run: phpstan analyse --memory-limit=1G
+              run: phpstan analyse --configuration=phpstan.neon.dist --memory-limit=1G
