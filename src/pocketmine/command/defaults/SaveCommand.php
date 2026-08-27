@@ -29,7 +29,8 @@ class SaveCommand extends VanillaCommand{
 		parent::__construct(
 			$name,
 			"%pocketmine.command.save.description",
-			"%pocketmine.command.save.usage"
+			"%pocketmine.command.save.usage",
+			['save']
 		);
 		$this->setPermission("pocketmine.command.save.perform");
 	}
