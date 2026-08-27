@@ -43,13 +43,14 @@ class Installer{
 	];
 
 	private $defaultLang;
+	private $lang;
 
 	public function __construct(){
 
 	}
 
 	public function run(){
-		echo "[*] GenisysTurbo set-up wizard\n";
+		echo "[*] GenisysPro set-up wizard\n";
 		echo "[*] Please select a language:\n";
 		foreach(InstallerLang::$languages as $short => $native){
 			echo " $native => $short\n";

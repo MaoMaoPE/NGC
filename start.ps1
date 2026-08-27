@@ -29,6 +29,7 @@ if(Test-Path "Genisys*.phar"){
 }
 
 function StartServer{
+	chcp 65001
 	$command = $binary + " " + $file + " --enable-ansi"
 	iex $command
 }
