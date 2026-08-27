@@ -489,6 +489,12 @@ class Session{
 					$packet->decode();
 					foreach($packet->packets as $seq){
 						if(isset($this->recoveryQueue[$seq])){
+							$this->pingAverage[] = microtime(true) - $this->recoveryQueue[$seq]->sendTime;
+
+							if(count($this->pingAverage) > 80){
+								array_shift($this->pingAverage);
+							}
+
 							foreach($this->recoveryQueue[$seq]->packets as $pk){
 								if($pk instanceof EncapsulatedPacket and $pk->needACK and $pk->messageIndex !== null){
 									unset($this->needACK[$pk->identifierACK][$pk->messageIndex]);
