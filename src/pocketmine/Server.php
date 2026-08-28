@@ -1,20 +1,26 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  _____            _               _____           
+ * / ____|          (_)             |  __ \          
+ *| |  __  ___ _ __  _ ___ _   _ ___| |__) | __ ___  
+ *| | |_ |/ _ \ '_ \| / __| | | / __|  ___/ '__/ _ \ 
+ *| |__| |  __/ | | | \__ \ |_| \__ \ |   | | | (_) |
+ * \_____|\___|_| |_|_|___/\__, |___/_|   |_|  \___/ 
+ *                         __/ |                    
+ *                        |___/                     
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
+ * @author GenisysPro
+ * @link https://github.com/GenisysPro/GenisysPro
+ *
+ *
+*/
 
 namespace pocketmine;
 
@@ -30,6 +36,7 @@ use pocketmine\entity\Entity;
 use pocketmine\event\HandlerList;
 use pocketmine\event\level\LevelInitEvent;
 use pocketmine\event\level\LevelLoadEvent;
+use pocketmine\event\player\PlayerAddOpEvent;
 use pocketmine\event\server\QueryRegenerateEvent;
 use pocketmine\event\server\ServerCommandEvent;
 use pocketmine\event\Timings;
@@ -48,6 +55,7 @@ use pocketmine\level\format\io\region\Anvil;
 use pocketmine\level\format\io\region\McRegion;
 use pocketmine\level\format\io\region\PMAnvil;
 use pocketmine\level\generator\biome\Biome;
+use pocketmine\level\generator\ender\Ender;
 use pocketmine\level\generator\Flat;
 use pocketmine\level\generator\Generator;
 use pocketmine\level\generator\hell\Nether;
@@ -73,9 +81,8 @@ use pocketmine\network\CompressBatchedTask;
 use pocketmine\network\Network;
 use pocketmine\network\protocol\BatchPacket;
 use pocketmine\network\protocol\DataPacket;
-use pocketmine\network\protocol\Info;
 use pocketmine\network\protocol\Info as ProtocolInfo;
-use pocketmine\network\protocol\Info102;
+use pocketmine\network\protocol\Info100;
 use pocketmine\network\protocol\PlayerListPacket;
 use pocketmine\network\query\QueryHandler;
 use pocketmine\network\RakLibInterface;
@@ -275,10 +282,6 @@ class Server{
 	public $netherEnabled = false;
 	public $netherName = "nether";
 	public $netherLevel = null;
-
-	public $enderEnabled = false;
-	public $enderName = "ender";
-	public $enderLevel = null;
 	public $weatherRandomDurationMin = 6000;
 	public $weatherRandomDurationMax = 12000;
 	public $lightningTime = 200;
@@ -309,14 +312,20 @@ class Server{
 	public $allowInventoryCheats = false;
 	public $folderpluginloader = true;
 	public $mapEnabled = true;//TODO: 配置文件
+
+	public $enderEnabled = true;
+	public $enderName = "ender";
+	public $enderLevel = null;
+
 	public $loadIncompatibleAPI;
+
 	public $expCache;
 
 	/**
 	 * @return string
 	 */
 	public function getName() : string{
-		return "GenisysPro";
+		return \pocketmine\NAME;
 	}
 
 	/**
@@ -815,7 +824,7 @@ class Server{
 			if(file_exists($path . "$name.dat")){
 				try{
 					$nbt = new NBT(NBT::BIG_ENDIAN);
-					$nbt->readCompressed(@file_get_contents($path . "$name.dat"));
+					$nbt->readCompressed(file_get_contents($path . "$name.dat"));
 
 					return $nbt->getData();
 				}catch(\Throwable $e){ //zlib decode error / corrupt data
@@ -1506,7 +1515,7 @@ class Server{
 		$this->loadIncompatibleAPI = $this->getAdvancedProperty("developer.load-incompatible-api", true);
 		$this->netherEnabled = $this->getAdvancedProperty("nether.allow-nether", false);
 		$this->netherName = $this->getAdvancedProperty("nether.level-name", "nether");
-		$this->enderEnabled = $this->getAdvancedProperty("ender.allow-ender", false);
+		$this->enderEnabled = $this->getAdvancedProperty("ender.allow-ender", true);
 		$this->enderName = $this->getAdvancedProperty("ender.level-name", "ender");
 		$this->weatherRandomDurationMin = $this->getAdvancedProperty("level.weather-random-duration-min", 6000);
 		$this->weatherRandomDurationMax = $this->getAdvancedProperty("level.weather-random-duration-max", 12000);
@@ -1625,7 +1634,7 @@ class Server{
 
 			$this->logger->info("Loading properties and configuration...");
 			if(!file_exists($this->dataPath . "pocketmine.yml")){
-				$content = @file_get_contents($this->filePath . "src/pocketmine/resources/pocketmine.yml");
+				$content = file_get_contents($this->filePath . "src/pocketmine/resources/pocketmine.yml");
 				@file_put_contents($this->dataPath . "pocketmine.yml", $content);
 			}
 			$this->config = new Config($configPath = $this->dataPath . "pocketmine.yml", Config::YAML, []);
@@ -1640,16 +1649,16 @@ class Server{
 				}
 			}
 			if($defaultLang != "unknown" and $nowLang != $defaultLang){
-				@file_put_contents($configPath, str_replace('language: "' . $nowLang . '"', 'language: "' . $defaultLang . '"', @file_get_contents($configPath)));
+				@file_put_contents($configPath, str_replace('language: "' . $nowLang . '"', 'language: "' . $defaultLang . '"', file_get_contents($configPath)));
 				$this->config->reload();
 				unset($this->propertyCache["settings.language"]);
 			}
 
 			$lang = $this->getProperty("settings.language", BaseLang::FALLBACK_LANGUAGE);
 			if(file_exists($this->filePath . "src/pocketmine/resources/genisys_$lang.yml")){
-				$content = @file_get_contents($file = $this->filePath . "src/pocketmine/resources/genisys_$lang.yml");
+				$content = file_get_contents($file = $this->filePath . "src/pocketmine/resources/genisys_$lang.yml");
 			}else{
-				$content = @file_get_contents($file = $this->filePath . "src/pocketmine/resources/genisys_eng.yml");
+				$content = file_get_contents($file = $this->filePath . "src/pocketmine/resources/genisys_eng.yml");
 			}
 
 			if(!file_exists($this->dataPath . "genisys.yml")){
@@ -1840,10 +1849,12 @@ class Server{
 
 			Generator::addGenerator(Flat::class, "flat");
 			Generator::addGenerator(Normal::class, "normal");
-			Generator::addGenerator(Normal::class, "default");
+			Generator::addGenerator(Normal2::class, "default");
 			Generator::addGenerator(Nether::class, "hell");
 			Generator::addGenerator(Nether::class, "nether");
+			Generator::addGenerator(Ender::class, "ender");
 			Generator::addGenerator(VoidGenerator::class, "void");
+			Generator::addGenerator(Normal2::class, "normal2");
 
 			foreach((array) $this->getProperty("worlds", []) as $name => $worldSetting){
 				if($this->loadLevel($name) === false){
@@ -1898,9 +1909,8 @@ class Server{
 				}
 				$this->netherLevel = $this->getLevelByName($this->netherName);
 			}
-
 			if ($this->enderEnabled) {
-				if(!$this->loadLevel($this->enderName)){
+				if (!$this->loadLevel($this->enderName)){
 					$this->generateLevel($this->enderName, time(), Generator::getGenerator("ender"));
 				}
 				$this->enderLevel = $this->getLevelByName($this->enderName);
@@ -2029,30 +2039,30 @@ class Server{
 	 * @param Player[]   $players
 	 * @param DataPacket $packet
 	 */
-	public function broadcastPacket(array $players, DataPacket $packet){
-		$protocol = null;
-		foreach($players as $p){
-			if($p->isConnected()){
-				$protocol = $p->getProtocol();
-				break;
-			}
-		}
+    public function broadcastPacket(array $players, DataPacket $packet){
+        $protocol = null;
+        foreach($players as $p){
+            if($p->isConnected()){
+                $protocol = $p->getProtocol();
+                break;
+            }
+        }
 
-		$packet->encode($protocol ?? ProtocolInfo::CURRENT_PROTOCOL);
-		$packet->isEncoded = true;
+        $packet->encode($protocol ?? ProtocolInfo::CURRENT_PROTOCOL);
+        $packet->isEncoded = true;
 
-		if(Network::$BATCH_THRESHOLD >= 0 and strlen($packet->buffer) >= Network::$BATCH_THRESHOLD){
-			$this->batchPackets($players, [$packet->buffer], false);
-			return;
-		}
+        if(Network::$BATCH_THRESHOLD >= 0 and strlen($packet->buffer) >= Network::$BATCH_THRESHOLD){
+            $this->batchPackets($players, [$packet->buffer], false);
+            return;
+        }
 
-		foreach($players as $player){
-			$player->dataPacket($packet);
-		}
-		if(isset($packet->__encapsulatedPacket)){
-			unset($packet->__encapsulatedPacket);
-		}
-	}
+        foreach($players as $player){
+            $player->dataPacket($packet);
+        }
+        if(isset($packet->__encapsulatedPacket)){
+            unset($packet->__encapsulatedPacket);
+        }
+    }
 
 	/**
 	 * Broadcasts a list of packets in a batch to a list of players
@@ -2061,58 +2071,67 @@ class Server{
 	 * @param DataPacket[]|string $packets
 	 * @param bool                $forceSync
 	 */
-	public function batchPackets(array $players, array $packets, $forceSync = false){
-		Timings::$playerNetworkTimer->startTiming();
+    public function batchPackets(array $players, array $packets, $forceSync = false){
+        Timings::$playerNetworkTimer->startTiming();
 
-		$targets = [];
-		$protocol = null;
-		foreach($players as $p){
-			if($p->isConnected()){
-				$targets[] = $this->identifiers[spl_object_hash($p)];
-				if($protocol === null){
-					$protocol = $p->getProtocol();
-				}
-			}
-		}
+        $targets = [];
+        $protocol = null;
+        foreach($players as $p){
+            if($p->isConnected()){
+                $targets[] = $this->identifiers[spl_object_hash($p)];
+                if($protocol === null){
+                    $protocol = $p->getProtocol();
+                }
+            }
+        }
 
-		$str = "";
-		foreach($packets as $p){
-			if($p instanceof DataPacket){
-				if(!$p->isEncoded){
-					$p->encode($protocol);
-				}
-				$str .= Binary::writeUnsignedVarInt(strlen($p->buffer)) . $p->buffer;
-			}else{
-				$str .= Binary::writeUnsignedVarInt(strlen($p)) . $p;
-			}
-		}
+        $str = "";
+        foreach($packets as $p){
+            if($p instanceof DataPacket){
+                if(!$p->isEncoded){
+                    $p->encode($protocol);
+                }
+                $str .= Binary::writeUnsignedVarInt(strlen($p->buffer)) . $p->buffer;
+            }else{
+                $str .= Binary::writeUnsignedVarInt(strlen($p)) . $p;
+            }
+        }
 
-		if(!$forceSync and $this->networkCompressionAsync){
-			$task = new CompressBatchedTask($str, $targets, $this->networkCompressionLevel);
-			$this->getScheduler()->scheduleAsyncTask($task);
-		}else{
-			$this->broadcastPacketsCallback(
-				zlib_encode($str, ZLIB_ENCODING_DEFLATE, $this->networkCompressionLevel),
-				$targets,
-				$protocol
-			);
-		}
+        if(!$forceSync and $this->networkCompressionAsync){
+            $task = new CompressBatchedTask($str, $targets, $this->networkCompressionLevel);
+            $this->getScheduler()->scheduleAsyncTask($task);
+        }else{
+            $this->broadcastPacketsCallback(
+                zlib_encode($str, ZLIB_ENCODING_DEFLATE, $this->networkCompressionLevel),
+                $targets,
+                $protocol
+            );
+        }
 
-		Timings::$playerNetworkTimer->stopTiming();
-	}
+        Timings::$playerNetworkTimer->stopTiming();
+    }
 
-	public function broadcastPacketsCallback($data, array $identifiers){
-		foreach($identifiers as $i){
-			if(isset($this->players[$i])){
-				$playerProtocol = $this->players[$i]->getProtocol();
-				$pk = new BatchPacket();
-				$pk->payload = $data;
-				$pk->encode($playerProtocol);
-				$pk->isEncoded = true;
-				$this->players[$i]->dataPacket($pk);
-			}
-		}
-	}
+    public function broadcastPacketsCallback($data, array $identifiers, $protocol = null){
+        if($protocol === null){
+            foreach($identifiers as $i){
+                if(isset($this->players[$i])){
+                    $protocol = $this->players[$i]->getProtocol();
+                    break;
+                }
+            }
+        }
+
+        $pk = new BatchPacket();
+        $pk->payload = $data;
+        $pk->encode($protocol);
+        $pk->isEncoded = true;
+
+        foreach($identifiers as $i){
+            if(isset($this->players[$i])){
+                $this->players[$i]->dataPacket($pk);
+            }
+        }
+    }
 
 
 	/**
@@ -2478,10 +2497,11 @@ class Server{
 
 		$this->sendFullPlayerListData($player);
 		$protocol = $player->getProtocol();
-		if (in_array($protocol, Info102::ACCEPTED_PROTOCOLS))
-			$protocol = Info102::CURRENT_PROTOCOL;
-		else
-			$protocol = Info::CURRENT_PROTOCOL;
+		if (in_array($protocol, Info100::ACCEPTED_PROTOCOLS)) {
+		    $protocol = Info100::CURRENT_PROTOCOL;
+		} else {
+		    $protocol = ProtocolInfo::CURRENT_PROTOCOL;
+		}
 		$player->dataPacket($this->craftingManager->getCraftingDataPacket($protocol));
 	}
 

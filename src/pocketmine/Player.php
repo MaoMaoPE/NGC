@@ -1,20 +1,26 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  _____            _               _____           
+ * / ____|          (_)             |  __ \          
+ *| |  __  ___ _ __  _ ___ _   _ ___| |__) | __ ___  
+ *| | |_ |/ _ \ '_ \| / __| | | / __|  ___/ '__/ _ \ 
+ *| |__| |  __/ | | | \__ \ |_| \__ \ |   | | | (_) |
+ * \_____|\___|_| |_|_|___/\__, |___/_|   |_|  \___/ 
+ *                         __/ |                    
+ *                        |___/                     
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
+ * @author GenisysPro
+ * @link https://github.com/GenisysPro/GenisysPro
+ *
+ *
+*/
 
 namespace pocketmine;
 
@@ -288,15 +294,14 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 	/** @var int */
 	protected $lastEnderPearlUse = 0;
 
+	/** @var string|int */ 
 	protected $ping = 0;
-
-	public function getPing(){
-		return $this->ping;
-	}
-
-	public function setPing($ping){
-		$this->ping = $ping;
-	}
+		public function getPing(){
+			return $this->ping;
+		}
+		public function setPing($ping){
+			$this->ping = $ping;
+		}
 
 	public function linkHookToPlayer(FishingHook $entity){
 		if($entity->isAlive()){
@@ -1907,8 +1912,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 
 		$this->timings->stopTiming();
 
-		//TODO: KEPT for backward compatibility: MCPE 1.0.0 - 1.0.4 clients require batched raw text
-		//TODO: 屎山遗留, 删掉这个会导致1.0.0 ~ 1.0.4发消息不会显示
+		//TODO: remove this workaround (broken client MCPE 1.0.0)
 		if(count($this->messageQueue) > 0){
 			$pk = new TextPacket();
 			$pk->type = TextPacket::TYPE_RAW;
@@ -3628,7 +3632,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 	 */
 	public function removeTitles(){
 		$pk = new SetTitlePacket();
-		$pk->type = SetTitlePacket::TYPE_CLEAR;
+		$pk->type = SetTitlePacket::TYPE_CLEAR_TITLE;
 		$this->dataPacket($pk);
 	}
 

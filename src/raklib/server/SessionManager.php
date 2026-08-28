@@ -1,19 +1,16 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ * RakLib network library
+ *
+ *
+ * This project is not affiliated with Jenkins Software LLC nor RakNet.
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
  */
 
 namespace raklib\server;
@@ -221,6 +218,13 @@ class SessionManager{
 		$this->server->pushThreadToMainPacket($buffer);
 	}
 
+	protected function streamPing(Session $session){
+		$identifier = $session->getAddress() .":". $session->getPort();
+		$ping = $session->getPing();
+		$buffer = chr(RakLib::PACKET_PING) . chr(strlen($identifier)) . $identifier . chr(strlen($ping)) . $ping;
+		$this->server->pushThreadToMainPacket($buffer);
+	}
+
 	protected function streamClose($identifier, $reason){
 		$buffer = chr(RakLib::PACKET_CLOSE_SESSION) . chr(strlen($identifier)) . $identifier . chr(strlen($reason)) . $reason;
 		$this->server->pushThreadToMainPacket($buffer);
@@ -247,14 +251,6 @@ class SessionManager{
 		$this->server->pushThreadToMainPacket($buffer);
 	}
 
-	protected function streamPing(Session $session){
-		$identifier = $session->getAddress() . ":" . $session->getPort();
-		$ping = $session->getPing();
-
-		$buffer = chr(RakLib::PACKET_PING) . chr(strlen($identifier)) . $identifier . chr(strlen($ping)) . $ping;
-		$this->server->pushThreadToMainPacket($buffer);
-	}
-
 	private function checkSessions(){
 		if(count($this->sessions) > 4096){
 			foreach($this->sessions as $i => $s){
@@ -269,8 +265,7 @@ class SessionManager{
 	}
 
 	public function receiveStream(){
-		$packet = $this->server->readMainToThreadPacket();
-		if($packet != null && strlen($packet) > 0){
+		if(strlen($packet = $this->server->readMainToThreadPacket()) > 0){
 			$id = ord($packet[0]);
 			$offset = 1;
 			if($id === RakLib::PACKET_ENCAPSULATED){

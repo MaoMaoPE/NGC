@@ -1,21 +1,22 @@
 <?php
-
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  ____            _        _   __  __ _                  __  __ ____
+ * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
+ * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
+ * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
+ * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
-
+ * @author PocketMine Team
+ * @link http://www.pocketmine.net/
+ *
+ *
+*/
 namespace pocketmine\inventory;
 
 use pocketmine\event\Timings;
@@ -23,7 +24,7 @@ use pocketmine\item\Item;
 use pocketmine\item\Potion;
 use pocketmine\network\protocol\CraftingDataPacket;
 use pocketmine\network\protocol\Info;
-use pocketmine\network\protocol\Info102;
+use pocketmine\network\protocol\Info100;
 use pocketmine\Server;
 use pocketmine\utils\Config;
 use pocketmine\utils\MainLogger;
@@ -91,11 +92,13 @@ class CraftingManager{
 		}
 
 		$this->buildCraftingDataCache(Info::CURRENT_PROTOCOL);
-		$this->buildCraftingDataCache(Info102::CURRENT_PROTOCOL);
+		$this->buildCraftingDataCache(Info100::CURRENT_PROTOCOL);
 	}
 
 	/**
 	 * Rebuilds the cached CraftingDataPacket.
+	 *
+	 * @param int $protocol
 	 */
 	public function buildCraftingDataCache($protocol){
 		Timings::$craftingDataCacheRebuildTimer->startTiming();
@@ -124,10 +127,12 @@ class CraftingManager{
 	/**
 	 * Returns a CraftingDataPacket for sending to players. Rebuilds the cache if it is outdated.
 	 *
+	 * @param int $protocol
+	 *
 	 * @return CraftingDataPacket
 	 */
 	public function getCraftingDataPacket($protocol) : CraftingDataPacket{
-		if($this->craftingDataCache === null){
+		if($this->craftingDataCache[$protocol] === null){
 			$this->buildCraftingDataCache($protocol);
 		}
 

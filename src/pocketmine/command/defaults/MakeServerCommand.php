@@ -1,20 +1,26 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  _____            _               _____           
+ * / ____|          (_)             |  __ \          
+ *| |  __  ___ _ __  _ ___ _   _ ___| |__) | __ ___  
+ *| | |_ |/ _ \ '_ \| / __| | | / __|  ___/ '__/ _ \ 
+ *| |__| |  __/ | | | \__ \ |_| \__ \ |   | | | (_) |
+ * \_____|\___|_| |_|_|___/\__, |___/_|   |_|  \___/ 
+ *                         __/ |                    
+ *                        |___/                     
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
+ * @author GenisysPro
+ * @link https://github.com/GenisysPro/GenisysPro
+ *
+ *
+*/
 
 namespace pocketmine\command\defaults;
 
@@ -80,16 +86,8 @@ class MakeServerCommand extends VanillaCommand{
 			$phar->addFile($file, $path);
 			$sender->sendMessage("[GenisysPro] Adding $path");
 		}
-		$phar->compressFiles(\Phar::GZ);
+		$phar->compressFiles($phar::GZ);
 		$phar->stopBuffering();
-		$les = "
- _   _    ____    ____ 
-| \ | |  / ___|  / ___|
-|  \| | | |  _  | |    
-| |\  | | |_| | | |___ 
-|_| \_|  \____|  \____|
-		";
-		$sender->sendMessage($les);
 		$sender->sendMessage($server->getName() . " " . $server->getPocketMineVersion() . " Phar file has been created on ".$pharPath);
 
 		return true;

@@ -1,22 +1,52 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ * RakLib network library
+ *
+ *
+ * This project is not affiliated with Jenkins Software LLC nor RakNet.
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
  */
 
 namespace raklib;
+
+
+//Dependencies check
+$errors = 0;
+if(version_compare("7.0", PHP_VERSION) > 0){
+	echo "[CRITICAL] Use PHP >= 7.0" . PHP_EOL;
+	++$errors;
+}
+
+if(!extension_loaded("sockets")){
+	echo "[CRITICAL] Unable to find the Socket extension." . PHP_EOL;
+	++$errors;
+}
+
+if(!extension_loaded("pthreads")){
+	echo "[CRITICAL] Unable to find the pthreads extension." . PHP_EOL;
+	++$errors;
+}else{
+	$pthreads_version = phpversion("pthreads");
+	if(substr_count($pthreads_version, ".") < 2){
+		$pthreads_version = "0.$pthreads_version";
+	}
+
+	if(version_compare($pthreads_version, "3.0.0") < 0){
+		echo "[CRITICAL] pthreads >= 3.0.0 is required, while you have $pthreads_version.";
+		++$errors;
+	}
+}
+
+if($errors > 0){
+	exit(1); //Exit with error
+}
+unset($errors);
 
 abstract class RakLib{
 	const VERSION = "0.8.0";

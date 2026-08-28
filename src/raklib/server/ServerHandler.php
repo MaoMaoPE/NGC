@@ -1,19 +1,16 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ * RakLib network library
+ *
+ *
+ * This project is not affiliated with Jenkins Software LLC nor RakNet.
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
  */
 
 namespace raklib\server;
@@ -90,8 +87,7 @@ class ServerHandler{
 	 * @return bool
 	 */
 	public function handlePacket(){
-		$packet = $this->server->readThreadToMainPacket();
-		if($packet != null && strlen($packet) > 0){
+		if(strlen($packet = $this->server->readThreadToMainPacket()) > 0){
 			$id = ord($packet[0]);
 			$offset = 1;
 			if($id === RakLib::PACKET_ENCAPSULATED){
@@ -133,7 +129,7 @@ class ServerHandler{
 				$len = ord($packet[$offset++]);
 				$reason = substr($packet, $offset, $len);
 				$this->instance->closeSession($identifier, $reason);
-			}elseif($id === RakLib::PACKET_PING) {
+			}elseif($id === RakLib::PACKET_PING){
 				$len = ord($packet[$offset++]);
 				$identifier = substr($packet, $offset, $len);
 				$offset += $len;

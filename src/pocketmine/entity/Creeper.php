@@ -1,30 +1,41 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  _____   _____   __   _   _   _____  __    __  _____
+ * /  ___| | ____| |  \ | | | | /  ___/ \ \  / / /  ___/
+ * | |     | |__   |   \| | | | | |___   \ \/ /  | |___
+ * | |  _  |  __|  | |\   | | | \___  \   \  /   \___  \
+ * | |_| | | |___  | | \  | | |  ___| |   / /     ___| |
+ * \_____/ |_____| |_|  \_| |_| /_____/  /_/     /_____/
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
+ * @author iTX Technologies
+ * @link https://itxtech.org
+ *
  */
+
 
 namespace pocketmine\entity;
 
+use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\event\entity\CreeperPowerEvent;
+use pocketmine\item\enchantment\Enchantment;
+use pocketmine\item\Item as ItemItem;
 use pocketmine\nbt\tag\ByteTag;
 use pocketmine\network\protocol\AddEntityPacket;
 use pocketmine\Player;
 
 class Creeper extends Monster{
 	const NETWORK_ID = 33;
+
+	public $width = 0.6;
+	public $length = 0.6;
+	public $height = 1.70;
 
 	const DATA_SWELL = 19;
 	const DATA_SWELL_OLD = 20;
@@ -37,6 +48,7 @@ class Creeper extends Monster{
 	}
 
 	public function initEntity(){
+		$this->setMaxHealth(20);
 		parent::initEntity();
 
 		if(!isset($this->namedtag->powered)){
@@ -79,5 +91,26 @@ class Creeper extends Monster{
 		$player->dataPacket($pk);
 
 		parent::spawnTo($player);
+	}
+
+	/**
+	 * 掉落物
+	 * @return array
+	 */
+	public function getDrops()
+	{
+		$cause = $this->lastDamageCause;
+		$drops = [];
+		if ($cause instanceof EntityDamageByEntityEvent){
+			$damager = $cause->getDamager();
+			if ($damager instanceof Player){
+				$lootingL = $damager->getItemInHand()->getEnchantment(Enchantment::TYPE_WEAPON_LOOTING);
+				$drops = [ItemItem::get(ItemItem::GUNPOWDER, 0, mt_rand(0, 2 + $lootingL))];
+
+				return $drops;
+			}
+		}
+
+		return [];
 	}
 }

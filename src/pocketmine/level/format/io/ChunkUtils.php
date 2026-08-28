@@ -21,22 +21,6 @@
 
 declare(strict_types = 1);
 
-/*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
-
 namespace pocketmine\level\format\io;
 
 class ChunkUtils{
@@ -91,7 +75,7 @@ class ChunkUtils{
 						}else{
 							$i1 = ord($array[$j]);
 							$i2 = ord($array[$j80]);
-							$result[$i] = chr(($i2 << 4) | ($i1 & 0x0f));
+							$result[$i]        = chr(($i2 << 4) | ($i1 & 0x0f));
 							$result[$i | 0x80] = chr(($i1 >> 4) | ($i2 & 0xf0));
 						}
 						$i++;

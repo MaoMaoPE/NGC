@@ -1,20 +1,43 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
  *
+ *  _____            _               _____           
+ * / ____|          (_)             |  __ \          
+ *| |  __  ___ _ __  _ ___ _   _ ___| |__) | __ ___  
+ *| | |_ |/ _ \ '_ \| / __| | | / __|  ___/ '__/ _ \ 
+ *| |__| |  __/ | | | \__ \ |_| \__ \ |   | | | (_) |
+ * \_____|\___|_| |_|_|___/\__, |___/_|   |_|  \___/ 
+ *                         __/ |                    
+ *                        |___/                     
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * @author GenisysPro
+ * @link https://github.com/GenisysPro/GenisysPro
+ *
+ *
+ *
+ * 
+ *  ____                     _                 _             _    ___     ___  
+ * |  _ \   _ __    ___     (_)   ___    ___  | |_          / |  / _ \   / _ \ 
+ * | |_) | | '__|  / _ \    | |  / _ \  / __| | __|  _____  | | | | | | | | | |
+ * |  __/  | |    | (_) |   | | |  __/ | (__  | |_  |_____| | | | |_| | | |_| |
+ * |_|     |_|     \___/   _/ |  \___|  \___|  \__|         |_|  \___/   \___/ 
+ *                        |__/                                                 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
+ * @author MaoMaoPE Team
+ * @link https://github.com/MaoMaoPE/Project-100
+ *
+ * 
+*/
 
 namespace pocketmine {
 	use pocketmine\utils\Binary;
@@ -24,11 +47,11 @@ namespace pocketmine {
 	use pocketmine\utils\Utils;
 	use pocketmine\wizard\Installer;
 
+	const NAME = "GenisysPro";
 	const VERSION = "1.1dev";
 	const API_VERSION = "3.0.1";
 	const CODENAME = "Yorkshire";
 	const GENISYS_API_VERSION = '2.0.0';
-	const NGC_NAME = "NGC";
 
 	/*
 	 * Startup code. Do not look at it, it may harm you.
@@ -40,17 +63,11 @@ namespace pocketmine {
 	if(\Phar::running(true) !== ""){
 		@define('pocketmine\PATH', \Phar::running(true) . "/");
 	}else{
-		@define('pocketmine\PATH', getcwd() . DIRECTORY_SEPARATOR);
+		@define('pocketmine\PATH', \getcwd() . DIRECTORY_SEPARATOR);
 	}
 
 	if(version_compare("7.0", PHP_VERSION) > 0){
-		echo "[CRITICAL] You must use PHP ≥ 7.0" . PHP_EOL;
-		echo "[CRITICAL] Please use the installer provided on the homepage." . PHP_EOL;
-		exit(1);
-	}
-
-	if(version_compare("8.1", PHP_VERSION) < 0){
-		echo "[CRITICAL] You must use PHP ≤ 8.1" . PHP_EOL;
+		echo "[CRITICAL] You must use PHP >= 7.0" . PHP_EOL;
 		echo "[CRITICAL] Please use the installer provided on the homepage." . PHP_EOL;
 		exit(1);
 	}
@@ -75,7 +92,7 @@ namespace pocketmine {
 	set_time_limit(0); //Who set it to 30 seconds?!?!
 
 	gc_enable();
-	error_reporting(E_ALL ^ E_DEPRECATED);
+	error_reporting(-1);
 	ini_set("allow_url_fopen", 1);
 	ini_set("display_errors", 1);
 	ini_set("display_startup_errors", 1);
@@ -179,7 +196,7 @@ namespace pocketmine {
 
 				foreach($output as $line){
 					if(preg_match('/ActiveTimeBias\s+REG_DWORD\s+0x([0-9a-fA-F]+)/', $line, $matches) > 0){
-						$offsetMinutes = ((int) hexdec(trim($matches[1]))) << 32 >> 32;
+						$offsetMinutes = Binary::signInt((int) hexdec(trim($matches[1])));
 
 						if($offsetMinutes === 0){
 							return "UTC";
@@ -201,6 +218,7 @@ namespace pocketmine {
 					}
 				}
 				return false;
+				break;
 			case 'linux':
 				// Ubuntu / Debian.
 				if(file_exists('/etc/timezone')){

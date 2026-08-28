@@ -57,7 +57,7 @@ nether:
 
 ender:
  allow-ender: true
- level-name: "ender"
+ level-name: ender
 
 server:
  #Choose if spawning iron golem is allowed

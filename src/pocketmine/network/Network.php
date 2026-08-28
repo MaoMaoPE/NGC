@@ -1,19 +1,22 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
- *
+ * 
+ *  ____                     _                 _             _    ___     ___  
+ * |  _ \   _ __    ___     (_)   ___    ___  | |_          / |  / _ \   / _ \ 
+ * | |_) | | '__|  / _ \    | |  / _ \  / __| | __|  _____  | | | | | | | | | |
+ * |  __/  | |    | (_) |   | | |  __/ | (__  | |_  |_____| | | | |_| | | |_| |
+ * |_|     |_|     \___/   _/ |  \___|  \___|  \__|         |_|  \___/   \___/ 
+ *                        |__/                                                 
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
+ * @author MaoMaoPE Team
+ * @link https://github.com/MaoMaoPE/Project-100
+ *
+ * 
  */
 
 /**
@@ -57,7 +60,7 @@ use pocketmine\network\protocol\ExplodePacket;
 use pocketmine\network\protocol\FullChunkDataPacket;
 use pocketmine\network\protocol\HurtArmorPacket;
 use pocketmine\network\protocol\Info;
-use pocketmine\network\protocol\Info102;
+use pocketmine\network\protocol\Info100;
 use pocketmine\network\protocol\InteractPacket;
 use pocketmine\network\protocol\InventoryActionPacket;
 use pocketmine\network\protocol\ItemFrameDropItemPacket;
@@ -117,9 +120,9 @@ class Network {
 
 	public static $BATCH_THRESHOLD = 512;
 
-	/** @var \SplFixedByteArray|array */
+	/** @var \SplFixedArray */
 	private $packetPool = [];
-	private $packetPool102 = [];
+	private $packetPool100 = [];
 
 	/** @var Server */
 	private $server;
@@ -235,8 +238,9 @@ class Network {
 	public function registerPacket($id, $class) {
 		$this->packetPool[$id] = new $class;
 	}
-	public function registerPacket102($id, $class) {
-		$this->packetPool102[$id] = new $class;
+
+	public function registerPacket100($id, $class) {
+		$this->packetPool100[$id] = new $class;
 	}
 
 	public function getServer() {
@@ -292,10 +296,11 @@ class Network {
 	 */
 	public function getPacket($id, $protocol) {
 		/** @var DataPacket $class */
-		if (in_array($protocol, Info102::ACCEPTED_PROTOCOLS))
-			$class = $this->packetPool102[$id];
-		else
-			$class = $this->packetPool[$id];
+		if (in_array($protocol, Info100::ACCEPTED_PROTOCOLS)) {
+		    $class = $this->packetPool100[$id];
+		} else {
+		    $class = $this->packetPool[$id];
+		}
 		if ($class !== null) {
 			return clone $class;
 		}
@@ -303,15 +308,14 @@ class Network {
 	}
 
 	public function getPacketId($class, $protocol) {
-		if (in_array($protocol, Info102::ACCEPTED_PROTOCOLS)) {
-			$id = array_search(new $class, $this->packetPool102);
+		if (in_array($protocol, Info100::ACCEPTED_PROTOCOLS)) {
+		    $id = array_search(new $class, $this->packetPool100);
 		} else {
-			$id = array_search(new $class, $this->packetPool);
+		    $id = array_search(new $class, $this->packetPool);
 		}
 		if (!$id) return null;
 		return $id;
 	}
-
 
 	/**
 	 * @param string $address
@@ -433,84 +437,84 @@ class Network {
 		$this->registerPacket(Info::SET_TITLE_PACKET, SetTitlePacket::class);
 		$this->registerPacket(Info::STOP_SOUND_PACKET, StopSoundPacket::class);
 
-		$this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
-		$this->registerPacket102(Info102::ADD_HANGING_ENTITY_PACKET, AddHangingEntityPacket::class);
-		$this->registerPacket102(Info102::ADD_ITEM_ENTITY_PACKET, AddItemEntityPacket::class);
-		$this->registerPacket102(Info102::ADD_ITEM_PACKET, AddItemPacket::class);
-		$this->registerPacket102(Info102::ADD_PAINTING_PACKET, AddPaintingPacket::class);
-		$this->registerPacket102(Info102::ADD_PLAYER_PACKET, AddPlayerPacket::class);
-		$this->registerPacket102(Info102::ADVENTURE_SETTINGS_PACKET, AdventureSettingsPacket::class);
-		$this->registerPacket102(Info102::ANIMATE_PACKET, AnimatePacket::class);
-		$this->registerPacket102(Info102::AVAILABLE_COMMANDS_PACKET, AvailableCommandsPacket::class);
-		$this->registerPacket102(Info102::BATCH_PACKET, BatchPacket::class);
-		$this->registerPacket102(Info102::BLOCK_ENTITY_DATA_PACKET, BlockEntityDataPacket::class);
-		$this->registerPacket102(Info102::BLOCK_EVENT_PACKET, BlockEventPacket::class);
-		$this->registerPacket102(Info102::BOSS_EVENT_PACKET, BossEventPacket::class);
-		$this->registerPacket102(Info102::CAMERA_PACKET, CameraPacket::class);
-		$this->registerPacket102(Info102::CHANGE_DIMENSION_PACKET, ChangeDimensionPacket::class);
-		$this->registerPacket102(Info102::CHUNK_RADIUS_UPDATED_PACKET, ChunkRadiusUpdatedPacket::class);
-		$this->registerPacket102(Info102::CLIENTBOUND_MAP_ITEM_DATA_PACKET, ClientboundMapItemDataPacket::class);
-		$this->registerPacket102(Info102::CLIENT_TO_SERVER_HANDSHAKE_PACKET, ClientToServerHandshakePacket::class);
-		$this->registerPacket102(Info102::COMMAND_STEP_PACKET, CommandStepPacket::class);
-		$this->registerPacket102(Info102::CONTAINER_CLOSE_PACKET, ContainerClosePacket::class);
-		$this->registerPacket102(Info102::CONTAINER_OPEN_PACKET, ContainerOpenPacket::class);
-		$this->registerPacket102(Info102::CONTAINER_SET_CONTENT_PACKET, ContainerSetContentPacket::class);
-		$this->registerPacket102(Info102::CONTAINER_SET_DATA_PACKET, ContainerSetDataPacket::class);
-		$this->registerPacket102(Info102::CONTAINER_SET_SLOT_PACKET, ContainerSetSlotPacket::class);
-		$this->registerPacket102(Info102::CRAFTING_DATA_PACKET, CraftingDataPacket::class);
-		$this->registerPacket102(Info102::CRAFTING_EVENT_PACKET, CraftingEventPacket::class);
-		$this->registerPacket102(Info102::DISCONNECT_PACKET, DisconnectPacket::class);
-		$this->registerPacket102(Info102::DROP_ITEM_PACKET, DropItemPacket::class);
-		$this->registerPacket102(Info102::ENTITY_EVENT_PACKET, EntityEventPacket::class);
-		$this->registerPacket102(Info102::EXPLODE_PACKET, ExplodePacket::class);
-		$this->registerPacket102(Info102::FULL_CHUNK_DATA_PACKET, FullChunkDataPacket::class);
-		$this->registerPacket102(Info102::HURT_ARMOR_PACKET, HurtArmorPacket::class);
-		$this->registerPacket102(Info102::INTERACT_PACKET, InteractPacket::class);
-		$this->registerPacket102(Info102::INVENTORY_ACTION_PACKET, InventoryActionPacket::class);
-		$this->registerPacket102(Info102::ITEM_FRAME_DROP_ITEM_PACKET, ItemFrameDropItemPacket::class);
-		$this->registerPacket102(Info102::LEVEL_EVENT_PACKET, LevelEventPacket::class);
-		$this->registerPacket102(Info102::LEVEL_SOUND_EVENT_PACKET, LevelSoundEventPacket::class);
-		$this->registerPacket102(Info102::LOGIN_PACKET, LoginPacket::class);
-		$this->registerPacket102(Info102::MAP_INFO_REQUEST_PACKET, MapInfoRequestPacket::class);
-		$this->registerPacket102(Info102::MOB_ARMOR_EQUIPMENT_PACKET, MobArmorEquipmentPacket::class);
-		$this->registerPacket102(Info102::MOB_EQUIPMENT_PACKET, MobEquipmentPacket::class);
-		$this->registerPacket102(Info102::MOVE_ENTITY_PACKET, MoveEntityPacket::class);
-		$this->registerPacket102(Info102::MOVE_PLAYER_PACKET, MovePlayerPacket::class);
-		$this->registerPacket102(Info102::PLAYER_FALL_PACKET, PlayerFallPacket::class);
-		$this->registerPacket102(Info102::PLAYER_ACTION_PACKET, PlayerActionPacket::class);
-		$this->registerPacket102(Info102::PLAYER_INPUT_PACKET, PlayerInputPacket::class);
-		$this->registerPacket102(Info102::PLAYER_LIST_PACKET, PlayerListPacket::class);
-		$this->registerPacket102(Info102::PLAY_STATUS_PACKET, PlayStatusPacket::class);
-		$this->registerPacket102(Info102::REMOVE_BLOCK_PACKET, RemoveBlockPacket::class);
-		$this->registerPacket102(Info102::REMOVE_ENTITY_PACKET, RemoveEntityPacket::class);
-		$this->registerPacket102(Info102::REPLACE_ITEM_IN_SLOT_PACKET, ReplaceItemInSlotPacket::class);
-		$this->registerPacket102(Info102::REQUEST_CHUNK_RADIUS_PACKET, RequestChunkRadiusPacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACK_CHUNK_REQUEST_PACKET, ResourcePackChunkRequestPacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACK_CHUNK_DATA_PACKET, ResourcePackChunkDataPacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACK_CLIENT_RESPONSE_PACKET, ResourcePackClientResponsePacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACK_DATA_INFO_PACKET, ResourcePackDataInfoPacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACKS_INFO_PACKET, ResourcePacksInfoPacket::class);
-		$this->registerPacket102(Info102::RESOURCE_PACK_STACK_PACKET, ResourcePackStackPacket::class);
-		$this->registerPacket102(Info102::RESPAWN_PACKET, RespawnPacket::class);
-		$this->registerPacket102(Info102::RIDER_JUMP_PACKET, RiderJumpPacket::class);
-		$this->registerPacket102(Info102::SHOW_CREDITS_PACKET, ShowCreditsPacket::class);
-		$this->registerPacket102(Info102::SERVER_TO_CLIENT_HANDSHAKE_PACKET, ServerToClientHandshakePacket::class);
-		$this->registerPacket102(Info102::SET_COMMANDS_ENABLED_PACKET, SetCommandsEnabledPacket::class);
-		$this->registerPacket102(Info102::SET_DIFFICULTY_PACKET, SetDifficultyPacket::class);
-		$this->registerPacket102(Info102::SET_ENTITY_DATA_PACKET, SetEntityDataPacket::class);
-		$this->registerPacket102(Info102::SET_ENTITY_LINK_PACKET, SetEntityLinkPacket::class);
-		$this->registerPacket102(Info102::SET_ENTITY_MOTION_PACKET, SetEntityMotionPacket::class);
-		$this->registerPacket102(Info102::SET_HEALTH_PACKET, SetHealthPacket::class);
-		$this->registerPacket102(Info102::SET_PLAYER_GAME_TYPE_PACKET, SetPlayerGameTypePacket::class);
-		$this->registerPacket102(Info102::SET_SPAWN_POSITION_PACKET, SetSpawnPositionPacket::class);
-		$this->registerPacket102(Info102::SET_TIME_PACKET, SetTimePacket::class);
-		$this->registerPacket102(Info102::SPAWN_EXPERIENCE_ORB_PACKET, SpawnExperienceOrbPacket::class);
-		$this->registerPacket102(Info102::START_GAME_PACKET, StartGamePacket::class);
-		$this->registerPacket102(Info102::TAKE_ITEM_ENTITY_PACKET, TakeItemEntityPacket::class);
-		$this->registerPacket102(Info102::TEXT_PACKET, TextPacket::class);
-		$this->registerPacket102(Info102::TRANSFER_PACKET, TransferPacket::class);
-		$this->registerPacket102(Info102::UPDATE_BLOCK_PACKET, UpdateBlockPacket::class);
-		$this->registerPacket102(Info102::UPDATE_TRADE_PACKET, UpdateTradePacket::class);
-		$this->registerPacket102(Info102::USE_ITEM_PACKET, UseItemPacket::class);
+	    $this->registerPacket100(Info100::ADD_ENTITY_PACKET, AddEntityPacket::class);
+		$this->registerPacket100(Info100::ADD_HANGING_ENTITY_PACKET, AddHangingEntityPacket::class);
+		$this->registerPacket100(Info100::ADD_ITEM_ENTITY_PACKET, AddItemEntityPacket::class);
+		$this->registerPacket100(Info100::ADD_ITEM_PACKET, AddItemPacket::class);
+		$this->registerPacket100(Info100::ADD_PAINTING_PACKET, AddPaintingPacket::class);
+		$this->registerPacket100(Info100::ADD_PLAYER_PACKET, AddPlayerPacket::class);
+		$this->registerPacket100(Info100::ADVENTURE_SETTINGS_PACKET, AdventureSettingsPacket::class);
+		$this->registerPacket100(Info100::ANIMATE_PACKET, AnimatePacket::class);
+		$this->registerPacket100(Info100::AVAILABLE_COMMANDS_PACKET, AvailableCommandsPacket::class);
+		$this->registerPacket100(Info100::BATCH_PACKET, BatchPacket::class);
+		$this->registerPacket100(Info100::BLOCK_ENTITY_DATA_PACKET, BlockEntityDataPacket::class);
+		$this->registerPacket100(Info100::BLOCK_EVENT_PACKET, BlockEventPacket::class);
+ 		$this->registerPacket100(Info100::BOSS_EVENT_PACKET, BossEventPacket::class);
+		$this->registerPacket100(Info100::CAMERA_PACKET, CameraPacket::class);
+		$this->registerPacket100(Info100::CHANGE_DIMENSION_PACKET, ChangeDimensionPacket::class);
+		$this->registerPacket100(Info100::CHUNK_RADIUS_UPDATED_PACKET, ChunkRadiusUpdatedPacket::class);
+		$this->registerPacket100(Info100::CLIENTBOUND_MAP_ITEM_DATA_PACKET, ClientboundMapItemDataPacket::class);
+		$this->registerPacket100(Info100::CLIENT_TO_SERVER_HANDSHAKE_PACKET, ClientToServerHandshakePacket::class);
+		$this->registerPacket100(Info100::COMMAND_STEP_PACKET, CommandStepPacket::class);
+		$this->registerPacket100(Info100::CONTAINER_CLOSE_PACKET, ContainerClosePacket::class);
+		$this->registerPacket100(Info100::CONTAINER_OPEN_PACKET, ContainerOpenPacket::class);
+		$this->registerPacket100(Info100::CONTAINER_SET_CONTENT_PACKET, ContainerSetContentPacket::class);
+		$this->registerPacket100(Info100::CONTAINER_SET_DATA_PACKET, ContainerSetDataPacket::class);
+		$this->registerPacket100(Info100::CONTAINER_SET_SLOT_PACKET, ContainerSetSlotPacket::class);
+		$this->registerPacket100(Info100::CRAFTING_DATA_PACKET, CraftingDataPacket::class);
+		$this->registerPacket100(Info100::CRAFTING_EVENT_PACKET, CraftingEventPacket::class);
+		$this->registerPacket100(Info100::DISCONNECT_PACKET, DisconnectPacket::class);
+		$this->registerPacket100(Info100::DROP_ITEM_PACKET, DropItemPacket::class);
+		$this->registerPacket100(Info100::ENTITY_EVENT_PACKET, EntityEventPacket::class);
+		$this->registerPacket100(Info100::EXPLODE_PACKET, ExplodePacket::class);
+		$this->registerPacket100(Info100::FULL_CHUNK_DATA_PACKET, FullChunkDataPacket::class);
+		$this->registerPacket100(Info100::HURT_ARMOR_PACKET, HurtArmorPacket::class);
+		$this->registerPacket100(Info100::INTERACT_PACKET, InteractPacket::class);
+		$this->registerPacket100(Info100::INVENTORY_ACTION_PACKET, InventoryActionPacket::class);
+		$this->registerPacket100(Info100::ITEM_FRAME_DROP_ITEM_PACKET, ItemFrameDropItemPacket::class);
+		$this->registerPacket100(Info100::LEVEL_EVENT_PACKET, LevelEventPacket::class);
+		$this->registerPacket100(Info100::LEVEL_SOUND_EVENT_PACKET, LevelSoundEventPacket::class);
+		$this->registerPacket100(Info100::LOGIN_PACKET, LoginPacket::class);
+		$this->registerPacket100(Info100::MAP_INFO_REQUEST_PACKET, MapInfoRequestPacket::class);
+		$this->registerPacket100(Info100::MOB_ARMOR_EQUIPMENT_PACKET, MobArmorEquipmentPacket::class);
+		$this->registerPacket100(Info100::MOB_EQUIPMENT_PACKET, MobEquipmentPacket::class);
+		$this->registerPacket100(Info100::MOVE_ENTITY_PACKET, MoveEntityPacket::class);
+		$this->registerPacket100(Info100::MOVE_PLAYER_PACKET, MovePlayerPacket::class);
+		$this->registerPacket100(Info100::PLAYER_FALL_PACKET, PlayerFallPacket::class);
+		$this->registerPacket100(Info100::PLAYER_ACTION_PACKET, PlayerActionPacket::class);
+		$this->registerPacket100(Info100::PLAYER_INPUT_PACKET, PlayerInputPacket::class);
+		$this->registerPacket100(Info100::PLAYER_LIST_PACKET, PlayerListPacket::class);
+		$this->registerPacket100(Info100::PLAY_STATUS_PACKET, PlayStatusPacket::class);
+		$this->registerPacket100(Info100::REMOVE_BLOCK_PACKET, RemoveBlockPacket::class);
+		$this->registerPacket100(Info100::REMOVE_ENTITY_PACKET, RemoveEntityPacket::class);
+		$this->registerPacket100(Info100::REPLACE_ITEM_IN_SLOT_PACKET, ReplaceItemInSlotPacket::class);
+		$this->registerPacket100(Info100::REQUEST_CHUNK_RADIUS_PACKET, RequestChunkRadiusPacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACK_CHUNK_REQUEST_PACKET, ResourcePackChunkRequestPacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACK_CHUNK_DATA_PACKET, ResourcePackChunkDataPacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACK_CLIENT_RESPONSE_PACKET, ResourcePackClientResponsePacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACK_DATA_INFO_PACKET, ResourcePackDataInfoPacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACKS_INFO_PACKET, ResourcePacksInfoPacket::class);
+		$this->registerPacket100(Info100::RESOURCE_PACK_STACK_PACKET, ResourcePackStackPacket::class);
+		$this->registerPacket100(Info100::RESPAWN_PACKET, RespawnPacket::class);
+		$this->registerPacket100(Info100::RIDER_JUMP_PACKET, RiderJumpPacket::class);
+		$this->registerPacket100(Info100::SHOW_CREDITS_PACKET, ShowCreditsPacket::class);
+		$this->registerPacket100(Info100::SERVER_TO_CLIENT_HANDSHAKE_PACKET, ServerToClientHandshakePacket::class);
+		$this->registerPacket100(Info100::SET_COMMANDS_ENABLED_PACKET, SetCommandsEnabledPacket::class);
+		$this->registerPacket100(Info100::SET_DIFFICULTY_PACKET, SetDifficultyPacket::class);
+		$this->registerPacket100(Info100::SET_ENTITY_DATA_PACKET, SetEntityDataPacket::class);
+		$this->registerPacket100(Info100::SET_ENTITY_LINK_PACKET, SetEntityLinkPacket::class);
+		$this->registerPacket100(Info100::SET_ENTITY_MOTION_PACKET, SetEntityMotionPacket::class);
+		$this->registerPacket100(Info100::SET_HEALTH_PACKET, SetHealthPacket::class);
+		$this->registerPacket100(Info100::SET_PLAYER_GAME_TYPE_PACKET, SetPlayerGameTypePacket::class);
+		$this->registerPacket100(Info100::SET_SPAWN_POSITION_PACKET, SetSpawnPositionPacket::class);
+		$this->registerPacket100(Info100::SET_TIME_PACKET, SetTimePacket::class);
+		$this->registerPacket100(Info100::SPAWN_EXPERIENCE_ORB_PACKET, SpawnExperienceOrbPacket::class);
+		$this->registerPacket100(Info100::START_GAME_PACKET, StartGamePacket::class);
+		$this->registerPacket100(Info100::TAKE_ITEM_ENTITY_PACKET, TakeItemEntityPacket::class);
+		$this->registerPacket100(Info100::TEXT_PACKET, TextPacket::class);
+		$this->registerPacket100(Info100::TRANSFER_PACKET, TransferPacket::class);
+		$this->registerPacket100(Info100::UPDATE_BLOCK_PACKET, UpdateBlockPacket::class);
+		$this->registerPacket100(Info100::UPDATE_TRADE_PACKET, UpdateTradePacket::class);
+		$this->registerPacket100(Info100::USE_ITEM_PACKET, UseItemPacket::class);
 	}
 }

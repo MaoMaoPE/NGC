@@ -1,19 +1,16 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ * RakLib network library
+ *
+ *
+ * This project is not affiliated with Jenkins Software LLC nor RakNet.
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
+ * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
  */
 
 namespace raklib\server;
@@ -99,9 +96,7 @@ class Session{
 	private $reliableWindowEnd;
 	private $reliableWindow = [];
 	private $lastReliableIndex = -1;
-
 	private $pingAverage = [0.025];
-
 
 	public function __construct(SessionManager $sessionManager, $address, $port){
 		$this->sessionManager = $sessionManager;
@@ -491,7 +486,7 @@ class Session{
 						if(isset($this->recoveryQueue[$seq])){
 							$this->pingAverage[] = microtime(true) - $this->recoveryQueue[$seq]->sendTime;
 
-							if(count($this->pingAverage) > 80){
+							if (count($this->pingAverage) > 80) {
 								array_shift($this->pingAverage);
 							}
 
@@ -540,11 +535,9 @@ class Session{
 			}
 		}
 	}
-
 	public function getPing(){
 		return round((array_sum($this->pingAverage) / count($this->pingAverage)) * 1000);
 	}
-
 	public function close(){
 		$data = "\x60\x00\x08\x00\x00\x00\x00\x00\x00\x00\x15";
 		$this->addEncapsulatedToQueue(EncapsulatedPacket::fromBinary($data)); //CLIENT_DISCONNECT packet 0x15

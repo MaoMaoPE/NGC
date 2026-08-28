@@ -1,20 +1,23 @@
 <?php
 
 /*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
+ *
+ *  ____            _        _   __  __ _                  __  __ ____
+ * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
+ * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
+ * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
+ * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
+ * @author PocketMine Team
+ * @link http://www.pocketmine.net/
+ *
+ *
+*/
 
 /**
  * All Level related classes are here, like Generators, Populators, Noise, ...
@@ -85,12 +88,11 @@ use pocketmine\nbt\tag\FloatTag;
 use pocketmine\nbt\tag\ShortTag;
 use pocketmine\nbt\tag\StringTag;
 use pocketmine\nbt\tag\LongTag;
+use pocketmine\network\protocol\Info;
 use pocketmine\network\protocol\BatchPacket;
 use pocketmine\network\protocol\DataPacket;
 use pocketmine\network\protocol\FullChunkDataPacket;
-use pocketmine\network\protocol\Info;
 use pocketmine\network\protocol\LevelEventPacket;
-use pocketmine\network\protocol\LevelSoundEventPacket;
 use pocketmine\network\protocol\MoveEntityPacket;
 use pocketmine\network\protocol\SetEntityMotionPacket;
 use pocketmine\network\protocol\SetTimePacket;
@@ -402,10 +404,13 @@ class Level implements ChunkManager, Metadatable{
 		$this->tickRate = 1;
 
 		$this->weather = new Weather($this, 0);
-		if($this->server->netherEnabled and $this->server->netherName == $this->folderName)
-			$this->setDimension(self::DIMENSION_NETHER);
-		elseif ($this->server->enderEnabled and $this->server->enderName == $this->folderName)
-			$this->setDimension(self::DIMENSION_END);
+
+		$this->setDimension(self::DIMENSION_NORMAL);
+
+		if ($this->server->netherEnabled and $this->server->netherName == $this->folderName)
+            $this->setDimension(self::DIMENSION_NETHER);
+        elseif ($this->server->enderEnabled and $this->server->enderName == $this->folderName)
+            $this->setDimension(self::DIMENSION_END);
 		if($this->server->weatherEnabled and $this->getDimension() == self::DIMENSION_NORMAL){
 			$this->weather->setCanCalculate(true);
 		}else $this->weather->setCanCalculate(false);
@@ -569,23 +574,6 @@ class Level implements ChunkManager, Metadatable{
 				}
 			}
 		}
-	}
-
-	public function broadcastLevelEvent(Vector3 $pos, int $evid, int $data = 0) {
-		$pk = new LevelEventPacket();
-		$pk->evid = $evid;
-		$pk->data = $data;
-		list($pk->x, $pk->y, $pk->z) = [$pos->x, $pos->y, $pos->z];
-		$this->addChunkPacket($pos->x >> 4, $pos->z >> 4, $pk);
-	}
-
-	public function broadcastLevelSoundEvent(Vector3 $pos, int $soundId, int $pitch = 1, int $extraData = -1) {
-		$pk = new LevelSoundEventPacket();
-		$pk->sound = $soundId;
-		$pk->pitch = $pitch;
-		$pk->extraData = $extraData;
-		list($pk->x, $pk->y, $pk->z) = [$pos->x, $pos->y, $pos->z];
-		$this->addChunkPacket($pos->x >> 4, $pos->z >> 4, $pk);
 	}
 
 	/**
@@ -1006,8 +994,8 @@ class Level implements ChunkManager, Metadatable{
 		$randRange = (int) ($randRange > $this->chunkTickRadius ? $this->chunkTickRadius : $randRange);
 
 		foreach($this->loaders as $loader){
-			$chunkX = (int) $loader->getX() >> 4;
-			$chunkZ = (int) $loader->getZ() >> 4;
+			$chunkX = $loader->getX() >> 4;
+			$chunkZ = $loader->getZ() >> 4;
 
 			$index = Level::chunkHash($chunkX, $chunkZ);
 			$existingLoaders = max(0, isset($this->chunkTickList[$index]) ? $this->chunkTickList[$index] : 0);
@@ -1347,34 +1335,38 @@ class Level implements ChunkManager, Metadatable{
 		return $this->getChunk($x >> 4, $z >> 4, false)->getFullBlock($x & 0x0f, $y & Level::Y_MASK, $z & 0x0f);
 	}
 
-	/**
-	 * Gets the Block object on the Vector3 location
-	 *
-	 * @param Vector3 $pos
-	 * @param boolean $cached
-	 *
-	 * @return Block
-	 */
-	public function getBlock(Vector3 $pos, $cached = true) : Block{
-		$pos = $pos->floor();
-		$index = Level::blockHash($pos->x, $pos->y, $pos->z);
-		if($cached and isset($this->blockCache[$index])){
-			return $this->blockCache[$index];
-		}elseif($pos->y >= 0 and $pos->y < $this->provider->getWorldHeight() and isset($this->chunks[$chunkIndex = Level::chunkHash($pos->x >> 4, $pos->z >> 4)])){
-			$fullState = $this->chunks[$chunkIndex]->getFullBlock($pos->x & 0x0f, $pos->y & Level::Y_MASK, $pos->z & 0x0f);
-		}else{
-			$fullState = 0;
-		}
+	 /**
+     * Gets the Block object on the Vector3 location
+     *
+     * @param Vector3 $pos
+     * @param boolean $cached
+     *
+     * @return Block
+     */
+    public function getBlock(Vector3 $pos, $cached = true): Block {
+        $pos = $pos->floor();
+        return $this->getBlockAt((int)$pos->x, (int) $pos->y, (int) $pos->z, $cached);
+    }
 
-		$block = clone $this->blockStates[$fullState & 0xfff];
+    public function getBlockAt(int $x, int $y, int $z, $cached = true) : Block {
+        $index = Level::blockHash($x, $y, $z);
+        if ($cached and isset($this->blockCache[$index])) {
+            return $this->blockCache[$index];
+        } elseif ($y >= 0 and $y < $this->provider->getWorldHeight() and isset($this->chunks[$chunkIndex = Level::chunkHash($x >> 4, $z >> 4)])) {
+            $fullState = $this->chunks[$chunkIndex]->getFullBlock($x & 0x0f, $y & Level::Y_MASK, $z & 0x0f);
+        } else {
+            $fullState = 0;
+        }
 
-		$block->x = $pos->x;
-		$block->y = $pos->y;
-		$block->z = $pos->z;
-		$block->level = $this;
+        $block = clone $this->blockStates[$fullState & 0xfff];
 
-		return $this->blockCache[$index] = $block;
-	}
+        $block->x = $x;
+        $block->y = $y;
+        $block->z = $z;
+        $block->level = $this;
+
+        return $this->blockCache[$index] = $block;
+    }
 
 	public function updateAllLight(Vector3 $pos){
 		$this->updateBlockSkyLight($pos->x, $pos->y, $pos->z);
@@ -3087,6 +3079,7 @@ class Level implements ChunkManager, Metadatable{
 	 * @param int    $chunkX
 	 * @param int    $chunkZ
 	 * @param string $payload
+	 * @param int    $protocol
 	 *
 	 * @return DataPacket
 	 */

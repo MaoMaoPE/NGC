@@ -1,21 +1,4 @@
 <?php
-
-/*
- *  _   _    ____     ___
- * | \ | |  / ___|  / ___|
- * |  \| | | |  _  | |
- * | |\  | | |_| | | |___
- * |_| \_|  \____|  \____|
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU Lesser General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * @author XinYueNeko
- * @link https://github.com/NewmoomCat
- */
-
 namespace pocketmine\command\defaults;
 
 use pocketmine\command\CommandSender;
@@ -56,14 +39,6 @@ class ExtractPharCommand extends VanillaCommand{
 			@mkdir(dirname($folderPath . str_replace($pharPath, "", $path)), 0755, true);
 			file_put_contents($folderPath . str_replace($pharPath, "", $path), file_get_contents($path));
 		}
-		$les = "
- _   _    ____    ____ 
-| \ | |  / ___|  / ___|
-|  \| | | |  _  | |    
-| |\  | | |_| | | |___ 
-|_| \_|  \____|  \____|
-		";
-		$sender->sendMessage($les);
 		$sender->sendMessage("Source Phar $args[0] has been created on $folderPath");
 	}
 }

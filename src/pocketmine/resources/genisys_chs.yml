@@ -59,8 +59,8 @@ nether:
 
 ender:
  allow-ender: true
- level-name: "ender"
-
+ level-name: ender
+ 
 server:
  #是否允许生成铁傀儡
  allow-iron-golem: false
