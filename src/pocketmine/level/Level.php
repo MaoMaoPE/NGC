@@ -74,6 +74,7 @@ use pocketmine\level\generator\GeneratorRegisterTask;
 use pocketmine\level\generator\GeneratorUnregisterTask;
 use pocketmine\level\generator\LightPopulationTask;
 use pocketmine\level\generator\PopulationTask;
+use pocketmine\level\sound\BlockPlaceSound;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Math;
 use pocketmine\math\Vector2;
@@ -1930,6 +1931,8 @@ class Level implements ChunkManager, Metadatable{
 			if($ev->isCancelled()){
 				return false;
 			}
+
+			$this->addSound(new BlockPlaceSound($hand));
 		}
 
 		if($hand->place($item, $block, $target, $face, $fx, $fy, $fz, $player) === false){

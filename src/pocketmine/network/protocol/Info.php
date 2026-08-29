@@ -138,9 +138,6 @@ interface Info{
 
 }
 
-namespace pocketmine\network\protocol;
-
-
 interface Info102 {
 
 	/**
