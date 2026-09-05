@@ -46,6 +46,7 @@ class Installer{
 		"VOID"
 	];
 
+	private $lang;
 	private $defaultLang;
 
 	public function __construct(){
