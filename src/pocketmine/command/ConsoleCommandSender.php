@@ -110,7 +110,7 @@ class ConsoleCommandSender implements CommandSender{
 		}
 
 		foreach(explode("\n", trim($message)) as $line){
-			MainLogger::getLogger()->info($line);
+			MainLogger::getLogger()->cmd($line);
 		}
 	}
 

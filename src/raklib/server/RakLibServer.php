@@ -141,7 +141,7 @@ class RakLibServer extends \Thread{
 		}
 	}
 
-	public function errorHandler($errno, $errstr, $errfile, $errline, $trace = null){
+	public function errorHandler($errno, $errstr, $errfile = "", $errline = "", $context = "", $trace = null){
 		if(error_reporting() === 0){
 			return false;
 		}
@@ -157,7 +157,6 @@ class RakLibServer extends \Thread{
 			E_USER_ERROR => "E_USER_ERROR",
 			E_USER_WARNING => "E_USER_WARNING",
 			E_USER_NOTICE => "E_USER_NOTICE",
-			E_STRICT => "E_STRICT",
 			E_RECOVERABLE_ERROR => "E_RECOVERABLE_ERROR",
 			E_DEPRECATED => "E_DEPRECATED",
 			E_USER_DEPRECATED => "E_USER_DEPRECATED",

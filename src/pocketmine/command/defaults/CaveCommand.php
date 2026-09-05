@@ -219,7 +219,7 @@ class CaveCommand extends VanillaCommand{
 	}
 
 	public function lavaSpawn(Level $level, $x, $y, $z){
-		$level->getServer()->getLogger()->info("生成岩浆中 " . "floor($x)" . ", " . "floor($y)" . ", " . floor($z));
+		$level->getServer()->getLogger()->info("Lava is generating " . "floor($x)" . ", " . "floor($y)" . ", " . floor($z));
 		for($xx = $x - 20; $xx <= $x + 20; $xx++){
 			for($zz = $z - 20; $zz <= $z + 20; $zz++){
 				for($yy = $y; $yy > $y - 4; $yy--){

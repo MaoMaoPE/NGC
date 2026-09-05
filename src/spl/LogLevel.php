@@ -23,5 +23,6 @@ interface LogLevel{
 	const WARNING = "warning";
 	const NOTICE = "notice";
 	const INFO = "info";
+	const CMD = "command";
 	const DEBUG = "debug";
 }
