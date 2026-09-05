@@ -1,15 +1,27 @@
 <h1>NGC</h1>
 
 <div>
-1.0.0 ~ 1.0.9 的服务器<br>
-仅支持PHP 7.0
+
+1.0.0 ~ 1.0.9 的服务器
+
+支持PHP 7.0 ~ PHP 8.0
+
+> 目前此服务端还不太稳定
+
 </div>
 
-<h1>构建此服务端</h1>
+<h3>构建此服务端</h3>
+
+--------------
 
 <div>
-使用PHP7.0以上的bin运行<br>
-并在控制台输入ms命令<br>
-你就会得到:<br>
-./plugins/GenisysPro/GenisysCore*.phar
+
+使用PHP7.0以上的bin运行
+
+并在控制台输入ms命令
+
+你就会得到:
+
+./plugins/GenisysPro/GenisysPro*.phar
+
 </div>
