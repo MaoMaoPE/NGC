@@ -1517,7 +1517,7 @@ class Level implements ChunkManager, Metadatable{
 	 *
 	 * @param Vector3 $pos
 	 * @param Block   $block
-	 * @param bool    $direct @deprecated
+	 * @param bool    $direct
 	 * @param bool    $update
 	 *
 	 * @return bool Whether the block has been updated or not

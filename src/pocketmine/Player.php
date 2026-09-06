@@ -3511,9 +3511,11 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 						break;
 					}
 
-					if(lcg_value() <= $tile->getItemDropChance()){
+					$randFloat = mt_rand() / mt_getrandmax();
+					if($randFloat <= $tile->getItemDropChance()){
 						$this->level->dropItem($tile->getBlock(), $tile->getItem());
 					}
+					
 					$tile->setItem(null);
 					$tile->setItemRotation(0);
 				}
@@ -3632,7 +3634,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 	 */
 	public function removeTitles(){
 		$pk = new SetTitlePacket();
-		$pk->type = SetTitlePacket::TYPE_CLEAR_TITLE;
+		$pk->type = SetTitlePacket::TYPE_CLEAR;
 		$this->dataPacket($pk);
 	}
 

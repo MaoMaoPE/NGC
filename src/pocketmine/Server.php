@@ -191,7 +191,7 @@ class Server{
 	/** @var CraftingManager */
 	private $craftingManager;
 
- private $resourceManager;
+ 	private $resourceManager;
 
 	/** @var ConsoleCommandSender */
 	private $consoleSender;
