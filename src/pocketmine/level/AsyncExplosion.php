@@ -50,18 +50,20 @@ class AsyncExplosion extends AsyncTask{
 	private $whatType;
 	private $whatId;
 	private $dropItem;
+	private $blockBreaking;
 	private $blocksData;
 
 	const RAYS = 16;
 	const STEP_LEN = 0.3;
 
-	public function __construct(Position $center, $size, $what = null, bool $dropItem = true){
+	public function __construct(Position $center, $size, $what = null, bool $dropItem = true, bool $blockBreaking = false){
 		$this->sourceX = $center->x;
 		$this->sourceY = $center->y;
 		$this->sourceZ = $center->z;
 		$this->size = max($size, 0);
 		$this->levelName = $center->getLevel()->getName();
 		$this->dropItem = $dropItem;
+		$this->blockBreaking = $blockBreaking;
 
 		if($what instanceof Entity){
 			$this->whatType = 'entity';
@@ -74,7 +76,7 @@ class AsyncExplosion extends AsyncTask{
 			$this->whatId = null;
 		}
 
-		$this->blocksData = $this->loadBlocksData($center->getLevel(), $center, $this->size);
+		$this->blocksData = $blockBreaking ? $this->loadBlocksData($center->getLevel(), $center, $this->size) : [];
 	}
 
 	private function loadBlocksData(Level $level, Position $center, $size) : array {
@@ -131,6 +133,11 @@ class AsyncExplosion extends AsyncTask{
 	}
 
 	public function onRun(){
+		if(!$this->blockBreaking){
+			$this->setResult([]);
+			return;
+		}
+
 		if($this->size < 0.1){
 			$this->setResult([]);
 			return;
@@ -197,7 +204,7 @@ class AsyncExplosion extends AsyncTask{
 
 	public function onCompletion(Server $server){
 		$affectedCoords = $this->getResult();
-		if($this->size < 0.1 or !is_array($affectedCoords)){
+		if(!is_array($affectedCoords)){
 			return;
 		}
 
