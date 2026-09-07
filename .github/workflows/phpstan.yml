@@ -1,7 +1,10 @@
 name: phpstan
 
-on: [push]
-
+on: 
+  push:
+    branches:
+      - main
+      
 jobs:
     phpstan:
         name: PHPStan analysis
