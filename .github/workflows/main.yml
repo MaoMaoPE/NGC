@@ -21,6 +21,7 @@ jobs:
                 pm-version-major: '4'
 
             - name: Run Build
+              shell: bash
               run: sh ./ci/build.sh
 
             - name: Rename phar file
