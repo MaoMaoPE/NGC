@@ -21,6 +21,7 @@ the Free Software Foundation, either version 3 of the License, or
 
 @author XinYueNeko
 @link https://github.com/NewmoomCat
+
 EOF]
 	])
 	->setFinder($finder)
