@@ -22,7 +22,7 @@ jobs:
 
             - name: Run Build
               shell: bash
-              run: sh ./ci/build.sh
+              run: sh ./ci/build.sh --genisyspro
 
             - name: Rename phar file
               run: mv plugins/GenisysPro/GenisysPro*.phar plugins/GenisysPro/PocketMine-MP.phar
