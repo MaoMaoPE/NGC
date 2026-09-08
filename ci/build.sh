@@ -32,9 +32,9 @@ function buildPocketMine() {
 	fi
 }
 
-buildGenisysPro # 目前暂时想不好这个CI怎么改，如果不行就该回去
+#buildGenisysPro 目前暂时想不好这个CI怎么改，如果不行就该回去
 
-if exist "src/pocketmine/command/defaults/MakeServerCommand.php"; then
+if [ -f "src/pocketmine/command/defaults/MakeServerCommand.php" ]; then
 	buildGenisysPro
 else
 	buildPocketMine
