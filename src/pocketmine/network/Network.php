@@ -362,6 +362,7 @@ class Network {
 	}
 
 	private function registerPackets() {
+		/** 1.0.5 ~ 1.0.9 Packets */
 		$this->registerPacket(Info::ADD_ENTITY_PACKET, AddEntityPacket::class);
 		$this->registerPacket(Info::ADD_HANGING_ENTITY_PACKET, AddHangingEntityPacket::class);
 		$this->registerPacket(Info::ADD_ITEM_ENTITY_PACKET, AddItemEntityPacket::class);
@@ -447,6 +448,7 @@ class Network {
 		$this->registerPacket(Info::SET_TITLE_PACKET, SetTitlePacket::class);
 		$this->registerPacket(Info::STOP_SOUND_PACKET, StopSoundPacket::class);
 
+		/** 1.1.0 ~ 1.1.7 Packets  */
 		$this->registerPacket113(Info113::ADD_ENTITY_PACKET, AddEntityPacket::class);
 		$this->registerPacket113(Info113::ADD_HANGING_ENTITY_PACKET, AddHangingEntityPacket::class);
 		$this->registerPacket113(Info113::ADD_ITEM_ENTITY_PACKET, AddItemEntityPacket::class);
@@ -454,7 +456,9 @@ class Network {
 		$this->registerPacket113(Info113::ADD_PAINTING_PACKET, AddPaintingPacket::class);
 		$this->registerPacket113(Info113::ADD_PLAYER_PACKET, AddPlayerPacket::class);
 		$this->registerPacket113(Info113::ADVENTURE_SETTINGS_PACKET, AdventureSettingsPacket::class);
+		$this->registerPacket113(Info113::ANIMATE_PACKET, AnimatePacket::class);
 
+		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
 		$this->registerPacket102(Info102::ADD_HANGING_ENTITY_PACKET, AddHangingEntityPacket::class);
 		$this->registerPacket102(Info102::ADD_ITEM_ENTITY_PACKET, AddItemEntityPacket::class);

@@ -29,16 +29,27 @@ class AnimatePacket extends DataPacket{
 
 	public $action;
 	public $eid;
+	public $float;
 
 	public function decode($protocol){
 		$this->action = $this->getVarInt();
 		$this->eid = $this->getEntityId();
+		if ($protocol < 107) {
+			if ($this->float & 0x80) {
+				$this->float = $this->getLFloat();
+			}
+		}
 	}
 
 	public function encode($protocol){
 		$this->reset($protocol);
 		$this->putVarInt($this->action);
 		$this->putEntityId($this->eid);
+		if ($protocol < 107) {
+			if ($this->float & 0x80) {
+				$this->putLFloat($this->float);
+			}
+		}
 	}
 
 }

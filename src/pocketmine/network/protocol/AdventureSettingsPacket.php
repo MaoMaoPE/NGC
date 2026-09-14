@@ -43,6 +43,7 @@ class AdventureSettingsPacket extends DataPacket{
 	public $noClip = false;
 	public $worldBuilder = false;
 	public $isFlying = false;
+	public $muted = false;
 
 	/*
 	 bit mask | flag name
@@ -75,6 +76,9 @@ class AdventureSettingsPacket extends DataPacket{
 		$this->noClip         = (bool) ($this->flags & (1 << 7));
 		$this->worldBuilder   = (bool) ($this->flags & (1 << 8));
 		$this->isFlying       = (bool) ($this->flags & (1 << 9));
+		if ($protocol < 107) {
+			$this->muted = (bool) ($this->flags & (1 << 10));
+		} 
 	}
 
 	public function encode($protocol){
@@ -90,7 +94,9 @@ class AdventureSettingsPacket extends DataPacket{
 		$this->flags |= ((int) $this->noClip)       << 7;
 		$this->flags |= ((int) $this->worldBuilder) << 8;
 		$this->flags |= ((int) $this->isFlying)     << 9;
-
+		if ($protocol < 107) {
+			$this->flags |= ((int) $this->muted)        << 10;
+		}
 		$this->putUnsignedVarInt($this->flags);
 		$this->putUnsignedVarInt($this->userPermission);
 	}
