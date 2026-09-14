@@ -76,6 +76,7 @@ use pocketmine\network\Network;
 use pocketmine\network\protocol\BatchPacket;
 use pocketmine\network\protocol\DataPacket;
 use pocketmine\network\protocol\Info as ProtocolInfo;
+use pocketmine\network\protocol\Info113;
 use pocketmine\network\protocol\Info102;
 use pocketmine\network\protocol\PlayerListPacket;
 use pocketmine\network\query\QueryHandler;
@@ -2491,7 +2492,9 @@ class Server{
 
 		$this->sendFullPlayerListData($player);
 		$protocol = $player->getProtocol();
-		if (in_array($protocol, Info102::ACCEPTED_PROTOCOLS)) {
+		if (in_array($protocol, Info113::ACCEPTED_PROTOCOLS)) {
+		    $protocol = Info113::CURRENT_PROTOCOL;
+		} elseif (in_array($protocol, Info102::ACCEPTED_PROTOCOLS)) {
 		    $protocol = Info102::CURRENT_PROTOCOL;
 		} else {
 		    $protocol = ProtocolInfo::CURRENT_PROTOCOL;

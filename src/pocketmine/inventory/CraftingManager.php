@@ -24,6 +24,7 @@ use pocketmine\item\Item;
 use pocketmine\item\Potion;
 use pocketmine\network\protocol\CraftingDataPacket;
 use pocketmine\network\protocol\Info;
+use pocketmine\network\protocol\Info113;
 use pocketmine\network\protocol\Info102;
 use pocketmine\Server;
 use pocketmine\utils\Config;
@@ -92,6 +93,7 @@ class CraftingManager{
 		}
 
 		$this->buildCraftingDataCache(Info::CURRENT_PROTOCOL);
+		$this->buildCraftingDataCache(Info113::CURRENT_PROTOCOL);
 		$this->buildCraftingDataCache(Info102::CURRENT_PROTOCOL);
 	}
 
