@@ -457,6 +457,25 @@ class Network {
 		$this->registerPacket113(Info113::ADD_PLAYER_PACKET, AddPlayerPacket::class);
 		$this->registerPacket113(Info113::ADVENTURE_SETTINGS_PACKET, AdventureSettingsPacket::class);
 		$this->registerPacket113(Info113::ANIMATE_PACKET, AnimatePacket::class);
+		$this->registerPacket113(Info113::AVAILABLE_COMMANDS_PACKET, AvailableCommandsPacket::class);
+		$this->registerPacket113(0xfe, BatchPacket::class);
+		$this->registerPacket113(Info113::BLOCK_ENTITY_DATA_PACKET, BlockEntityDataPacket::class);
+		$this->registerPacket113(Info113::BLOCK_EVENT_PACKET, BlockEventPacket::class);
+ 		$this->registerPacket113(Info113::BOSS_EVENT_PACKET	, BossEventPacket::class);
+		$this->registerPacket113(Info113::CAMERA_PACKET, CameraPacket::class);
+		$this->registerPacket113(Info113::CHANGE_DIMENSION_PACKET, ChangeDimensionPacket::class);
+		$this->registerPacket113(Info113::CHUNK_RADIUS_UPDATED_PACKET, ChunkRadiusUpdatedPacket::class);
+		$this->registerPacket113(Info113::CLIENTBOUND_MAP_ITEM_DATA_PACKET, ClientboundMapItemDataPacket::class);	
+		$this->registerPacket113(Info113::CLIENT_TO_SERVER_HANDSHAKE_PACKET, ClientToServerHandshakePacket::class);
+		$this->registerPacket113(Info113::COMMAND_STEP_PACKET, CommandStepPacket::class);
+		$this->registerPacket113(Info113::CONTAINER_CLOSE_PACKET, ContainerClosePacket::class);
+		$this->registerPacket113(Info113::CONTAINER_OPEN_PACKET, ContainerOpenPacket::class);
+		$this->registerPacket113(Info113::CONTAINER_SET_CONTENT_PACKET, ContainerSetContentPacket::class);
+		$this->registerPacket113(Info113::CONTAINER_SET_DATA_PACKET, ContainerSetDataPacket::class);
+		$this->registerPacket113(Info113::CONTAINER_SET_SLOT_PACKET, ContainerSetSlotPacket::class);
+		$this->registerPacket113(Info113::CRAFTING_DATA_PACKET, CraftingDataPacket::class);
+		$this->registerPacket113(Info113::CRAFTING_EVENT_PACKET, CraftingEventPacket::class);
+		$this->registerPacket113(Info113::DISCONNECT_PACKET, DisconnectPacket::class);
 
 		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);

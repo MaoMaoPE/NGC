@@ -38,7 +38,13 @@ class DisconnectPacket extends DataPacket{
 	public function encode($protocol){
 		$this->reset($protocol);
 		$this->putBool($this->hideDisconnectionScreen);
-		$this->putString($this->message);
+		if ($protocol > 107) {
+			if(!$this->hideDisconnectionScreen){
+				$this->putString($this->message);
+			}
+		} else {
+			$this->putString($this->message);
+		}
 	}
 
 }
