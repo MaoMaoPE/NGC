@@ -31,7 +31,7 @@ interface Info{
 	 * Actual Minecraft: PE protocol version
 	 */
 	const CURRENT_PROTOCOL = 107;
-	const ACCEPTED_PROTOCOLS = [100,101,102,105,106,107/*,110,111,112,113*/]; // 1.0.0 -> 1.1.0 的Protocol, 1.1.0的协议等待适配
+	const ACCEPTED_PROTOCOLS = [100,101,102,105,106,107,110,111,112,113]; // 1.0.0 -> 1.1.0 的Protocol, 1.1.0的协议等待适配
 	/**
 	 * @doc
 	 * by XinYue Neko(NewmoomCat)

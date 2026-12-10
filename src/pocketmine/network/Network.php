@@ -476,6 +476,15 @@ class Network {
 		$this->registerPacket113(Info113::CRAFTING_DATA_PACKET, CraftingDataPacket::class);
 		$this->registerPacket113(Info113::CRAFTING_EVENT_PACKET, CraftingEventPacket::class);
 		$this->registerPacket113(Info113::DISCONNECT_PACKET, DisconnectPacket::class);
+		$this->registerPacket113(Info113::DROP_ITEM_PACKET, DropItemPacket::class);
+		$this->registerPacket113(Info113::ENTITY_EVENT_PACKET, EntityEventPacket::class);
+		$this->registerPacket113(Info113::ENTITY_FALL_PACKET, PlayerFallPacket::class);
+		$this->registerPacket113(Info113::EXPLODE_PACKET, ExplodePacket::class);
+		$this->registerPacket113(Info113::FULL_CHUNK_DATA_PACKET, FullChunkDataPacket::class);
+		$this->registerPacket113(Info113::HURT_ARMOR_PACKET, HurtArmorPacket::class);
+		$this->registerPacket113(Info113::INTERACT_PACKET, InteractPacket::class);
+		$this->registerPacket113(Info113::INVENTORY_ACTION_PACKET, InventoryActionPacket::class);
+		$this->registerPacket113(Info113::ITEM_FRAME_DROP_ITEM_PACKET, ItemFrameDropItemPacket::class);
 
 		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
