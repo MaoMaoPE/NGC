@@ -70,6 +70,7 @@ use pocketmine\network\protocol\LevelSoundEventPacket;
 use pocketmine\network\protocol\LoginPacket;
 use pocketmine\network\protocol\MapInfoRequestPacket;
 use pocketmine\network\protocol\MobArmorEquipmentPacket;
+use pocketmine\network\protocol\MobEffectPacket;
 use pocketmine\network\protocol\MobEquipmentPacket;
 use pocketmine\network\protocol\MoveEntityPacket;
 use pocketmine\network\protocol\MovePlayerPacket;
@@ -485,6 +486,21 @@ class Network {
 		$this->registerPacket113(Info113::INTERACT_PACKET, InteractPacket::class);
 		$this->registerPacket113(Info113::INVENTORY_ACTION_PACKET, InventoryActionPacket::class);
 		$this->registerPacket113(Info113::ITEM_FRAME_DROP_ITEM_PACKET, ItemFrameDropItemPacket::class);
+		$this->registerPacket113(Info113::LEVEL_EVENT_PACKET, LevelEventPacket::class);
+		$this->registerPacket113(Info113::LEVEL_SOUND_EVENT_PACKET, LevelSoundEventPacket::class);
+		$this->registerPacket113(Info113::LOGIN_PACKET, LoginPacket::class);
+		$this->registerPacket113(Info113::MAP_INFO_REQUEST_PACKET, MapInfoRequestPacket::class);
+		$this->registerPacket113(Info113::MOB_ARMOR_EQUIPMENT_PACKET, MobArmorEquipmentPacket::class);
+		$this->registerPacket113(Info113::MOB_EFFECT_PACKET, MobEffectPacket::class);
+		$this->registerPacket113(Info113::MOB_EQUIPMENT_PACKET, MobEquipmentPacket::class);
+		$this->registerPacket113(Info113::MOVE_ENTITY_PACKET, MoveEntityPacket::class);
+		$this->registerPacket113(Info113::MOVE_PLAYER_PACKET, MovePlayerPacket::class);
+		$this->registerPacket113(Info113::PLAYER_ACTION_PACKET, PlayerActionPacket::class);
+		$this->registerPacket113(Info113::PLAYER_INPUT_PACKET, PlayerInputPacket::class);
+		$this->registerPacket113(Info113::PLAYER_LIST_PACKET, PlayerListPacket::class);
+		$this->registerPacket113(Info113::PLAY_SOUND_PACKET, PlaySoundPacket::class);
+		$this->registerPacket113(Info113::PLAY_STATUS_PACKET, PlayStatusPacket::class);
+		$this->registerPacket113(Info113::REMOVE_BLOCK_PACKET, RemoveBlockPacket::class);
 
 		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
