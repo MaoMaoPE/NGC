@@ -501,6 +501,18 @@ class Network {
 		$this->registerPacket113(Info113::PLAY_SOUND_PACKET, PlaySoundPacket::class);
 		$this->registerPacket113(Info113::PLAY_STATUS_PACKET, PlayStatusPacket::class);
 		$this->registerPacket113(Info113::REMOVE_BLOCK_PACKET, RemoveBlockPacket::class);
+		$this->registerPacket113(Info113::REMOVE_ENTITY_PACKET, RemoveEntityPacket::class);
+		$this->registerPacket113(Info113::REPLACE_ITEM_IN_SLOT_PACKET, ReplaceItemInSlotPacket::class);
+		$this->registerPacket113(Info113::REQUEST_CHUNK_RADIUS_PACKET, RequestChunkRadiusPacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACK_CHUNK_DATA_PACKET, ResourcePackChunkDataPacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACK_CHUNK_REQUEST_PACKET, ResourcePackChunkRequestPacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACK_CLIENT_RESPONSE_PACKET, ResourcePackClientResponsePacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACK_DATA_INFO_PACKET, ResourcePackDataInfoPacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACK_STACK_PACKET, ResourcePackStackPacket::class);
+		$this->registerPacket113(Info113::RESOURCE_PACKS_INFO_PACKET, ResourcePacksInfoPacket::class);
+		$this->registerPacket113(Info113::RESPAWN_PACKET, RespawnPacket::class);
+		$this->registerPacket113(Info113::RIDER_JUMP_PACKET, RiderJumpPacket::class);
+		$this->registerPacket113(Info113::SERVER_TO_CLIENT_HANDSHAKE_PACKET, ServerToClientHandshakePacket::class);
 
 		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
