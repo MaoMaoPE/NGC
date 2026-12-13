@@ -512,7 +512,29 @@ class Network {
 		$this->registerPacket113(Info113::RESOURCE_PACKS_INFO_PACKET, ResourcePacksInfoPacket::class);
 		$this->registerPacket113(Info113::RESPAWN_PACKET, RespawnPacket::class);
 		$this->registerPacket113(Info113::RIDER_JUMP_PACKET, RiderJumpPacket::class);
+		$this->registerPacket113(Info113::SHOW_CREDITS_PACKET, ShowCreditsPacket::class);
 		$this->registerPacket113(Info113::SERVER_TO_CLIENT_HANDSHAKE_PACKET, ServerToClientHandshakePacket::class);
+		$this->registerPacket113(Info113::SET_COMMANDS_ENABLED_PACKET, SetCommandsEnabledPacket::class);
+		$this->registerPacket113(Info113::SET_DIFFICULTY_PACKET, SetDifficultyPacket::class);
+		$this->registerPacket113(Info113::SET_ENTITY_DATA_PACKET, SetEntityDataPacket::class);
+		$this->registerPacket113(Info113::SET_ENTITY_LINK_PACKET, SetEntityLinkPacket::class);
+		$this->registerPacket113(Info113::SET_ENTITY_MOTION_PACKET, SetEntityMotionPacket::class);
+		$this->registerPacket113(Info113::SET_HEALTH_PACKET, SetHealthPacket::class);
+		$this->registerPacket113(Info113::SET_PLAYER_GAME_TYPE_PACKET, SetPlayerGameTypePacket::class);
+		$this->registerPacket113(Info113::SET_SPAWN_POSITION_PACKET, SetSpawnPositionPacket::class);
+		$this->registerPacket113(Info113::SET_TIME_PACKET, SetTimePacket::class);
+		$this->registerPacket113(Info113::SPAWN_EXPERIENCE_ORB_PACKET, SpawnExperienceOrbPacket::class);
+		$this->registerPacket113(Info113::START_GAME_PACKET, StartGamePacket::class);
+		$this->registerPacket113(Info113::TAKE_ITEM_ENTITY_PACKET, TakeItemEntityPacket::class);
+		$this->registerPacket113(Info113::TEXT_PACKET, TextPacket::class);
+		$this->registerPacket113(Info113::TRANSFER_PACKET, TransferPacket::class);
+		$this->registerPacket113(Info113::UPDATE_BLOCK_PACKET, UpdateBlockPacket::class);
+		$this->registerPacket113(Info113::UPDATE_TRADE_PACKET, UpdateTradePacket::class);
+		$this->registerPacket113(Info113::USE_ITEM_PACKET, UseItemPacket::class);
+		$this->registerPacket113(Info113::BLOCK_PICK_REQUEST_PACKET, BlockPickRequestPacket::class);
+		$this->registerPacket113(Info113::COMMAND_BLOCK_UPDATE_PACKET, CommandBlockUpdatePacket::class);
+		$this->registerPacket113(Info113::SET_TITLE_PACKET, SetTitlePacket::class);
+		$this->registerPacket113(Info113::STOP_SOUND_PACKET, StopSoundPacket::class);
 
 		/** 1.0.0 ~ 1.0.4 Packets */
 	    $this->registerPacket102(Info102::ADD_ENTITY_PACKET, AddEntityPacket::class);
