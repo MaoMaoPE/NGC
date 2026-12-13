@@ -498,7 +498,6 @@ class Network {
 		$this->registerPacket113(Info113::PLAYER_ACTION_PACKET, PlayerActionPacket::class);
 		$this->registerPacket113(Info113::PLAYER_INPUT_PACKET, PlayerInputPacket::class);
 		$this->registerPacket113(Info113::PLAYER_LIST_PACKET, PlayerListPacket::class);
-		$this->registerPacket113(Info113::PLAY_SOUND_PACKET, PlaySoundPacket::class);
 		$this->registerPacket113(Info113::PLAY_STATUS_PACKET, PlayStatusPacket::class);
 		$this->registerPacket113(Info113::REMOVE_BLOCK_PACKET, RemoveBlockPacket::class);
 		$this->registerPacket113(Info113::REMOVE_ENTITY_PACKET, RemoveEntityPacket::class);
@@ -533,6 +532,7 @@ class Network {
 		$this->registerPacket113(Info113::USE_ITEM_PACKET, UseItemPacket::class);
 		$this->registerPacket113(Info113::BLOCK_PICK_REQUEST_PACKET, BlockPickRequestPacket::class);
 		$this->registerPacket113(Info113::COMMAND_BLOCK_UPDATE_PACKET, CommandBlockUpdatePacket::class);
+		$this->registerPacket113(Info113::PLAY_SOUND_PACKET, PlaySoundPacket::class);
 		$this->registerPacket113(Info113::SET_TITLE_PACKET, SetTitlePacket::class);
 		$this->registerPacket113(Info113::STOP_SOUND_PACKET, StopSoundPacket::class);
 
