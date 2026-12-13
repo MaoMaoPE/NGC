@@ -25,7 +25,6 @@
 namespace pocketmine\block;
 
 use pocketmine\item\Item;
-use Override;
 use pocketmine\item\Tool;
 use pocketmine\level\Level;
 use pocketmine\Player;
