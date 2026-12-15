@@ -123,7 +123,7 @@ class Color {
 	 * @param $g
 	 * @param $b
 	 */
-	public function __construct($r, $g, $b, $a = null){
+	public function __construct($r = null, $g = null, $b = null, $a = null){
 		$this->red = $r & 0xff;
 		$this->green = $g & 0xff;
 		$this->blue = $b & 0xff;

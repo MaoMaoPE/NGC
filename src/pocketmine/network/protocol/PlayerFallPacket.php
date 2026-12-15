@@ -33,11 +33,13 @@ class PlayerFallPacket extends DataPacket{
 
 
 	public function decode($protocol){
-		if ($protocol > 107) // 1.1.x 
+		if ($protocol > 107) {
 			$this->entityRuntimeId = $this->getEntityId();
-		$this->fallDistance = $this->getLFloat();
-		if ($protocol > 107) // 1.1.x
+			$this->fallDistance = $this->getLFloat();
 			$this->bool1 = $this->getBool();
+		} else {
+			$this->fallDistance = $this->getLFloat();
+		}
 	}
 
 	public function encode($protocol){

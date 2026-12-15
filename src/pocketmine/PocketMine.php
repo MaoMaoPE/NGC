@@ -27,7 +27,7 @@ namespace pocketmine {
 	const NAME = "GenisysPro";
 	const VERSION = "1.3dev";
 	const API_VERSION = "3.0.1";
-	const CODENAME = "Warwickshire";
+	const CODENAME = "Buenos Aires";
 	const GENISYS_API_VERSION = '3.0.0';
 
 	/*
