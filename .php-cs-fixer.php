@@ -26,4 +26,5 @@ EOF]
 	])
 	->setFinder($finder)
 	->setIndent("\t")
-	->setLineEnding("\n");
+	->setLineEnding("\n")
+	->setUnsupportedPhpVersionAllowed(true);
