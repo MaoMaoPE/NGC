@@ -46,7 +46,7 @@ class VersionCommand extends VanillaCommand{
 
 		if(\count($args) === 0){
 			$version = implode(", ",Info::MINECRAFT_VERSION);
-			$sender->sendMessage("--------------- Server information --------------");
+			$sender->sendMessage("----------------- Server information ----------------");
 			$sender->sendMessage("Neko's Genisys (" . $sender->getServer()->getName() . ") core server (" . $sender->getServer()->getShortGitCommit() . ")");
 			$sender->sendMessage("Made by XinYueNeko");
 			$sender->sendMessage("Codename \"". $sender->getServer()->getCodename() . "\" & PHP Version \"" . PHP_VERSION . "\"");
