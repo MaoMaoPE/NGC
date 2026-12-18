@@ -198,6 +198,7 @@ abstract class Entity extends Location implements Metadatable{
 		Entity::registerEntity(PrimedTNT::class);
 		Entity::registerEntity(Rabbit::class);
 		Entity::registerEntity(Sheep::class);
+		Entity::registerEntity(Shulker::class);
 		Entity::registerEntity(Silverfish::class);
 		Entity::registerEntity(Skeleton::class);
 		Entity::registerEntity(Slime::class);
@@ -332,7 +333,7 @@ abstract class Entity extends Location implements Metadatable{
 
 	protected $riding = null;
 
-	/** @var PressurePlate */
+	/** @var PressurePlate[] */
 	protected $activatedPressurePlates = [];
 
 	public $dropExp = [0, 0];

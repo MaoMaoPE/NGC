@@ -42,9 +42,10 @@ class Color {
 	const COLOR_DYE_ORANGE = 14;
 	const COLOR_DYE_WHITE = 15;
 
-	private $red = 0;
-	private $green = 0;
-	private $blue = 0;
+	private $red;
+	private $green;
+	private $blue;
+	private $a;
 
 	/** @var \SplFixedArray */
 	public static $dyeColors = null;
@@ -71,10 +72,22 @@ class Color {
 		}
 	}
 
+	/**
+	 * @param $r
+	 * @param $g
+	 * @param $b
+	 *
+	 * @return Color
+	 */
 	public static function getRGB($r, $g, $b){
 		return new Color((int) $r, (int) $g, (int) $b);
 	}
 
+	/**
+	 * @param Color[] ...$colors
+	 *
+	 * @return Color
+	 */
 	public static function averageColor(Color ...$colors){
 		$tr = 0;//total red
 		$tg = 0;//green
@@ -89,6 +102,11 @@ class Color {
 		return Color::getRGB($tr / $count, $tg / $count, $tb / $count);
 	}
 
+	/**
+	 * @param $id
+	 *
+	 * @return mixed|Color
+	 */
 	public static function getDyeColor($id){
 		if(isset(self::$dyeColors[$id])){
 			return clone self::$dyeColors[$id];
@@ -96,29 +114,64 @@ class Color {
 		return Color::getRGB(0, 0, 0);
 	}
 
-	public function __construct($r, $g, $b){
-		$this->red = $r;
-		$this->green = $g;
-		$this->blue = $b;
+	/**
+	 * Color constructor.
+	 *
+	 * @param $r
+	 * @param $g
+	 * @param $b
+	 */
+	public function __construct($r = null, $g = null, $b = null, $a = null){
+		$this->red = $r & 0xff;
+		$this->green = $g & 0xff;
+		$this->blue = $b & 0xff;
+		$this->a = $a & 0xff;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getRed(){
 		return (int) $this->red;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getBlue(){
 		return (int) $this->blue;
 	}
 
+	/**
+	 * @return int
+	 */
 	public function getGreen(){
 		return (int) $this->green;
 	}
 
+	public static function fromRGB($code) {
+		return new Color(($code >> 16) & 0xff, ($code >> 8) & 0xff, $code & 0xff);
+	}
+
+	public static function fromARGB($code){
+		return new Color(($code >> 16) & 0xff, ($code >> 8) & 0xff, $code & 0xff, ($code >> 24) & 0xff);
+	}
+
+	public static function fromABGR($code){
+		return new Color($code & 0xff, ($code >> 8) & 0xff, ($code >> 16) & 0xff, ($code >> 24) & 0xff);
+	}
+
+	/**
+	 * @return int
+	 */
 	public function getColorCode(){
 		return ($this->red << 16 | $this->green << 8 | $this->blue) & 0xffffff;
 	}
 
+	/**
+	 * @return string
+	 */
 	public function __toString(){
-		return "Color(red:" . $this->red . ", green:" . $this->green . ", blue:" . $this->blue . ")";
+		return "Color(red:" . $this->red . ", green:" . $this->green . ", blue:" . $this->blue . ", a:" . $this->a . ")";
 	}
 }

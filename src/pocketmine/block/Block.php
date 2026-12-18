@@ -293,6 +293,9 @@ class Block extends Position implements BlockIds, Metadatable{
 			self::$list[self::END_PORTAL] = EndPortal::class;
 			self::$list[self::END_GATEWAY] = EndGateway::class;
 
+			self::$list[self::CONCRETE] = Concrete::class;
+			self::$list[self::CONCRETE_POWDER] = ConcretePowder::class;
+
 			self::$list[self::PISTON] = Piston::class;
 			self::$list[self::STICKY_PISTON] = StickyPiston::class;
 			self::$list[self::PISTON_HEAD] = PistonHead::class;

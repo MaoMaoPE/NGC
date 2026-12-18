@@ -48,6 +48,7 @@ abstract class Tile extends Position{
 	const HOPPER = "Hopper";
 	const BEACON = "Beacon";
 	const ENDER_CHEST = "EnderChest";
+	const BED = "Bed";
 	const PISTON_ARM = "PistonArm";
 
 	public static $tileCount = 1;
@@ -76,6 +77,7 @@ abstract class Tile extends Position{
 	public static function init(){
 		self::registerTile(Beacon::class);
 		self::registerTile(BeaconDelayedCheckTask::class);
+		self::registerTile(Bed::class);
 		self::registerTile(BrewingStand::class);
 		self::registerTile(Cauldron::class);
 		self::registerTile(Chest::class);

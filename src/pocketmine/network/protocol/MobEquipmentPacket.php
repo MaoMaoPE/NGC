@@ -30,13 +30,17 @@ class MobEquipmentPacket extends DataPacket{
 	public $slot;
 	public $selectedSlot;
 	public $unknownByte;
+	public $windowId;
 
 	public function decode($protocol){
 		$this->eid = $this->getEntityId(); //EntityRuntimeID
 		$this->item = $this->getSlot();
 		$this->slot = $this->getByte();
 		$this->selectedSlot = $this->getByte();
-		$this->unknownByte = $this->getByte();
+		if ($protocol > 107)
+			$this->windowId = $this->getByte();
+		else
+			$this->unknownByte = $this->getByte(); // windowId
 	}
 
 	public function encode($protocol){
@@ -45,7 +49,10 @@ class MobEquipmentPacket extends DataPacket{
 		$this->putSlot($this->item);
 		$this->putByte($this->slot);
 		$this->putByte($this->selectedSlot);
-		$this->putByte($this->unknownByte);
+		if ($protocol > 107) 
+			$this->putByte($this->windowId);
+		else
+			$this->putByte($this->unknownByte);
 	}
 
 }

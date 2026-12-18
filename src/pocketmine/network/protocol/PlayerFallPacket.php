@@ -25,13 +25,27 @@ namespace pocketmine\network\protocol;
 class PlayerFallPacket extends DataPacket{
 	const NETWORK_ID = Info::PLAYER_FALL_PACKET;
 
+	public $entityRuntimeId;
 	public $fallDistance;
+	public $bool1;
+
 
 	public function decode($protocol){
-		$this->fallDistance = $this->getLFloat();
+		if ($protocol > 107) {
+			$this->entityRuntimeId = $this->getEntityId();
+			$this->fallDistance = $this->getLFloat();
+			$this->bool1 = $this->getBool();
+		} else {
+			$this->fallDistance = $this->getLFloat();
+		}
 	}
 
 	public function encode($protocol){
-
+		if ($protocol > 107) {
+			$this->reset($protocol);
+			$this->putEntityId($this->entityRuntimeId);
+			$this->putLFloat($this->fallDistance);
+			$this->putBool($this->bool1);
+		}
 	}
 }
