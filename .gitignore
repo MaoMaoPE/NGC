@@ -16,6 +16,9 @@ resource_packs/*
 .idea/
 nbproject/*
 .vscode/*
+.settings/
+.buildpath
+.projcet
 
 # Windows image file caches
 Thumbs.db
@@ -34,3 +37,7 @@ Desktop.ini
 
 # PHP-CS-Fixer
 *.cache
+
+# Composer
+vendor/
+*.lock

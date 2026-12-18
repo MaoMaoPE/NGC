@@ -1,0 +1,31 @@
+{
+    "name": "maomaope/ngc",
+    "description": "1.0.0 ~ 1.1.7 server based GenisysPro",
+    "type": "project",
+    "require": {
+        "php": "^8.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "2.3.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "": ["src"]
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.0.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "install-dev": [
+            "composer install"
+        ],
+        "make-server": [
+            "@php -dphar.readonly=0 ci/server-phar.php"
+        ]
+    }
+}
