@@ -281,7 +281,7 @@ namespace pocketmine {
 
 	if(isset($opts["enable-profiler"])){
 		if(function_exists("profiler_enable")){
-			profiler_enable();
+			\profiler_enable();
 			$logger->notice("Execution is being profiled");
 		}else{
 			$logger->notice("No profiler found. Please install https://github.com/krakjoe/profiler");
@@ -325,7 +325,7 @@ namespace pocketmine {
 	function getTrace($start = 1, $trace = null){
 		if($trace === null){
 			if(function_exists("xdebug_get_function_stack")){
-				$trace = array_reverse(xdebug_get_function_stack());
+				$trace = array_reverse(\xdebug_get_function_stack());
 			}else{
 				$e = new \Exception();
 				$trace = $e->getTrace();

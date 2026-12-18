@@ -4,7 +4,9 @@ parameters:
     - ci/phpstan
     - src
   stubFiles:
-    - src/spl/stubs/leveldb.php
-    - src/spl/stubs/pthreads.php
-    - src/spl/stubs/weakref.php
-    - src/spl/stubs/yaml.php
+    - ci/phpstan/stubs/leveldb.stub
+    - ci/phpstan/stubs/pthreads.stub
+    - ci/phpstan/stubs/weakref.stub
+    - ci/phpstan/stubs/xdebug.stub
+    - ci/phpstan/stubs/yaml.stub
+     
