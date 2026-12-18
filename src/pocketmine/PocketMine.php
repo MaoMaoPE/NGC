@@ -27,7 +27,7 @@ namespace pocketmine {
 	const NAME = "GenisysPro";
 	const VERSION = "1.3dev";
 	const API_VERSION = "3.0.1";
-	const CODENAME = "Buenos Aires";
+	const CODENAME = "Warwickshire";
 	const GENISYS_API_VERSION = '3.0.0';
 
 	/*
@@ -43,8 +43,8 @@ namespace pocketmine {
 		@define('pocketmine\PATH', \getcwd() . DIRECTORY_SEPARATOR);
 	}
 
-	if(version_compare("7.2", PHP_VERSION) > 0){
-		echo "[CRITICAL] You must use PHP >= 7.2" . PHP_EOL;
+	if(version_compare("7.0", PHP_VERSION) > 0){
+		echo "[CRITICAL] You must use PHP >= 7.0" . PHP_EOL;
 		echo "[CRITICAL] Please use the installer provided on the homepage." . PHP_EOL;
 		exit(1);
 	}
@@ -446,7 +446,7 @@ namespace pocketmine {
 	}
 
 	if(\Phar::running(true) === ""){
-		$logger->warning("Non-packaged GenisysPro installation detected, do not use on production.");
+		$logger->warning("Non-packaged Genisys installation detected, do not use on production.");
 	}
 
 	ThreadManager::init();

@@ -38,44 +38,32 @@ class PlaySoundPacket extends DataPacket{
 	const NETWORK_ID = Info::PLAY_SOUND_PACKET;
 
 	public $unknown;
-	public $sound;
 	public $x;
 	public $y;
 	public $z;
 	public $unknown1;
 	public $unknown2;
-	public $volume;
-	public $float;
 
 	public function decode($protocol){
-		if ($protocol > 107)
-			$this->sound = $this->getString();
-		else
-			$this->unknown = $this->getString();
+		$this->unknown = $this->getString();
 		$this->getBlockCoords($this->x, $this->y, $this->z); //Not sure if it's BlockCoords
-		if ($protocol > 107) {
-			$this->volume = $this->getFloat();
-			$this->float = $this->getFloat();
-		} else {
-			$this->unknown1 = $this->getFloat();
-			$this->unknown2 = $this->getFloat();
-		}
+		$this->unknown1 = $this->getFloat();
+		$this->unknown2 = $this->getFloat();
 	}
 
 	public function encode($protocol){
 		$this->reset($protocol);
-		if ($protocol > 107)
-			$this->putString($this->sound);
-		else
-			$this->putString($this->unknown);
+		$this->putString($this->unknown);
 		$this->putBlockCoords($this->x, $this->y, $this->z); //Not sure if it's BlockCoords
-		if ($protocol > 107) {
-			$this->putFloat($this->volume);
-			$this->putFloat($this->float);
-		} else {
-			$this->putFloat($this->unknown1);
-			$this->putFloat($this->unknown2);
-		}
+		$this->putFloat($this->unknown1);
+		$this->putFloat($this->unknown2);
+	}
+
+	/**
+	 * @return PacketName|string
+     */
+	public function getName(){
+		return "PlaySoundPacket";
 	}
 
 }

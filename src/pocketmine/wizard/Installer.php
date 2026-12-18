@@ -57,7 +57,7 @@ class Installer{
 		echo "[*] GenisysPro set-up wizard\n";
 		echo "[*] Please select a language:\n";
 		foreach(InstallerLang::$languages as $short => $native){
-			echo " {$short} => {$native}\n";
+			echo " $native => $short\n";
 		}
 		do{
 			echo "[?] Language (eng): ";

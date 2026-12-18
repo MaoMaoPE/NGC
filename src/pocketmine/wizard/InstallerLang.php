@@ -27,7 +27,7 @@ class InstallerLang{
 		"eng" => "English",
 		"chs" => "简体中文",
 		"zho" => "繁體中文",
-		"bra" => "Português (Brasil)",
+		"bra" => "Português (Brazil)",
 		"jpn" => "日本語",
 		"kor" => "한국어",
 	];

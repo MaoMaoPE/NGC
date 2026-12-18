@@ -56,34 +56,18 @@ class ResourcePackStackPacket extends DataPacket{
 
 	public function encode($protocol){
 		$this->reset($protocol);
-		if ($protocol > 107) {
-			$this->putBool($this->mustAccept);
+		$this->putBool($this->mustAccept);
 
-			$this->putUnsignedVarInt(count($this->behaviorPackStack));
-			foreach($this->behaviorPackStack as $entry){
-				$this->putString($entry->getPackId());
-				$this->putString($entry->getPackVersion());
-			}
+		$this->putLShort(count($this->behaviorPackStack));
+		foreach($this->behaviorPackStack as $entry){
+			$this->putString($entry->getPackId());
+			$this->putString($entry->getPackVersion());
+		}
 
-			$this->putUnsignedVarInt(count($this->resourcePackStack));
-			foreach($this->resourcePackStack as $entry){
-				$this->putString($entry->getPackId());
-				$this->putString($entry->getPackVersion());
-			}
-		} else {
-			$this->putBool($this->mustAccept);
-
-			$this->putLShort(count($this->behaviorPackStack));
-			foreach($this->behaviorPackStack as $entry){
-				$this->putString($entry->getPackId());
-				$this->putString($entry->getPackVersion());
-			}
-
-			$this->putLShort(count($this->resourcePackStack));
-			foreach($this->resourcePackStack as $entry){
-				$this->putString($entry->getPackId());
-				$this->putString($entry->getPackVersion());
-			}
+		$this->putLShort(count($this->resourcePackStack));
+		foreach($this->resourcePackStack as $entry){
+			$this->putString($entry->getPackId());
+			$this->putString($entry->getPackVersion());
 		}
 	}
 

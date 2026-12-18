@@ -26,35 +26,19 @@ namespace pocketmine\network\protocol;
 class InventoryActionPacket extends DataPacket{
 	const NETWORK_ID = Info::INVENTORY_ACTION_PACKET;
 
-	public $actionId;
 	public $uvarint0;
 	public $item;
 	public $varint1;
 	public $varint2;
-	public $enchantmentId = 0;
-	public $enchantmentLevel = 0;
 
 	public function decode($protocol){
-		if ($protocol > 107) {
-			$this->actionId = $this->getUnsignedVarInt();
-			$this->item = $this->getSlot();
-			$this->enchantmentId = $this->getVarInt();
-			$this->enchantmentLevel = $this->getVarInt();
-		}
 
 	}
 
 	public function encode($protocol){
+		$this->putUnsignedVarInt($this->uvarint0);
 		$this->putSlot($this->item);
-		if ($protocol > 107) {
-			$this->reset($protocol);
-			$this->putUnsignedVarInt($this->actionId);
-			$this->putVarInt($this->enchantmentId);
-			$this->putVarInt($this->enchantmentLevel);
-		} else {	
-			$this->putUnsignedVarInt($this->uvarint0);
-			$this->putVarInt($this->varint1);
-			$this->putVarInt($this->varint2);
-		}
+		$this->putVarInt($this->varint1);
+		$this->putVarInt($this->varint2);
 	}
 }

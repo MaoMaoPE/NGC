@@ -217,7 +217,7 @@ class AsyncExplosion extends AsyncTask{
 		if($this->whatType === 'entity'){
 			$what = $level->getEntity($this->whatId);
 		}elseif($this->whatType === 'block'){
-			[$bx, $by, $bz] = $this->whatId;
+			list($bx, $by, $bz) = $this->whatId;
 			$what = $level->getBlock(new Vector3($bx, $by, $bz));
 		}
 

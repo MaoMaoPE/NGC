@@ -27,9 +27,9 @@ class RakLibServer extends \Thread{
 
 	protected $shutdown;
 
-	/** @var \Threaded|array */
+	/** @var \Threaded */
 	protected $externalQueue;
-	/** @var \Threaded|array */
+	/** @var \Threaded */
 	protected $internalQueue;
 
 	protected $mainPath;
