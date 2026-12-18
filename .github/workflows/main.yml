@@ -21,16 +21,12 @@ jobs:
                 pm-version-major: '4'
 
             - name: Run Build
-              shell: bash
-              run: sh ./ci/build.sh --genisyspro
-
-            - name: Rename phar file
-              run: mv plugins/GenisysPro/GenisysPro*.phar plugins/GenisysPro/PocketMine-MP.phar
+              run: php -dphar.readonly=0 ci/server-phar.php
 
             - name: Upload Phar
               uses: actions/upload-artifact@v7
               with:
                 name: PocketMine-MP.phar
-                path: ./plugins/GenisysPro/PocketMine-MP.phar
+                path: ./GenisysPro.phar
                 archive: 'false'
                 if-no-files-found: 'error'
