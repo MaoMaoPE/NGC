@@ -24,8 +24,6 @@ namespace pocketmine {
 	use pocketmine\utils\Terminal;
 	use pocketmine\utils\Utils;
 	use pocketmine\wizard\Installer;
-use function getcwd;
-use function profiler_enable;
 
 	const NAME = "GenisysPro";
 	const VERSION = "1.3dev";
