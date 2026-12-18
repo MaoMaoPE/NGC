@@ -1,23 +1,21 @@
 <?php
 
 /*
- *
- *  ____            _        _   __  __ _                  __  __ ____
- * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
- * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
- * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
- * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author PocketMine Team
- * @link http://www.pocketmine.net/
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
- *
-*/
+ */
 
 namespace pocketmine\inventory;
 
@@ -151,11 +149,11 @@ class BaseTransaction implements Transaction{
 
 			if($countDiff < 0){	//Count decreased
 				return ["in" => null,
-						"out" => $item];
+					"out" => $item];
 			}elseif($countDiff > 0){ //Count increased
 				return [
-						"in" => $item,
-						"out" => null];
+					"in" => $item,
+					"out" => null];
 			}else{
 				//Should be impossible (identical items and no count change)
 				//This should be caught by the first condition even if it was possible
@@ -164,17 +162,17 @@ class BaseTransaction implements Transaction{
 		}elseif($sourceItem->getId() !== Item::AIR and $this->targetItem->getId() === Item::AIR){
 			//Slot emptied (item removed)
 			return ["in" => null,
-					"out" => clone $sourceItem];
+				"out" => clone $sourceItem];
 
 		}elseif($sourceItem->getId() === Item::AIR and $this->targetItem->getId() !== Item::AIR){
 			//Slot filled (item added)
 			return ["in" => $this->getTargetItem(),
-					"out" => null];
+				"out" => null];
 
 		}else{
 			//Some other slot change - an item swap (tool damage changes will be ignored as they are processed server-side before any change is sent by the client
 			return ["in" => $this->getTargetItem(),
-					"out" => clone $sourceItem];
+				"out" => clone $sourceItem];
 		}
 	}
 

@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *  ____            _        _   __  __ _                  __  __ ____
- * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
- * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
- * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
- * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author PocketMine Team
- * @link   http://www.pocketmine.net/
- *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -29,10 +27,10 @@ use pocketmine\Player;
 class BlockBreakEvent extends BlockEvent implements Cancellable{
 	public static $handlerList = null;
 
-	/** @var \pocketmine\Player */
+	/** @var Player */
 	protected $player;
 
-	/** @var \pocketmine\item\Item */
+	/** @var Item */
 	protected $item;
 
 	/** @var bool */
@@ -43,7 +41,7 @@ class BlockBreakEvent extends BlockEvent implements Cancellable{
 		$this->block = $block;
 		$this->item = $item;
 		$this->player = $player;
-		$this->instaBreak = (bool)$instaBreak;
+		$this->instaBreak = (bool) $instaBreak;
 		$drops = $player->isSurvival() ? $block->getDrops($item) : [];
 		if($drops != null && is_numeric($drops[0]))
 			$this->blockDrops[] = Item::get($drops[0], $drops[1], $drops[2]);
@@ -83,6 +81,6 @@ class BlockBreakEvent extends BlockEvent implements Cancellable{
 	 * @param bool $instaBreak
 	 */
 	public function setInstaBreak($instaBreak){
-		$this->instaBreak = (bool)$instaBreak;
+		$this->instaBreak = (bool) $instaBreak;
 	}
 }

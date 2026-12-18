@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *  _____   _____   __   _   _   _____  __    __  _____
- * /  ___| | ____| |  \ | | | | /  ___/ \ \  / / /  ___/
- * | |     | |__   |   \| | | | | |___   \ \/ /  | |___
- * | |  _  |  __|  | |\   | | | \___  \   \  /   \___  \
- * | |_| | | |___  | | \  | | |  ___| |   / /     ___| |
- * \_____/ |_____| |_|  \_| |_| /_____/  /_/     /_____/
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
+ * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author iTX Technologies
- * @link https://itxtech.org
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -98,10 +96,10 @@ class CocoaBlock extends Solid {
         if ($target->getId() === Block::WOOD and $target->getDamage() === 3) {
             if ($face !== 0 and $face !== 1) {
                 $faces = [
-                    2 => 0,
-                    3 => 2,
-                    4 => 3,
-                    5 => 1,
+                	2 => 0,
+                	3 => 2,
+                	4 => 3,
+                	5 => 1,
                 ];
                 $this->meta = $faces[$face];
                 $this->getLevel()->setBlock($block, Block::get(Item::COCOA_BLOCK, $this->meta), true);

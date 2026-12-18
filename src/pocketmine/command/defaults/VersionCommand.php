@@ -1,23 +1,21 @@
 <?php
 
 /*
- *
- *  ____            _        _   __  __ _                  __  __ ____
- * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
- * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
- * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
- * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author PocketMine Team
- * @link http://www.pocketmine.net/
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
- *
-*/
+ */
 
 namespace pocketmine\command\defaults;
 
@@ -26,6 +24,12 @@ use pocketmine\event\TranslationContainer;
 use pocketmine\network\protocol\Info;
 use pocketmine\plugin\Plugin;
 use pocketmine\utils\TextFormat;
+use function count;
+use function stripos;
+use function strtolower;
+use const false;
+use const null;
+use const true;
 
 class VersionCommand extends VanillaCommand{
 
@@ -41,15 +45,15 @@ class VersionCommand extends VanillaCommand{
 
 	public function execute(CommandSender $sender, $currentAlias, array $args){
 		if(!$this->testPermission($sender)){
-			return \true;
+			return true;
 		}
 
-		if(\count($args) === 0){
+		if(count($args) === 0){
 			$version = implode(", ",Info::MINECRAFT_VERSION);
 			$sender->sendMessage("--------------- Server information --------------");
 			$sender->sendMessage("Neko's Genisys (" . $sender->getServer()->getName() . ") core server (" . $sender->getServer()->getShortGitCommit() . ")");
 			$sender->sendMessage("Made by XinYueNeko");
-			$sender->sendMessage("Codename \"". $sender->getServer()->getCodename() . "\" & PHP Version \"" . PHP_VERSION . "\"");
+			$sender->sendMessage("Codename \"" . $sender->getServer()->getCodename() . "\" & PHP Version \"" . PHP_VERSION . "\"");
 			$sender->sendMessage("MCPE Version: " . $version);
 		}else{
 			$pluginName = \implode(" ", $args);
@@ -58,15 +62,15 @@ class VersionCommand extends VanillaCommand{
 			if($exactPlugin instanceof Plugin){
 				$this->describeToSender($exactPlugin, $sender);
 
-				return \true;
+				return true;
 			}
 
-			$found = \false;
-			$pluginName = \strtolower($pluginName);
+			$found = false;
+			$pluginName = strtolower($pluginName);
 			foreach($sender->getServer()->getPluginManager()->getPlugins() as $plugin){
-				if(\stripos($plugin->getName(), $pluginName) !== \false){
+				if(stripos($plugin->getName(), $pluginName) !== false){
 					$this->describeToSender($plugin, $sender);
-					$found = \true;
+					$found = true;
 				}
 			}
 
@@ -75,23 +79,23 @@ class VersionCommand extends VanillaCommand{
 			}
 		}
 
-		return \true;
+		return true;
 	}
 
 	private function describeToSender(Plugin $plugin, CommandSender $sender){
 		$desc = $plugin->getDescription();
 		$sender->sendMessage(TextFormat::DARK_GREEN . $desc->getName() . TextFormat::WHITE . " version " . TextFormat::DARK_GREEN . $desc->getVersion());
 
-		if($desc->getDescription() != \null){
+		if($desc->getDescription() != null){
 			$sender->sendMessage($desc->getDescription());
 		}
 
-		if($desc->getWebsite() != \null){
+		if($desc->getWebsite() != null){
 			$sender->sendMessage("Website: " . $desc->getWebsite());
 		}
 
-		if(\count($authors = $desc->getAuthors()) > 0){
-			if(\count($authors) === 1){
+		if(count($authors = $desc->getAuthors()) > 0){
+			if(count($authors) === 1){
 				$sender->sendMessage("Author: " . \implode(", ", $authors));
 			}else{
 				$sender->sendMessage("Authors: " . \implode(", ", $authors));

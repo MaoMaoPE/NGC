@@ -1,23 +1,25 @@
 <?php
 
 /*
- * PocketMine Standard PHP Library
- * Copyright (C) 2014-2017 PocketMine Team <https://github.com/PocketMine/PocketMine-SPL>
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
-*/
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
+ *
+ */
 
-abstract class ThreadedLoggerAttachment extends \Threaded implements \LoggerAttachment{
+abstract class ThreadedLoggerAttachment extends Threaded implements LoggerAttachment{
 
-	/** @var \ThreadedLoggerAttachment */
+	/** @var ThreadedLoggerAttachment */
 	protected $attachment = null;
 
 	/**
@@ -26,7 +28,7 @@ abstract class ThreadedLoggerAttachment extends \Threaded implements \LoggerAtta
 	 */
 	public final function call($level, $message){
 		$this->log($level, $message);
-		if($this->attachment instanceof \ThreadedLoggerAttachment){
+		if($this->attachment instanceof ThreadedLoggerAttachment){
 			$this->attachment->call($level, $message);
 		}
 	}
@@ -34,8 +36,8 @@ abstract class ThreadedLoggerAttachment extends \Threaded implements \LoggerAtta
 	/**
 	 * @param ThreadedLoggerAttachment $attachment
 	 */
-	public function addAttachment(\ThreadedLoggerAttachment $attachment){
-		if($this->attachment instanceof \ThreadedLoggerAttachment){
+	public function addAttachment(ThreadedLoggerAttachment $attachment){
+		if($this->attachment instanceof ThreadedLoggerAttachment){
 			$this->attachment->addAttachment($attachment);
 		}else{
 			$this->attachment = $attachment;
@@ -45,8 +47,8 @@ abstract class ThreadedLoggerAttachment extends \Threaded implements \LoggerAtta
 	/**
 	 * @param ThreadedLoggerAttachment $attachment
 	 */
-	public function removeAttachment(\ThreadedLoggerAttachment $attachment){
-		if($this->attachment instanceof \ThreadedLoggerAttachment){
+	public function removeAttachment(ThreadedLoggerAttachment $attachment){
+		if($this->attachment instanceof ThreadedLoggerAttachment){
 			if($this->attachment === $attachment){
 				$this->attachment = null;
 				foreach($attachment->getAttachments() as $attachment){
@@ -57,18 +59,18 @@ abstract class ThreadedLoggerAttachment extends \Threaded implements \LoggerAtta
 	}
 
 	public function removeAttachments(){
-		if($this->attachment instanceof \ThreadedLoggerAttachment){
+		if($this->attachment instanceof ThreadedLoggerAttachment){
 			$this->attachment->removeAttachments();
 			$this->attachment = null;
 		}
 	}
 
 	/**
-	 * @return \ThreadedLoggerAttachment[]
+	 * @return ThreadedLoggerAttachment[]
 	 */
 	public function getAttachments(){
 		$attachments = [];
-		if($this->attachment instanceof \ThreadedLoggerAttachment){
+		if($this->attachment instanceof ThreadedLoggerAttachment){
 			$attachments[] = $this->attachment;
 			$attachments += $this->attachment->getAttachments();
 		}

@@ -1,23 +1,21 @@
 <?php
 
 /*
- *
- *  ____            _        _   __  __ _                  __  __ ____
- * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
- * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
- * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
- * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author PocketMine Team
- * @link http://www.pocketmine.net/
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
- *
-*/
+ */
 
 namespace pocketmine\utils;
 
@@ -81,42 +79,42 @@ class MainLogger extends \AttachableThreadedLogger{
 	}
 
 	public function emergency($message, $name = "EMERGENCY"){
-		$this->send($message, \LogLevel::EMERGENCY, $name, TextFormat::RED);
+		$this->send($message, LogLevel::EMERGENCY, $name, TextFormat::RED);
 	}
 
 	public function alert($message, $name = "ALERT"){
-		$this->send($message, \LogLevel::ALERT, $name, TextFormat::RED);
+		$this->send($message, LogLevel::ALERT, $name, TextFormat::RED);
 	}
 
 	public function critical($message, $name = "CRITICAL"){
-		$this->send($message, \LogLevel::CRITICAL, $name, TextFormat::RED);
+		$this->send($message, LogLevel::CRITICAL, $name, TextFormat::RED);
 	}
 
 	public function error($message, $name = "ERROR"){
-		$this->send($message, \LogLevel::ERROR, $name, TextFormat::DARK_RED);
+		$this->send($message, LogLevel::ERROR, $name, TextFormat::DARK_RED);
 	}
 
 	public function warning($message, $name = "WARNING"){
-		$this->send($message, \LogLevel::WARNING, $name, TextFormat::YELLOW);
+		$this->send($message, LogLevel::WARNING, $name, TextFormat::YELLOW);
 	}
 
 	public function notice($message, $name = "NOTICE"){
-		$this->send(TextFormat::BOLD . $message, \LogLevel::NOTICE, $name, TextFormat::AQUA);
+		$this->send(TextFormat::BOLD . $message, LogLevel::NOTICE, $name, TextFormat::AQUA);
 	}
 
 	public function info($message, $name = "INFO"){
-		$this->send($message, \LogLevel::INFO, $name, TextFormat::WHITE);
+		$this->send($message, LogLevel::INFO, $name, TextFormat::WHITE);
 	}
 
 	public function cmd($message, $name = "CMD") {
-		$this->send($message, \LogLevel::CMD, $name, TextFormat::WHITE);
+		$this->send($message, LogLevel::CMD, $name, TextFormat::WHITE);
 	}
 
 	public function debug($message, $name = "DEBUG"){
 		if($this->logDebug === false){
 			return;
 		}
-		$this->send($message, \LogLevel::DEBUG, $name, TextFormat::GRAY);
+		$this->send($message, LogLevel::DEBUG, $name, TextFormat::GRAY);
 	}
 
 	/**
@@ -170,31 +168,31 @@ class MainLogger extends \AttachableThreadedLogger{
 
 	public function log($level, $message){
 		switch($level){
-			case \LogLevel::EMERGENCY:
+			case LogLevel::EMERGENCY:
 				$this->emergency($message);
 				break;
-			case \LogLevel::ALERT:
+			case LogLevel::ALERT:
 				$this->alert($message);
 				break;
-			case \LogLevel::CRITICAL:
+			case LogLevel::CRITICAL:
 				$this->critical($message);
 				break;
-			case \LogLevel::ERROR:
+			case LogLevel::ERROR:
 				$this->error($message);
 				break;
-			case \LogLevel::WARNING:
+			case LogLevel::WARNING:
 				$this->warning($message);
 				break;
-			case \LogLevel::NOTICE:
+			case LogLevel::NOTICE:
 				$this->notice($message);
 				break;
-			case \LogLevel::INFO:
+			case LogLevel::INFO:
 				$this->info($message);
 				break;
-			case \LogLevel::CMD:
+			case LogLevel::CMD:
 				$this->cmd($message);
 				break;
-			case \LogLevel::DEBUG:
+			case LogLevel::DEBUG:
 				$this->debug($message);
 				break;
 		}

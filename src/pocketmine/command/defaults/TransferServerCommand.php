@@ -1,26 +1,21 @@
 <?php
 
 /*
- *
- *  _____            _               _____           
- * / ____|          (_)             |  __ \          
- *| |  __  ___ _ __  _ ___ _   _ ___| |__) | __ ___  
- *| | |_ |/ _ \ '_ \| / __| | | / __|  ___/ '__/ _ \ 
- *| |__| |  __/ | | | \__ \ |_| \__ \ |   | | | (_) |
- * \_____|\___|_| |_|_|___/\__, |___/_|   |_|  \___/ 
- *                         __/ |                    
- *                        |___/                     
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author GenisysPro
- * @link https://github.com/GenisysPro/GenisysPro
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
- *
-*/
+ */
 
 namespace pocketmine\command\defaults;
 
@@ -79,7 +74,7 @@ class TransferServerCommand extends VanillaCommand{
 		$address = strtolower($args[1]);
 		$port = (isset($args[2]) && is_numeric($args[2]) ? $args[2] : 19132);
 
-		$sender->sendMessage("Sending ".$player->getName()." to ".$address.":".$port);
+		$sender->sendMessage("Sending " . $player->getName() . " to " . $address . ":" . $port);
 
 		$pk = new TransferPacket();
 		$pk->address = $address;

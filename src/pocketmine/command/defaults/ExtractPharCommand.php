@@ -1,4 +1,22 @@
 <?php
+
+/*
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
+ *
+ */
+
 namespace pocketmine\command\defaults;
 
 use pocketmine\command\CommandSender;
@@ -21,11 +39,11 @@ class ExtractPharCommand extends VanillaCommand{
 		}
 
 		if(count($args) === 0){
-			$sender->sendMessage(TextFormat::RED . "Usage: ".$this->usageMessage);
+			$sender->sendMessage(TextFormat::RED . "Usage: " . $this->usageMessage);
 			return true;
 		}
 		if(!isset($args[0]) or !file_exists($args[0])) return \false;
-		$folderPath = $sender->getServer()->getPluginPath().DIRECTORY_SEPARATOR . "GenisysPro" . DIRECTORY_SEPARATOR . basename($args[0]);
+		$folderPath = $sender->getServer()->getPluginPath() . DIRECTORY_SEPARATOR . "GenisysPro" . DIRECTORY_SEPARATOR . basename($args[0]);
 		if(file_exists($folderPath)){
 			$sender->sendMessage("Phar already exists, overwriting...");
 		}else{

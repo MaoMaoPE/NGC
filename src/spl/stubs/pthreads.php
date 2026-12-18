@@ -1,12 +1,20 @@
 <?php
-/**
- * pthreads extension stub file for code completion purposes
+
+/*
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
- * WARNING: Do not include this file
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
  *
- * @author  Lisachenko Alexander <lisachenko.it@gmail.com>, updated by Shoghi Cervantes <shoghicp@gmail.com>
- * @version 3.0.0
- * @link    https://github.com/krakjoe/pthreads/blob/master/examples/stub.php
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
+ *
  */
 
 /**
@@ -191,13 +199,13 @@ class Threaded implements Traversable, Collectable{
 	/**
 	 * Executes the block while retaining the synchronization lock for the current context.
 	 *
-	 * @param \Closure $function The block of code to execute
+	 * @param Closure $function The block of code to execute
 	 * @param mixed    $args     ... Variable length list of arguments to use as function arguments to the block
 	 *
 	 * @link http://www.php.net/manual/en/threaded.synchronized.php
 	 * @return mixed The return value from the block
 	 */
-	public function synchronized(\Closure $function, $args = null){}
+	public function synchronized(Closure $function, $args = null){}
 
 	/**
 	 * Waits for notification from the Stackable

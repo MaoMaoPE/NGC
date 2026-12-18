@@ -1,13 +1,19 @@
 <?php
 
 /*
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
+ *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author SuperXingKong
- * 
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
  
@@ -49,9 +55,9 @@ use pocketmine\math\Vector3;
  		$this->getLevel()->setBlock($this, $this, true, true);
  		$nbt = new CompoundTag("", [
  			new StringTag("id", Tile::BEACON),
-			new ByteTag("isMovable", (bool) false),
-			new IntTag("primary", 0),
-			new IntTag("secondary", 0),
+ 			new ByteTag("isMovable", (bool) false),
+ 			new IntTag("primary", 0),
+ 			new IntTag("secondary", 0),
  			new IntTag("x", $block->x),
  			new IntTag("y", $block->y),
  			new IntTag("z", $block->z)

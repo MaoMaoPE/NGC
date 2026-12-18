@@ -1,5 +1,22 @@
 <?php
 
+/*
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU Lesser General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
+ *
+ */
+
 namespace pocketmine\level\generator\ender;
 
 use pocketmine\block\Block;
@@ -100,7 +117,7 @@ class Ender extends Generator
 
                 $biome = Biome::getBiome(Biome::END);
                 $biome->setGroundCover([
-                    Block::get(Block::OBSIDIAN, 0)
+                	Block::get(Block::OBSIDIAN, 0)
 
                 ]);
                 $chunk->setBiomeId($x, $z, $biome->getId());

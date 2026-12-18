@@ -14,6 +14,7 @@
  *
  * @author XinYueNeko
  * @link https://github.com/NewmoomCat
+ *
  */
 
 namespace pocketmine\entity;

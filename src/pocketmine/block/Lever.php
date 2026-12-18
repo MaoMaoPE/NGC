@@ -1,21 +1,19 @@
 <?php
 
 /*
- *
- *  _____   _____   __   _   _   _____  __    __  _____
- * /  ___| | ____| |  \ | | | | /  ___/ \ \  / / /  ___/
- * | |     | |__   |   \| | | | | |___   \ \/ /  | |___
- * | |  _  |  __|  | |\   | | | \___  \   \  /   \___  \
- * | |_| | | |___  | | \  | | |  ___| |   / /     ___| |
- * \_____/ |_____| |_|  \_| |_| /_____/  /_/     /_____/
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
+ * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author iTX Technologies
- * @link https://itxtech.org
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
  */
 
@@ -94,14 +92,14 @@ class Lever extends RedstoneSource{
 		$side = $this->meta;
 		if($this->isActivated()) $side ^= 0x08;
 		$faces = [
-				5 => 0,
-				6 => 0,
-				3 => 2,
-				1 => 4,
-				4 => 3,
-				2 => 5,
-				0 => 1,
-				7 => 1,
+			5 => 0,
+			6 => 0,
+			3 => 2,
+			1 => 4,
+			4 => 3,
+			2 => 5,
+			0 => 1,
+			7 => 1,
 		];
 
 		$block = $this->getSide($faces[$side])->getSide(Vector3::SIDE_UP);
@@ -117,14 +115,14 @@ class Lever extends RedstoneSource{
 		$side = $this->meta;
 		if($this->isActivated()) $side ^= 0x08;
 		$faces = [
-				5 => 0,
-				6 => 0,
-				3 => 2,
-				1 => 4,
-				4 => 3,
-				2 => 5,
-				0 => 1,
-				7 => 1,
+			5 => 0,
+			6 => 0,
+			3 => 2,
+			1 => 4,
+			4 => 3,
+			2 => 5,
+			0 => 1,
+			7 => 1,
 		];
 
 		$block = $this->getSide($faces[$side])->getSide(Vector3::SIDE_UP);

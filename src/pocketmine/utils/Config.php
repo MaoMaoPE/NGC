@@ -14,9 +14,11 @@
  *
  * @author XinYueNeko
  * @link https://github.com/NewmoomCat
+ *
  */
 
 namespace pocketmine\utils;
+
 use pocketmine\scheduler\FileWriteTask;
 use pocketmine\Server;
 
@@ -260,14 +262,14 @@ class Config{
 			$this->config[$base] = [];
 		}
 
-		$base =& $this->config[$base];
+		$base = & $this->config[$base];
 
 		while(count($vars) > 0){
 			$baseKey = array_shift($vars);
 			if(!isset($base[$baseKey])){
 				$base[$baseKey] = [];
 			}
-			$base =& $base[$baseKey];
+			$base = & $base[$baseKey];
 		}
 
 		$base = $value;

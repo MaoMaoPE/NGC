@@ -1,23 +1,21 @@
 <?php
 
 /*
- *
- *  ____            _        _   __  __ _                  __  __ ____
- * |  _ \ ___   ___| | _____| |_|  \/  (_)_ __   ___      |  \/  |  _ \
- * | |_) / _ \ / __| |/ / _ \ __| |\/| | | '_ \ / _ \_____| |\/| | |_) |
- * |  __/ (_) | (__|   <  __/ |_| |  | | | | | |  __/_____| |  | |  __/
- * |_|   \___/ \___|_|\_\___|\__|_|  |_|_|_| |_|\___|     |_|  |_|_|
+ *  _   _    ____     ___
+ * | \ | |  / ___|  / ___|
+ * |  \| | | |  _  | |
+ * | |\  | | |_| | | |___
+ * |_| \_|  \____|  \____|
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * @author PocketMine Team
- * @link http://www.pocketmine.net/
+ * @author XinYueNeko
+ * @link https://github.com/NewmoomCat
  *
- *
-*/
+ */
 
 /**
  * All Level related classes are here, like Generators, Populators, Noise, ...
@@ -1355,16 +1353,16 @@ class Level implements ChunkManager, Metadatable{
 	}
 
 	 /**
-     * Gets the Block object on the Vector3 location
-     *
-     * @param Vector3 $pos
-     * @param boolean $cached
-     *
-     * @return Block
-     */
+	  * Gets the Block object on the Vector3 location
+	  *
+	  * @param Vector3 $pos
+	  * @param boolean $cached
+	  *
+	  * @return Block
+	  */
     public function getBlock(Vector3 $pos, $cached = true): Block {
         $pos = $pos->floor();
-        return $this->getBlockAt((int)$pos->x, (int) $pos->y, (int) $pos->z, $cached);
+        return $this->getBlockAt((int) $pos->x, (int) $pos->y, (int) $pos->z, $cached);
     }
 
     public function getBlockAt(int $x, int $y, int $z, $cached = true) : Block {
@@ -1400,12 +1398,12 @@ class Level implements ChunkManager, Metadatable{
 
     public function getHighestAdjacentBlockLight(int $x, int $y, int $z) : int{
         return max([
-            $this->getBlockLightAt($x + 1, $y, $z),
-            $this->getBlockLightAt($x - 1, $y, $z),
-            $this->getBlockLightAt($x, $y + 1, $z),
-            $this->getBlockLightAt($x, $y - 1, $z),
-            $this->getBlockLightAt($x, $y, $z + 1),
-            $this->getBlockLightAt($x, $y, $z - 1)
+        	$this->getBlockLightAt($x + 1, $y, $z),
+        	$this->getBlockLightAt($x - 1, $y, $z),
+        	$this->getBlockLightAt($x, $y + 1, $z),
+        	$this->getBlockLightAt($x, $y - 1, $z),
+        	$this->getBlockLightAt($x, $y, $z + 1),
+        	$this->getBlockLightAt($x, $y, $z - 1)
         ]);
     }
 
@@ -1585,7 +1583,7 @@ class Level implements ChunkManager, Metadatable{
 	 * @param int     $delay
 	 *
 	 * @return null|Entity|DroppedItem|\pocketmine\entity\Projectile
-     */
+	 */
 	public function dropItem(Vector3 $source, Item $item, Vector3 $motion = null, int $delay = 10){
 		$motion = $motion === null ? new Vector3(lcg_value() * 0.2 - 0.1, 0.2, lcg_value() * 0.2 - 0.1) : $motion;
 
@@ -2427,7 +2425,7 @@ class Level implements ChunkManager, Metadatable{
 		$pk->x = $x;
 		$pk->y = $y;
 		$pk->z = $z;
-		$pk->metadata = array(3, 3, 3, 3);
+		$pk->metadata = [3, 3, 3, 3];
 		$p->dataPacket($pk);
 	}
 
