@@ -54,12 +54,12 @@ class ZippedResourcePack implements ResourcePack{
 		$this->path = $zipPath;
 
 		if(!file_exists($zipPath)){
-			throw new \InvalidArgumentException("无法打开材质包 $zipPath: 文件夹无法打开");
+			throw new \InvalidArgumentException("无法打开材质包 {$zipPath}: 文件夹无法打开");
 		}
 
 		$archive = new \ZipArchive();
 		if(($openResult = $archive->open($zipPath)) !== true){
-			throw new \InvalidStateException("打开 $zipPath时遇到ZipArchive错误 $openResult");
+			throw new \InvalidStateException("打开 {$zipPath} 时遇到ZipArchive错误 {$openResult}");
 		}
 
 		if(($manifestData = $archive->getFromName("manifest.json")) === false){
@@ -70,7 +70,7 @@ class ZippedResourcePack implements ResourcePack{
 
 		$manifest = json_decode($manifestData);
 		if($manifest == null || !self::verifyManifest($manifest)){
-			throw new \InvalidStateException("无法加载材质包 $zipPath: 主类错误或不完整，如果主类没有错误，请检查是否有注释并删除注释");
+			throw new \InvalidStateException("无法加载材质包 {$zipPath}: 主类错误或不完整，如果主类没有错误，请检查是否有注释并删除注释");
 		}
 
 		$this->manifest = $manifest;

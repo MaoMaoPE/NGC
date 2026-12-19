@@ -19,8 +19,8 @@
  
  namespace pocketmine\command\defaults;
 
-use pocketmine\network\protocol\SetTitlePacket;
 use pocketmine\command\CommandSender;
+use pocketmine\Player;
 
 class TitleCommand extends VanillaCommand {
 

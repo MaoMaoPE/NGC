@@ -50,7 +50,7 @@ $phar->setMetadata([
     "name"         => $serverName,
     "version"      => $version,
     "api"          => $apiVersion,
-    "minecraft"    => $mcVersion,
+    "minecraft"    => "v" . Info::MINECRAFT_VERSION_NETWORK,
     "protocol"     => Info::CURRENT_PROTOCOL,
     "creationDate" => time(),
 ]);

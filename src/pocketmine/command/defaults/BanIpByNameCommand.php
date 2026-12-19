@@ -26,9 +26,6 @@ use pocketmine\Player;
 use function array_shift;
 use function count;
 use function implode;
-use const false;
-use const null;
-use const true;
 
 
 class BanIpByNameCommand extends VanillaCommand{

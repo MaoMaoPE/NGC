@@ -27,9 +27,6 @@ use pocketmine\utils\TextFormat;
 use function count;
 use function stripos;
 use function strtolower;
-use const false;
-use const null;
-use const true;
 
 class VersionCommand extends VanillaCommand{
 
