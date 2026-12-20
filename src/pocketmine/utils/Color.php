@@ -145,11 +145,18 @@ class Color {
 	/**
 	 * @return int
 	 */
+	public function getA(){
+		return (int) $this->a;
+	}
+
+	/**
+	 * @return int
+	 */
 	public function getGreen(){
 		return (int) $this->green;
 	}
 
-	public static function fromRGB($code) {
+	public static function fromRGB($code){
 		return new Color(($code >> 16) & 0xff, ($code >> 8) & 0xff, $code & 0xff);
 	}
 

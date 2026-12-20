@@ -31,6 +31,10 @@ use pocketmine\Server;
 
 class MapUtils {
 
+	/**
+	 * Summary of BaseMapColors
+	 * @var Color[]
+	 */
 	public static $BaseMapColors = [];
 	public static $MapColors = [];
 	public static $idConfig;
@@ -85,10 +89,10 @@ class MapUtils {
 		for ($i = 0; $i < count(self::$BaseMapColors); ++$i) {
 			/** @var Color $bc */
 			$bc = self::$BaseMapColors[$i];
-			self::$MapColors[$i * 4 + 0] = new Color((int) ($bc->getR() * 180.0 / 255.0 + 0.5), (int) ($bc->getG() * 180.0 / 255.0 + 0.5), (int) ($bc->getB() * 180.0 / 255.0 + 0.5), $bc->getA());
-			self::$MapColors[$i * 4 + 1] = new Color((int) ($bc->getR() * 220.0 / 255.0 + 0.5), (int) ($bc->getG() * 220.0 / 255.0 + 0.5), (int) ($bc->getB() * 220.0 / 255.0 + 0.5), $bc->getA());
+			self::$MapColors[$i * 4 + 0] = new Color((int) ($bc->getRed() * 180.0 / 255.0 + 0.5), (int) ($bc->getGreen() * 180.0 / 255.0 + 0.5), (int) ($bc->getBlue() * 180.0 / 255.0 + 0.5), $bc->getA());
+			self::$MapColors[$i * 4 + 1] = new Color((int) ($bc->getRed() * 220.0 / 255.0 + 0.5), (int) ($bc->getGreen() * 220.0 / 255.0 + 0.5), (int) ($bc->getBlue() * 220.0 / 255.0 + 0.5), $bc->getA());
 			self::$MapColors[$i * 4 + 2] = $bc;
-			self::$MapColors[$i * 4 + 3] = new Color((int) ($bc->getR() * 135.0 / 255.0 + 0.5), (int) ($bc->getG() * 135.0 / 255.0 + 0.5), (int) ($bc->getB() * 135.0 / 255.0 + 0.5), $bc->getA());
+			self::$MapColors[$i * 4 + 3] = new Color((int) ($bc->getRed() * 135.0 / 255.0 + 0.5), (int) ($bc->getGreen() * 135.0 / 255.0 + 0.5), (int) ($bc->getBlue() * 135.0 / 255.0 + 0.5), $bc->getA());
 		}
 	}
 

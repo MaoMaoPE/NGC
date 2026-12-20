@@ -38,6 +38,41 @@ class ZippedResourcePack implements ResourcePack{
 			count($manifest->header->version) === 3;
 	}
 
+	public static function verifyManifestOld(\stdClass $manifest) {
+		if (!isset($manifest->header) || !is_object($manifest->header)) {
+        	return false;
+    	}
+		$h = $manifest->header;
+
+		// 跟着AI改的，不知道有没有用 QAQ
+		if (!isset($h->pack_id) || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $h->pack_id)) {
+        	return false;
+    	}
+		if (empty($h->name) || !is_string($h->name)) {
+        	return false;
+    	}
+		if (empty($h->packs_version) || !is_string($h->packs_version) || !preg_match('/^\d+\.\d+\.\d+$/', $h->packs_version)) {
+        	return false;
+    	}
+		if (!isset($h->modules) || !is_array($h->modules) || count($h->modules) === 0) {
+        	return false;
+    	}
+		foreach ($h->modules as $module) {
+        	if (!is_object($module)) return false;
+        	if (empty($module->uuid) || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $module->uuid)) {
+            	return false;
+        	}
+        	if (empty($module->type) || !in_array($module->type, ['resources', 'data'], true)) {
+            	return false;
+        	}
+        	if (isset($module->version) && !is_string($module->version)) {
+        	    return false;
+        	}
+    	}
+    	return true;
+
+	}
+
 	/** @var string */
 	protected $path;
 
@@ -62,14 +97,17 @@ class ZippedResourcePack implements ResourcePack{
 			throw new \InvalidStateException("打开 {$zipPath} 时遇到ZipArchive错误 {$openResult}");
 		}
 
-		if(($manifestData = $archive->getFromName("manifest.json")) === false){
-			throw new \InvalidStateException("无法加载材质包 $zipPath: 找不到主类");
+		if(
+			($manifestData = $archive->getFromName("manifest.json")) === false &&
+			($manifestData = $archive->getFromName("pack_manifest.json")) === false
+		){
+			throw new \InvalidStateException("无法加载材质包 {$zipPath}: 找不到主类");
 		}
 
 		$archive->close();
 
 		$manifest = json_decode($manifestData);
-		if($manifest == null || !self::verifyManifest($manifest)){
+		if($manifest == null || (!self::verifyManifest($manifest) && !self::verifyManifestOld($manifest))){
 			throw new \InvalidStateException("无法加载材质包 {$zipPath}: 主类错误或不完整，如果主类没有错误，请检查是否有注释并删除注释");
 		}
 
