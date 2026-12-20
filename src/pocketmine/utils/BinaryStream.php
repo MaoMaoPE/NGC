@@ -261,6 +261,39 @@ class BinaryStream extends \stdClass{
 		$this->put(Binary::writeVarInt($v));
 	}
 
+	/**
+	 * Reads a 64-bit variable-length integer from the buffer and returns it.
+	 * @return int
+	 */
+	public function getUnsignedVarLong() : int{
+		return Binary::readUnsignedVarLong($this->buffer, $this->offset);
+	}
+
+	/**
+	 * Writes a 64-bit variable-length integer to the end of the buffer.
+	 * @param int $v
+	 */
+	public function putUnsignedVarLong(int $v){
+		$this->buffer .= Binary::writeUnsignedVarLong($v);
+	}
+
+	/**
+	 * Reads a 64-bit zigzag-encoded variable-length integer from the buffer and returns it.
+	 * @return int
+	 */
+	public function getVarLong() : int{
+		return Binary::readVarLong($this->buffer, $this->offset);
+	}
+
+	/**
+	 * Writes a 64-bit zigzag-encoded variable-length integer to the end of the buffer.
+	 * @param int
+	 */
+	public function putVarLong(int $v){
+		$this->buffer .= Binary::writeVarLong($v);
+	}
+
+
 	public function getEntityId(){
 		return $this->getVarInt();
 	}

@@ -135,11 +135,19 @@ class Color {
 		return (int) $this->red;
 	}
 
+	public function getR() {
+		return self::getRed();
+	}
+
 	/**
 	 * @return int
 	 */
 	public function getBlue(){
 		return (int) $this->blue;
+	}
+
+	public function getB() {
+		return self::getBlue();
 	}
 
 	/**
@@ -154,6 +162,10 @@ class Color {
 	 */
 	public function getGreen(){
 		return (int) $this->green;
+	}
+
+	public function getG() {
+		return self::getGreen();
 	}
 
 	public static function fromRGB($code){

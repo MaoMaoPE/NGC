@@ -55,7 +55,8 @@ class LoginPacket extends DataPacket{
 
 		$this->gameEdition = $this->getByte();
 
-		$str = zlib_decode($this->getString(), 1024 * 1024 * 64);
+		$str = $this->getString();
+		if ($this->protocol < 110) $str = zlib_decode($str, 1024 * 1024 * 64);
 
 		$this->setBuffer($str, 0);
 

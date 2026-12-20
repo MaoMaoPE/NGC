@@ -21,6 +21,7 @@ namespace pocketmine\network\protocol;
 
 #include <rules/DataPacket.h>
 
+use Override;
 use pocketmine\entity\Entity;
 use pocketmine\item\Item;
 use pocketmine\utils\BinaryStream;
@@ -178,4 +179,97 @@ abstract class DataPacket extends BinaryStream{
 			}
 		}
 	}
+
+	public function getEntityUniqueId() : int {
+		return $this->getVarLong();
+	}
+
+	public function putEntityUniqueId(int $eid) {
+		$this->putVarLong($eid);
+	}
+
+	public function getEntityRuntimeId() : int{
+		return $this->getUnsignedVarLong();
+	}
+
+	public function putEntityRuntimeId(int $eid){
+		$this->putUnsignedVarLong($eid);
+	}
+
+	public function getBlockPosition(&$x, &$y, &$z){
+		$x = $this->getVarInt();
+		$y = $this->getUnsignedVarInt();
+		$z = $this->getVarInt();
+	}
+
+	public function putBlockPosition(int $x, int $y, int $z){
+		$this->putVarInt($x);
+		$this->putUnsignedVarInt($y);
+		$this->putVarInt($z);
+	}
+
+	public function getSignedBlockPosition(&$x, &$y, &$z){
+		$x = $this->getVarInt();
+		$y = $this->getVarInt();
+		$z = $this->getVarInt();
+	}
+
+	public function putSignedBlockPosition(int $x, int $y, int $z){
+		$this->putVarInt($x);
+		$this->putVarInt($y);
+		$this->putVarInt($z);
+	}
+
+	public function getByteRotation() : float{
+		return (float) ($this->getByte() * (360 / 256));
+	}
+
+	public function putByteRotation(float $rotation){
+		$this->putByte((int) ($rotation / (360 / 256)));
+	}
+
+	public function getGameRules() : array{
+		$count = $this->getUnsignedVarInt();
+		$rules = [];
+		for($i = 0; $i < $count; ++$i){
+			$name = $this->getString();
+			$type = $this->getUnsignedVarInt();
+			$value = null;
+			switch($type){
+				case 1:
+					$value = $this->getBool();
+					break;
+				case 2:
+					$value = $this->getUnsignedVarInt();
+					break;
+				case 3:
+					$value = $this->getLFloat();
+					break;
+			}
+
+			$rules[$name] = [$type, $value];
+		}
+
+		return $rules;
+	}
+
+	public function putGameRules(array $rules){
+		$this->putUnsignedVarInt(count($rules));
+		foreach($rules as $name => $rule){
+			$this->putString($name);
+			$this->putUnsignedVarInt($rule[0]);
+			switch($rule[0]){
+				case 1:
+					$this->putBool($rule[1]);
+					break;
+				case 2:
+					$this->putUnsignedVarInt($rule[1]);
+					break;
+				case 3:
+					$this->putLFloat($rule[1]);
+					break;
+			}
+		}
+	}
+
 }
