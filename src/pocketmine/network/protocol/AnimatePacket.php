@@ -32,13 +32,13 @@ class AnimatePacket extends DataPacket{
 	public function decode($protocol){
 		if ($protocol > 107) {
 			$this->action = $this->getVarInt();
-			$this->eid = $this->getEntityId();
+			$this->eid = $this->getEntityUniqueId();
 			if (($this->float & 0x80) != 0) {
 				$this->float = $this->getLFloat();
 			}
 		} else {
 			$this->action = $this->getVarInt();
-			$this->eid = $this->getEntityId();
+			$this->eid = $this->getEntityUniqueId();
 		}
 	}
 
@@ -46,13 +46,13 @@ class AnimatePacket extends DataPacket{
 		$this->reset($protocol);
 		if ($protocol > 107) {
 			$this->putVarInt($this->action);
-			$this->putEntityId($this->eid);
+			$this->putEntityUniqueId($this->eid);
 			if (($this->float & 0x80) != 0) {
 				$this->putLFloat($this->float);
 			}
 		} else {
 			$this->putVarInt($this->action);
-			$this->putEntityId($this->eid);
+			$this->putEntityUniqueId($this->eid);
 		}
 	}
 

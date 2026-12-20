@@ -52,7 +52,7 @@ class PlayerActionPacket extends DataPacket{
 	public $face;
 
 	public function decode($protocol){
-		$this->eid = $this->getEntityId();
+		$this->eid = $this->getEntityUniqueId();
 		$this->action = $this->getVarInt();
 		$this->getBlockCoords($this->x, $this->y, $this->z);
 		$this->face = $this->getVarInt();
@@ -60,7 +60,7 @@ class PlayerActionPacket extends DataPacket{
 
 	public function encode($protocol){
 		$this->reset($protocol);
-		$this->putEntityId($this->eid);
+		$this->putEntityUniqueId($this->eid);
 		$this->putVarInt($this->action);
 		$this->putBlockCoords($this->x, $this->y, $this->z);
 		$this->putVarInt($this->face);
