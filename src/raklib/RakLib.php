@@ -20,7 +20,7 @@
 namespace raklib;
 
 abstract class RakLib{
-	const VERSION = "0.8.0";
+	const VERSION = "0.8.1";
 	const PROTOCOL = 6;
 	const MAGIC = "\x00\xff\xff\x00\xfe\xfe\xfe\xfe\xfd\xfd\xfd\xfd\x12\x34\x56\x78";
 
@@ -106,7 +106,7 @@ abstract class RakLib{
 	const PACKET_RAW = 0x08;
 
 	/*
-	 * RAW payload:
+	 * BLOCK_ADDRESS payload:
 	 * byte (address length)
 	 * byte[] (address)
 	 * int (timeout)
@@ -114,11 +114,11 @@ abstract class RakLib{
 	const PACKET_BLOCK_ADDRESS = 0x09;
 
 	/*
-	 * RAW payload:
+	 * UNBLOCK_ADDRESS payload:
 	 * byte (address length)
 	 * byte[] (address)
 	 */
-	const PACKET_UNBLOCK_ADDRESS = 0x0a;
+	const PACKET_UNBLOCK_ADDRESS = 0x10;
 
 	/*
 	 * No payload

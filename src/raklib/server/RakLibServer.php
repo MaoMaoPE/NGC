@@ -20,6 +20,7 @@
 namespace raklib\server;
 
 use function getcwd;
+use function realpath;
 
 
 class RakLibServer extends \Thread{
@@ -33,28 +34,35 @@ class RakLibServer extends \Thread{
 
 	protected $shutdown;
 
-	/** @var \Threaded|array */
+	/** @var \Threaded */
 	protected $externalQueue;
-	/** @var \Threaded|array */
+	/** @var \Threaded */
 	protected $internalQueue;
 
 	protected $mainPath;
+
+	/** @var int */
+	protected $serverId = 0;
 
 	/**
 	 * @param \ThreadedLogger $logger
 	 * @param \ClassLoader    $loader
 	 * @param int             $port
 	 * @param string          $interface
+	 * @param bool            $autoStart
 	 *
 	 * @throws \Exception
 	 */
-	public function __construct(\ThreadedLogger $logger, \ClassLoader $loader, $port, $interface = "0.0.0.0"){
+	public function __construct(\ThreadedLogger $logger, \ClassLoader $loader, $port, $interface = "0.0.0.0", bool $autoStart = true){
 		$this->port = (int) $port;
 		if($port < 1 or $port > 65536){
 			throw new \Exception("Invalid port range");
 		}
 
 		$this->interface = $interface;
+
+		$this->serverId = mt_rand(0, PHP_INT_MAX);
+
 		$this->logger = $logger;
 		$this->loader = $loader;
 		$loadPaths = [];
@@ -69,9 +77,12 @@ class RakLibServer extends \Thread{
 		if(\Phar::running(true) !== ""){
 			$this->mainPath = \Phar::running(true);
 		}else{
-			$this->mainPath = getcwd() . DIRECTORY_SEPARATOR;
+			$this->mainPath = realpath(getcwd()) . DIRECTORY_SEPARATOR;
 		}
-		$this->start();
+
+		if($autoStart){
+			$this->start();
+		}
 	}
 
 	protected function addDependency(array &$loadPaths, \ReflectionClass $dep){
@@ -102,6 +113,14 @@ class RakLibServer extends \Thread{
 
 	public function getInterface(){
 		return $this->interface;
+	}
+
+	/**
+	 * Returns the RakNet server ID
+	 * @return int
+	 */
+	public function getServerId() : int{
+		return $this->serverId;
 	}
 
 	/**
@@ -147,7 +166,7 @@ class RakLibServer extends \Thread{
 		}
 	}
 
-	public function errorHandler($errno, $errstr, $errfile = "", $errline = "", $context = "", $trace = null){
+	public function errorHandler($errno, $errstr, $errfile, $errline, $context, $trace = null){
 		if(error_reporting() === 0){
 			return false;
 		}
@@ -163,27 +182,27 @@ class RakLibServer extends \Thread{
 			E_USER_ERROR => "E_USER_ERROR",
 			E_USER_WARNING => "E_USER_WARNING",
 			E_USER_NOTICE => "E_USER_NOTICE",
+			E_STRICT => "E_STRICT",
 			E_RECOVERABLE_ERROR => "E_RECOVERABLE_ERROR",
 			E_DEPRECATED => "E_DEPRECATED",
-			E_USER_DEPRECATED => "E_USER_DEPRECATED",
+			E_USER_DEPRECATED => "E_USER_DEPRECATED"
 		];
-		$errno = isset($errorConversion[$errno]) ? $errorConversion[$errno] : $errno;
-		if(($pos = strpos($errstr, "\n")) !== false){
-			$errstr = substr($errstr, 0, $pos);
-		}
 
+		$errno = $errorConversion[$errno] ?? $errno;
+
+		$errstr = preg_replace('/\s+/', ' ', trim($errstr));
 		$errfile = $this->cleanPath($errfile);
 
 		$this->getLogger()->debug("An $errno error happened: \"$errstr\" in \"$errfile\" at line $errline");
 
-		foreach(($trace = $this->getTrace($trace === null ? 3 : 0, $trace)) as $i => $line){
+		foreach(($trace = $this->getTrace($trace === null ? 2 : 0, $trace)) as $i => $line){
 			$this->getLogger()->debug($line);
 		}
 
 		return true;
 	}
 
-	public function getTrace($start = 1, $trace = null){
+	public function getTrace($start = 0, $trace = null){
 		if($trace === null){
 			if(function_exists("xdebug_get_function_stack")){
 				$trace = array_reverse(xdebug_get_function_stack());
@@ -214,7 +233,7 @@ class RakLibServer extends \Thread{
 	}
 
 	public function cleanPath($path){
-		return rtrim(str_replace(["\\", ".php", "phar://", rtrim(str_replace(["\\", "phar://"], ["/", ""], $this->mainPath), "/")], ["/", "", "", ""], $path), "/");
+		return str_replace(["\\", ".php", "phar://", str_replace(["\\", "phar://"], ["/", ""], $this->mainPath)], ["/", "", "", ""], $path);
 	}
 
 	public function run(){
