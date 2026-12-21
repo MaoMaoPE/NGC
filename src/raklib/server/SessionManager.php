@@ -161,6 +161,8 @@ class SessionManager{
 
 
 	private function receivePacket(){
+		$port = $source = $buffer = null; // 可能等于null
+
 		$len = $this->socket->readPacket($buffer, $source, $port);
 		if($buffer !== null){
 			$this->receiveBytes += $len;
@@ -272,7 +274,8 @@ class SessionManager{
 	}
 
 	public function receiveStream(){
-		if(strlen($packet = $this->server->readMainToThreadPacket()) > 0){
+		$packet = $this->server->readMainToThreadPacket();
+		if($packet != null && strlen($packet) > 0){
 			$id = ord($packet[0]);
 			$offset = 1;
 			if($id === RakLib::PACKET_ENCAPSULATED){
