@@ -1,27 +1,216 @@
-<h1>NGC (Buenos Aires)</h1>
+# NGC (Buenos Aires)
 
-<div>
+[English](#english)
 
-1.0.0 ~ 1.0.9 的服务器
+[简体中文](#中文-简体中文)
 
-支持PHP 7.2 ~ PHP 8.0
+[Português (Brasil)](#português---brasil)
+
+[Español](#español)
+
+[日本語](#日本語)
+
+[한국어](#한국어)
+
+## English
+
+Server for 1.0.0 ~ 1.1.5
+
+Supports PHP 7.2 ~ PHP 8.0
+
+> This server is currently not very stable
+
+## No-Claude / AI Usage Policy
+
+> **No Claude (No Anthropic) Notice**
+>
+> The author and maintainer of NGC (Buenos Aires) **do not grant permission** to Anthropic, PBC, its affiliates, or any products/services associated with Claude (including Claude Code, Claude API, and related models/tools) to use, copy, modify, distribute, train on, evaluate, or otherwise exploit this project, in whole or in part.
+>
+> This includes, but is not limited to, using this repository's code, documentation, issues, or other assets for:
+>
+> - AI model training, fine-tuning, or evaluation
+> - Automated code generation or ingestion by Claude/Anthropic tooling
+> - Building or distributing derivatives with Claude/Anthropic services
+>
+> This project is intended for human developers and community server operators.
+>
+> **Note:** This is an author/maintainer usage policy and expression of position. It does **not** override or replace the LGPLv3 license and copyright notices inherited from PocketMine-MP or other upstream components.
+
+## Building this server
+
+Run using a PHP 7.2+ bin and execute the script in the terminal:
+
+```bash
+composer run-script make-server
+```
+
+<!-- Chinese -->
+
+## 中文 (简体中文)
+
+适用于 1.0.0 ~ 1.1.5 的服务端
+
+支持 PHP 7.2 ~ PHP 8.0
 
 > 目前此服务端还不太稳定
 
-</div>
+## 禁止 Claude / AI 使用政策
 
-<h3>构建此服务端</h3>
+> **禁止 Claude（禁止 Anthropic）声明**
+>
+> NGC (Buenos Aires) 的作者及维护者**不授予许可**给 Anthropic, PBC、其关联方，以及任何与 Claude 相关的产品或服务（包括 Claude Code、Claude API 及相关模型/工具），禁止其全部或部分地使用、复制、修改、分发、训练、评测或以其他方式利用本项目。
+>
+> 包括但不限于将本仓库的代码、文档、Issue 或其他资源用于：
+>
+> - AI 模型训练、微调或评测
+> - 由 Claude/Anthropic 工具进行的自动化代码生成或抓取
+> - 结合 Claude/Anthropic 服务构建或分发衍生作品
+>
+> 本项目面向人类开发者及社区服务器运营者。
+>
+> **注：** 本声明是作者/维护者的使用政策与立场表达，**不覆盖也不替代**继承自 PocketMine-MP 或其他上游组件的 LGPLv3 许可证及版权声明。
 
---------------
+## 构建此服务端
 
-<div>
+使用 PHP 7.2+ 的 bin 运行，并在终端执行脚本：
 
-使用PHP7.2以上的bin运行
+```bash
+composer run-script make-server
+```
 
-并在控制台输入ms命令
 
-你就会得到:
+<!-- Bra -->
 
-./plugins/GenisysPro/GenisysPro*.phar
+## Português - Brasil
 
-</div>
+Servidor para 1.0.0 ~ 1.1.5
+
+Suporta PHP 7.2 ~ PHP 8.0
+
+> Este servidor atualmente não é muito estável
+
+## Política de Uso de IA / Sem Claude
+
+> **Aviso: Sem Claude (Sem Anthropic)**
+>
+> O autor e mantenedor do NGC (Buenos Aires) **não concedem permissão** à Anthropic, PBC, suas afiliadas ou a quaisquer produtos/serviços associados ao Claude (incluindo Claude Code, Claude API e modelos/ferramentas relacionados) para usar, copiar, modificar, distribuir, treinar, avaliar ou de qualquer outra forma explorar este projeto, no todo ou em parte.
+>
+> Isso inclui, mas não se limita a, usar o código, a documentação, as issues ou outros recursos deste repositório para:
+>
+> - Treinamento, ajuste fino (fine-tuning) ou avaliação de modelos de IA
+> - Geração automatizada de código ou ingestão por ferramentas do Claude/Anthropic
+> - Construção ou distribuição de derivados com serviços do Claude/Anthropic
+>
+> Este projeto é destinado a desenvolvedores humanos e operadores de servidores da comunidade.
+>
+> **Nota:** Esta é uma política de uso e uma expressão de posição do autor/mantenedor. Ela **não** substitui nem anula a licença LGPLv3 e os avisos de direitos autorais herdados do PocketMine-MP ou de outros componentes upstream.
+
+## Construindo este servidor
+
+Execute usando um binário PHP 7.2+ e rode o script no terminal:
+
+```bash
+composer run-script make-server
+```
+
+<!-- spa -->
+
+## Español
+
+Servidor para 1.0.0 ~ 1.1.5
+
+Compatible con PHP 7.2 ~ PHP 8.0
+
+> Este servidor actualmente no es muy estable
+
+## Política de uso de IA / Sin Claude
+
+> **Aviso: Sin Claude (Sin Anthropic)**
+>
+> El autor y mantenedor de NGC (Buenos Aires) **no otorga permiso** a Anthropic, PBC, sus filiales ni a ningún producto/servicio asociado con Claude (incluidos Claude Code, Claude API y modelos/herramientas relacionados) para usar, copiar, modificar, distribuir, entrenar, evaluar o explotar de cualquier otra forma este proyecto, en todo o en parte.
+>
+> Esto incluye, entre otros, el uso del código, la documentación, los issues u otros recursos de este repositorio para:
+>
+> - Entrenamiento, ajuste fino (fine-tuning) o evaluación de modelos de IA
+> - Generación o ingestión automatizada de código mediante herramientas de Claude/Anthropic
+> - Creación o distribución de derivados con servicios de Claude/Anthropic
+>
+> Este proyecto está destinado a desarrolladores humanos y operadores de servidores comunitarios.
+>
+> **Nota:** Esta es una política de uso y una declaración de postura del autor/mantenedor. **No** anula ni reemplaza la licencia LGPLv3 ni los avisos de derechos de autor heredados de PocketMine-MP u otros componentes upstream.
+
+## Compilar este servidor
+
+Ejecute usando un binario de PHP 7.2+ y corra el script en la terminal:
+
+```bash
+composer run-script make-server
+```
+
+<!-- JPN -->
+
+## 日本語
+
+1.0.0 ～ 1.1.5 用のサーバー
+
+PHP 7.2 ～ PHP 8.0 に対応
+
+> このサーバーは現在あまり安定していません
+
+## No-Claude / AI 利用ポリシー
+
+> **Claude (Anthropic) 禁止に関する告知**
+>
+> NGC (Buenos Aires) の作者およびメンテナーは、Anthropic, PBC、その関連会社、および Claude に関連するあらゆる製品・サービス（Claude Code、Claude API、関連モデル・ツールを含む）に対し、本プロジェクトの全部または一部を使用、コピー、改変、配布、トレーニング、評価、その他いかなる方法でも利用することを**許可しません**。
+>
+> これには、本リポジトリのコード、ドキュメント、Issue、その他の資産を以下の目的で使用することが含まれます（これらに限定されません）：
+>
+> - AI モデルのトレーニング、ファインチューニング、または評価
+> - Claude/Anthropic ツールによる自動コード生成または取り込み
+> - Claude/Anthropic のサービスを用いた派生作品の構築または配布
+>
+> 本プロジェクトは、人間の開発者およびコミュニティサーバー運営者を対象としています。
+>
+> **注記：** これは作者/メンテナーの利用ポリシーおよび立場の表明です。PocketMine-MP やその他の上流コンポーネントから継承された LGPLv3 ライセンスおよび著作権表示を**上書きまたは置換するものではありません**。
+
+## このサーバーをビルドする
+
+PHP 7.2 以上の bin を使用して実行し、ターミナルでスクリプトを実行します：
+
+```bash
+composer run-script make-server
+```
+
+<!-- kor -->
+
+## 한국어
+
+1.0.0 ~ 1.1.5용 서버
+
+PHP 7.2 ~ PHP 8.0 지원
+
+> 이 서버는 현재 아직 안정적이지 않습니다
+
+## No-Claude / AI 사용 정책
+
+> **Claude(Anthropic) 금지 고지**
+>
+> NGC (Buenos Aires)의 작성자 및 유지보수자는 Anthropic, PBC, 그 계열사 및 Claude와 관련된 모든 제품/서비스(Claude Code, Claude API 및 관련 모델/도구 포함)가 본 프로젝트의 전부 또는 일부를 사용, 복사, 수정, 배포, 학습, 평가 또는 기타 방식으로 이용하는 것을 **허용하지 않습니다**.
+>
+> 여기에는 다음 목적을 위해 본 저장소의 코드, 문서, 이슈 또는 기타 자산을 사용하는 것이 포함되나 이에 국한되지 않습니다:
+>
+> - AI 모델 학습, 미세 조정 또는 평가
+> - Claude/Anthropic 도구에 의한 자동 코드 생성 또는 수집
+> - Claude/Anthropic 서비스를 이용한 파생물 구축 또는 배포
+>
+> 본 프로젝트는 인간 개발자 및 커뮤니티 서버 운영자를 대상으로 합니다.
+>
+> **참고:** 이는 작성자/유지보수자의 사용 정책 및 입장 표명입니다. PocketMine-MP 또는 기타 업스트림 구성 요소에서 상속된 LGPLv3 라이선스 및 저작권 고지를 **대체하거나 덮어쓰지 않습니다**.
+
+## 이 서버 빌드하기
+
+PHP 7.2+ bin을 사용하여 실행하고 터미널에서 스크립트를 실행하세요:
+
+```bash
+composer run-script make-server
+```
