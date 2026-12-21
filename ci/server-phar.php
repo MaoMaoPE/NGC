@@ -41,7 +41,7 @@ $pharName = "GenisysPro.phar";
 $pharPath = $root . $pharName;
 
 if (file_exists($pharPath)) {
-    echo "Phar file already exists, overwriting...\n";
+    echo "Phar file already exists, overwriting..." . \PHP_EOL;
     @unlink($pharPath);
 }
 
@@ -77,14 +77,14 @@ if (is_dir($gitDir)) {
             continue;
         }
         $phar->addFile($file->getPathname(), $path);
-        echo "[Build] Adding $path\n";
+        echo "[Build] Adding {$path}" . \PHP_EOL;
     }
 }
 
 // 打包 src
 $srcDir = $root . "src";
 if (!is_dir($srcDir)) {
-    fwrite(STDERR, "src directory not found: $srcDir\n");
+    fwrite(STDERR, "src directory not found: {$srcDir}" . \PHP_EOL);
     exit(1);
 }
 
@@ -106,7 +106,7 @@ foreach ($it as $file) {
     }
     $phar->addFile($file->getPathname(), $path);
     $count++;
-    echo "[Build] Adding $path\n";
+    echo "[Build] Adding {$path}" . \PHP_EOL;
 }
 
 if (!extension_loaded("zlib")) {
@@ -116,5 +116,5 @@ if (!extension_loaded("zlib")) {
 $phar->compressFiles(\Phar::GZ);
 $phar->stopBuffering();
 
-echo "[Script] $serverName $version Phar file has been created on $pharPath\n";
-echo "[Script] Added $count files from src/\n";
+echo "[Script] {$serverName} {$version} Phar file has been created on {$pharPath}" . \PHP_EOL;
+echo "[Script] Added {$count} files from src/" . \PHP_EOL;

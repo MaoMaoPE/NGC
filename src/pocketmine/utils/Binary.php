@@ -377,15 +377,6 @@ class Binary{
 	}
 
 	/**
-	 * @param $value
-	 *
-	 * @return string
-	 */
-	public static function signInt($value) {
-		return $value << 32 >> 32;
-	}
-
-	/**
 	 * Reads a 64-bit zigzag-encoded variable-length integer.
 	 *
 	 * @param string $buffer
