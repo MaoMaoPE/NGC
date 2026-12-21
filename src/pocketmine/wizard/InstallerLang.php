@@ -21,12 +21,13 @@ namespace pocketmine\wizard;
 
 class InstallerLang{
 	public static $languages = [
+		"bra" => "Português (Brasil)",
 		"eng" => "English",
 		"chs" => "简体中文",
-		"zho" => "繁體中文",
-		"bra" => "Português (Brasil)",
 		"jpn" => "日本語",
 		"kor" => "한국어",
+		"spa" => "Español",
+		"zho" => "繁體中文",
 	];
 	private $texts = [];
 	private $lang;
