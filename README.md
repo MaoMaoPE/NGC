@@ -117,6 +117,8 @@ composer run-script make-server
 
 ## Español
 
+> Spanish translation is AI-assisted and currently pending review by native speakers. PRs/corrections are welcome.
+
 Servidor para 1.0.0 ~ 1.1.5
 
 Compatible con PHP 7.2 ~ PHP 8.0
