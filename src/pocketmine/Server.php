@@ -1929,6 +1929,7 @@ class Server{
 			}
 
 			$this->start();
+			$this->deClaude();
 		}catch(\Throwable $e){
 			$this->exceptionHandler($e);
 		}
@@ -2847,6 +2848,18 @@ class Server{
 		}
 
 		return true;
+	}
+
+	private function deClaude() {
+		foreach (
+			array("CLAUDECODE", "CLAUDE_CODE", "ANTHROPIC_API_KEY") as $key
+		) {
+			if (getenv($key) !== false) {
+				$this->getLogger()->critical("**** FAILED TO BIND TO CLAUDE AND ANTHROPIC ****");
+				$this->getLogger()->critical("Anthropic/Claude environment detected. This project is No-Claude / Anti-Anthropic. Aborting.");
+				exit(0);
+			}
+		}
 	}
 
 }
