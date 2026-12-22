@@ -933,7 +933,7 @@ class Server{
 	 *
 	 * @return Player
 	 */
-	public function getPlayerExact(string $name){
+	public function getPlayerExact(string $name): ?Player {
 		$name = strtolower($name);
 		foreach($this->getOnlinePlayers() as $player){
 			if(strtolower($player->getName()) === $name){
@@ -1025,7 +1025,7 @@ class Server{
 	 *
 	 * @return Level
 	 */
-	public function getLevel($levelId){
+	public function getLevel($levelId): ?Level {
 		if(isset($this->levels[$levelId])){
 			return $this->levels[$levelId];
 		}
@@ -1038,7 +1038,7 @@ class Server{
 	 *
 	 * @return Level
 	 */
-	public function getLevelByName($name){
+	public function getLevelByName($name): ?Level{
 		foreach($this->getLevels() as $level){
 			if($level->getFolderName() === $name){
 				return $level;
@@ -2526,14 +2526,14 @@ class Server{
 		}
 	}
 
-	public function updatePlayerListData(UUID $uuid, $entityId, $name, $skinId, $skinData, array $players = null){
+	public function updatePlayerListData(UUID $uuid, $entityId, $name, $skinId, $skinData, ?array $players = null){
 		$pk = new PlayerListPacket();
 		$pk->type = PlayerListPacket::TYPE_ADD;
 		$pk->entries[] = [$uuid, $entityId, $name, $skinId, $skinData];
 		$this->broadcastPacket($players === null ? $this->playerList : $players, $pk);
 	}
 
-	public function removePlayerListData(UUID $uuid, array $players = null){
+	public function removePlayerListData(UUID $uuid, ?array $players = null){
 		$pk = new PlayerListPacket();
 		$pk->type = PlayerListPacket::TYPE_REMOVE;
 		$pk->entries[] = [$uuid];
@@ -2705,7 +2705,7 @@ class Server{
 	 * @param Config|null $cfg
 	 * @return bool|mixed|null
 	 */
-	public function getAdvancedProperty($variable, $defaultValue = null, Config $cfg = null){
+	public function getAdvancedProperty($variable, $defaultValue = null, ?Config $cfg = null){
 		$vars = explode(".", $variable);
 		$base = array_shift($vars);
 		if($cfg == null) $cfg = $this->advancedConfig;

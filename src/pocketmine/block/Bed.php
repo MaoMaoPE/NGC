@@ -89,7 +89,7 @@ class Bed extends Transparent {
 	 *
 	 * @return bool
 	 */
-	public function onActivate(Item $item, Player $player = null){
+	public function onActivate(Item $item, ?Player $player = null){
 		$dimension = $this->getLevel()->getDimension();
 		if($dimension == Level::DIMENSION_NETHER or $dimension == Level::DIMENSION_END){
 			$explosion = new Explosion($this, 6, $this);
@@ -149,7 +149,7 @@ class Bed extends Transparent {
 	 *
 	 * @return bool
 	 */
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		$down = $this->getSide(0);
 		if($down->isTransparent() === false){
 			$faces = [

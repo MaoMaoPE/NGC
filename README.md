@@ -16,7 +16,7 @@
 
 Server for 1.0.0 ~ 1.1.5
 
-Supports PHP 7.2 ~ PHP 8.0
+Supports PHP 8.0+
 
 > This server is currently not very stable
 
@@ -38,7 +38,7 @@ Supports PHP 7.2 ~ PHP 8.0
 
 ## Building this server
 
-Run using a PHP 7.2+ bin and execute the script in the terminal:
+Run using a PHP 8.0+ bin and execute the script in the terminal:
 
 ```bash
 composer run-script make-server
@@ -50,7 +50,7 @@ composer run-script make-server
 
 适用于 1.0.0 ~ 1.1.5 的服务端
 
-支持 PHP 7.2 ~ PHP 8.0
+支持 PHP 8.0+
 
 > 目前此服务端还不太稳定
 
@@ -72,7 +72,7 @@ composer run-script make-server
 
 ## 构建此服务端
 
-使用 PHP 7.2+ 的 bin 运行，并在终端执行脚本：
+使用 PHP 8.0+ 的 bin 运行，并在终端执行脚本：
 
 ```bash
 composer run-script make-server
@@ -85,7 +85,7 @@ composer run-script make-server
 
 Servidor para 1.0.0 ~ 1.1.5
 
-Suporta PHP 7.2 ~ PHP 8.0
+Suporta PHP 8.0+
 
 > Este servidor atualmente não é muito estável
 
@@ -107,7 +107,7 @@ Suporta PHP 7.2 ~ PHP 8.0
 
 ## Construindo este servidor
 
-Execute usando um binário PHP 7.2+ e rode o script no terminal:
+Execute usando um binário PHP 8.0+ e rode o script no terminal:
 
 ```bash
 composer run-script make-server
@@ -121,7 +121,7 @@ composer run-script make-server
 
 Servidor para 1.0.0 ~ 1.1.5
 
-Compatible con PHP 7.2 ~ PHP 8.0
+Compatible con PHP 8.0+
 
 > Este servidor actualmente no es muy estable
 
@@ -155,7 +155,7 @@ composer run-script make-server
 
 1.0.0 ～ 1.1.5 用のサーバー
 
-PHP 7.2 ～ PHP 8.0 に対応
+PHP 8.0+ に対応
 
 > このサーバーは現在あまり安定していません
 
@@ -177,7 +177,7 @@ PHP 7.2 ～ PHP 8.0 に対応
 
 ## このサーバーをビルドする
 
-PHP 7.2 以上の bin を使用して実行し、ターミナルでスクリプトを実行します：
+PHP 8.0 以上の bin を使用して実行し、ターミナルでスクリプトを実行します：
 
 ```bash
 composer run-script make-server
@@ -189,7 +189,7 @@ composer run-script make-server
 
 1.0.0 ~ 1.1.5용 서버
 
-PHP 7.2 ~ PHP 8.0 지원
+PHP 8.0+ 지원
 
 > 이 서버는 현재 아직 안정적이지 않습니다
 
@@ -211,7 +211,7 @@ PHP 7.2 ~ PHP 8.0 지원
 
 ## 이 서버 빌드하기
 
-PHP 7.2+ bin을 사용하여 실행하고 터미널에서 스크립트를 실행하세요:
+PHP 8.0+ bin을 사용하여 실행하고 터미널에서 스크립트를 실행하세요:
 
 ```bash
 composer run-script make-server

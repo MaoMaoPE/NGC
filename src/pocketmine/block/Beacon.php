@@ -51,7 +51,7 @@ use pocketmine\math\Vector3;
 		return 15;
 	}
  
- 	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+ 	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
  		$this->getLevel()->setBlock($this, $this, true, true);
  		$nbt = new CompoundTag("", [
  			new StringTag("id", Tile::BEACON),
@@ -66,7 +66,7 @@ use pocketmine\math\Vector3;
  		return true;
  	}
 	
-	public function onActivate(Item $item, Player $player = null){
+	public function onActivate(Item $item, ?Player $player = null){
  		if($player instanceof Player){
  			$top = $this->getSide(1);
  			if($top->isTransparent() !== true){

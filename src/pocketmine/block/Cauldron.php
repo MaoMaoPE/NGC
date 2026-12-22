@@ -115,7 +115,7 @@ class Cauldron extends Solid{
 		return $this->meta === 0x06;
 	}
 
-	public function onActivate(Item $item, Player $player = null){//@author iTX. rewrite @Dog194
+	public function onActivate(Item $item, ?Player $player = null){//@author iTX. rewrite @Dog194
 		$tile = $this->getLevel()->getTile($this);
 		if(!($tile instanceof TileCauldron)){
 			return false;

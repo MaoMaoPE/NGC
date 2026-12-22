@@ -135,6 +135,7 @@ class MainLogger extends \AttachableThreadedLogger{
 
 		$errorConversion = [
 			0 => "EXCEPTION",
+			E_ALL => "E_ALL",
 			E_ERROR => "E_ERROR",
 			E_WARNING => "E_WARNING",
 			E_PARSE => "E_PARSE",

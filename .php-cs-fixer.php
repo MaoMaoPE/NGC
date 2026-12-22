@@ -7,37 +7,6 @@ return (new PhpCsFixer\Config())
 	->setRiskyAllowed(true)
 	->setParallelConfig(PhpCsFixer\Runner\Parallel\ParallelConfigFactory::detect())
 	->setRules([
-		'align_multiline_comment' => [
-			'comment_type' => 'phpdocs_only'
-		],
-		'array_indentation' => true,
-		'array_syntax' => [
-			'syntax' => 'short'
-		],
-		'binary_operator_spaces' => [
-			'default' => 'single_space'
-		],
-		'blank_line_after_namespace' => true,
-		'blank_line_after_opening_tag' => true,
-		'blank_line_before_statement' => [
-			'statements' => [
-				'declare'
-			]
-		],
-		'cast_spaces' => [
-			'space' => 'single'
-		],
-		'concat_space' => [
-			'spacing' => 'one'
-		],
-		'declare_strict_types' => false,
-		'elseif' => true,
-		'fully_qualified_strict_types' => true,
-		'global_namespace_import' => [
-			'import_constants' => true,
-			'import_functions' => true,
-			'import_classes' => null,
-		],
 		'header_comment' => [
 			'comment_type' => 'comment',
 			'header' => <<<'EOF'
