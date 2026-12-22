@@ -14,7 +14,10 @@
     "autoload": {
         "psr-4": {
             "": ["src"]
-        }
+        },
+        "files": [
+            "src/pocketmine/PocketMine.php"
+        ]
     },
     "config": {
         "platform": {
