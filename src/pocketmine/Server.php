@@ -124,7 +124,7 @@ class Server{
 	/** @var Server */
 	private static $instance = null;
 
-	/** @var \Threaded */
+	/** @var \pmmp\thread\ThreadSafe */
 	private static $sleeper = null;
 
 	/** @var BanList */
@@ -1183,8 +1183,8 @@ class Server{
 
 		$this->getLogger()->notice($this->getLanguage()->translateString("pocketmine.level.backgroundGeneration", [$name]));
 
-		$centerX = $level->getSpawnLocation()->getX() >> 4;
-		$centerZ = $level->getSpawnLocation()->getZ() >> 4;
+		$centerX = (int) $level->getSpawnLocation()->getX() >> 4;
+		$centerZ = (int) $level->getSpawnLocation()->getZ() >> 4;
 
 		$order = [];
 
@@ -1597,7 +1597,7 @@ class Server{
 	 */
 	public function __construct(\ClassLoader $autoloader, \ThreadedLogger $logger, $filePath, $dataPath, $pluginPath, $defaultLang = "unknown"){
 		self::$instance = $this;
-		self::$sleeper = new \Threaded;
+		self::$sleeper = new \pmmp\thread\ThreadSafeArray();
 		$this->autoloader = $autoloader;
 		$this->logger = $logger;
 		$this->filePath = $filePath;
@@ -2390,7 +2390,7 @@ class Server{
 			$errstr = substr($errstr, 0, $pos);
 		}
 
-		$errfile = cleanPath($errfile);
+		$errfile = \pocketmine\cleanPath($errfile);
 
 		if($this->logger instanceof MainLogger){
 			$this->logger->logException($e, $trace);
@@ -2402,7 +2402,7 @@ class Server{
 			"fullFile" => $e->getFile(),
 			"file" => $errfile,
 			"line" => $errline,
-			"trace" => @getTrace(1, $trace)
+			"trace" => @\pocketmine\getTrace(1, $trace)
 		];
 
 		global $lastExceptionError, $lastError;

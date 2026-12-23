@@ -19,11 +19,14 @@
 
 namespace raklib\server;
 
+use pmmp\thread\Thread;
+use pmmp\thread\ThreadSafeArray;
+
 use function getcwd;
 use function realpath;
 
 
-class RakLibServer extends \Thread{
+class RakLibServer extends Thread{
 	protected $port;
 	protected $interface;
 	/** @var \ThreadedLogger */
@@ -34,9 +37,9 @@ class RakLibServer extends \Thread{
 
 	protected $shutdown;
 
-	/** @var \Threaded */
+	/** @var ThreadSafeArray */
 	protected $externalQueue;
-	/** @var \Threaded */
+	/** @var ThreadSafeArray */
 	protected $internalQueue;
 
 	protected $mainPath;
@@ -68,11 +71,14 @@ class RakLibServer extends \Thread{
 		$loadPaths = [];
 		$this->addDependency($loadPaths, new \ReflectionClass($logger));
 		$this->addDependency($loadPaths, new \ReflectionClass($loader));
-		$this->loadPaths = array_reverse($loadPaths);
+		$this->loadPaths = new ThreadSafeArray();
+		foreach (array_reverse($loadPaths) as $name => $path) {
+			$this->loadPaths[$name] = $path;
+		}
 		$this->shutdown = false;
 
-		$this->externalQueue = new \Threaded;
-		$this->internalQueue = new \Threaded;
+		$this->externalQueue = new ThreadSafeArray();
+		$this->internalQueue = new ThreadSafeArray();
 
 		if(\Phar::running(true) !== ""){
 			$this->mainPath = \Phar::running(true);
@@ -81,7 +87,7 @@ class RakLibServer extends \Thread{
 		}
 
 		if($autoStart){
-			$this->start();
+			$this->start(Thread::INHERIT_ALL);
 		}
 	}
 
@@ -236,7 +242,7 @@ class RakLibServer extends \Thread{
 		return str_replace(["\\", ".php", "phar://", str_replace(["\\", "phar://"], ["/", ""], $this->mainPath)], ["/", "", "", ""], $path);
 	}
 
-	public function run(){
+	public function run(): void{
 		try{
 			//Load removed dependencies, can't use require_once()
 			foreach($this->loadPaths as $name => $path){

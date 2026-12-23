@@ -31,7 +31,7 @@ class AsyncWorker extends Worker{
 		$this->id = $id;
 	}
 
-	public function run(){
+	public function run(): void{
 		$this->registerClassLoader();
 		gc_enable();
 		ini_set("memory_limit", -1);

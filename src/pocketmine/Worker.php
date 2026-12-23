@@ -19,10 +19,12 @@
 
 namespace pocketmine;
 
+use pmmp\thread\Worker as pmworker;
+
 /**
  * This class must be extended by all custom threading classes
  */
-abstract class Worker extends \Worker{
+abstract class Worker extends pmworker{
 
 	/** @var \ClassLoader */
 	protected $classLoader;
@@ -33,7 +35,7 @@ abstract class Worker extends \Worker{
 		return $this->classLoader;
 	}
 
-	public function setClassLoader(\ClassLoader $loader = null){
+	public function setClassLoader(?\ClassLoader $loader = null){
 		if($loader === null){
 			$loader = Server::getInstance()->getLoader();
 		}
@@ -50,7 +52,7 @@ abstract class Worker extends \Worker{
 		}
 	}
 
-	public function start(int $options = PTHREADS_INHERIT_ALL){
+	public function start(int $options = pmworker::INHERIT_ALL): bool{
 		ThreadManager::getInstance()->add($this);
 
 		if(!$this->isRunning() and !$this->isJoined() and !$this->isTerminated()){

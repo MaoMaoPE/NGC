@@ -330,7 +330,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 		return $this->fishingHook;
 	}
 
-	public function setFishingHook(FishingHook $entity = null){
+	public function setFishingHook(?FishingHook $entity = null){
 		if($entity == null and $this->fishingHook instanceof FishingHook){
 			$this->fishingHook->close();
 		}
@@ -1068,8 +1068,8 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 		$newOrder = [];
 		$unloadChunks = $this->usedChunks;
 
-		$centerX = $this->x >> 4;
-		$centerZ = $this->z >> 4;
+		$centerX = (int) $this->x >> 4;
+		$centerZ = (int) $this->z >> 4;
 
 		for($x = 0; $x < $radius; ++$x){
 			for($z = 0; $z <= $x; ++$z){

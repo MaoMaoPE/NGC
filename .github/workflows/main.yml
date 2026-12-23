@@ -16,9 +16,9 @@ jobs:
             - name: Setup PHP
               uses: MaoMaoPE/setup-php-action@3.2.1
               with:
-                php-version: '8.0'
+                php-version: '8.1'
                 install-path: './bin'
-                pm-version-major: '4'
+                pm-version-major: '5'
 
             - name: Run Build
               run: php -dphar.readonly=0 ci/server-phar.php

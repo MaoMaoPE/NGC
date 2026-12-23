@@ -40,6 +40,7 @@ class RCON{
 	private $password;
 	/** @var RCONInstance[] */
 	private $workers = [];
+	private $threads;
 	private $clientsPerThread;
 
 	public function __construct(Server $server, $password, $port = 19132, $interface = "0.0.0.0", $threads = 1, $clientsPerThread = 50){
