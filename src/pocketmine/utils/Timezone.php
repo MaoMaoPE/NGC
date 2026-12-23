@@ -21,6 +21,8 @@ declare(strict_types=1);
 
 namespace pocketmine\utils;
 
+use LogLevel;
+
 abstract class Timezone {
 
     public static function get() : string{
@@ -32,11 +34,34 @@ abstract class Timezone {
 	}
 
     public static function init() : void {
+        $timezone = self::NotFalse(ini_get("data.timezone"), "date.timezone should always be set in ini");
+
+        if ($timezone !== "") {
+            if (!str_contains($timezone, "/")) {
+                $default_timezone = timezone_name_from_abbr($timezone);
+                if ($default_timezone !== false) {
+                    ini_set("date.timezone", $default_timezone);
+                    date_default_timezone_set($default_timezone);
+                    return;
+                }
+
+                MainLogger::getLogger()->warning("Timezone \"$timezone\" could not be parsed as a valid timezone from php.ini, falling back to auto-detection");
+            } else {
+                date_default_timezone_set($timezone);
+                return;
+            }
+        }
+
+        //
 
     }
 
-    public function NotFalse() {
-        
+    private static function NotFalse(mixed $value, \Closure|string $context = "This should never be false"): mixed{
+        if ($value === false) {
+            throw new \Error("Assumption failure: " . (is_string($context) ? $context : $context()) . " (THIS IS A BUG)");
+        }
+
+        return $value;
     }
 
 }
