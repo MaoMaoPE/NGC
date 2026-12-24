@@ -214,6 +214,15 @@ namespace pocketmine {
 					}
 				}
 
+				// Arch / CachyOS (Like MacOS X / 11+)
+				if (is_link('/etc/localtime')) {
+					$filename = readlink('/etc/localtime');
+					if(strpos($filename, '/usr/share/zoneinfo/') === 0){
+						$timezone = substr($filename, 20);
+						return trim($timezone);
+					}
+				}
+
 				//Portable method for incompatible linux distributions.
 
 				$offset = trim(exec('date +%:z'));

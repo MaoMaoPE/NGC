@@ -117,7 +117,9 @@ class BaseClassLoader extends ThreadSafe implements ClassLoader{
 	 * @return bool
 	 */
 	public function register($prepend = false){
-		spl_autoload_register([$this, "loadClass"], true, $prepend);
+		return spl_autoload_register(function($name) {
+			$this->loadClass($name);
+		}, true, $prepend);
 	}
 
 	/**
