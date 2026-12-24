@@ -135,26 +135,11 @@ class Color {
 		return (int) $this->red;
 	}
 
-	public function getR() {
-		return self::getRed();
-	}
-
 	/**
 	 * @return int
 	 */
 	public function getBlue(){
 		return (int) $this->blue;
-	}
-
-	public function getB() {
-		return self::getBlue();
-	}
-
-	/**
-	 * @return int
-	 */
-	public function getA(){
-		return (int) $this->a;
 	}
 
 	/**
@@ -164,9 +149,39 @@ class Color {
 		return (int) $this->green;
 	}
 
+	/** ========== PM3 START ========== */
+	public function getA(){
+		return (int) $this->a;
+	}
+
+	public function setA(int $a) {
+		$this->a = $a & 0xff;
+	}
+
+	public function getR() {
+		return self::getRed();
+	}
+
+	public function setR(int $r){
+		$this->red = $r & 0xff;
+	}
+
 	public function getG() {
 		return self::getGreen();
 	}
+
+	public function setG(int $g){
+		$this->green = $g & 0xff;
+	}
+
+	public function getB() {
+		return self::getBlue();
+	}
+
+	public function setB(int $b){
+		$this->blue = $b & 0xff;
+	}
+
 
 	public static function fromRGB($code){
 		return new Color(($code >> 16) & 0xff, ($code >> 8) & 0xff, $code & 0xff);
@@ -179,6 +194,24 @@ class Color {
 	public static function fromABGR($code){
 		return new Color($code & 0xff, ($code >> 8) & 0xff, ($code >> 16) & 0xff, ($code >> 24) & 0xff);
 	}
+
+	public function toARGB() : int{
+		return ($this->a << 24) | ($this->red << 16) | ($this->green << 8) | $this->blue;
+	}
+
+	public function toBGRA() : int{
+		return ($this->blue << 24) | ($this->green << 16) | ($this->red << 8) | $this->a;
+	}
+
+	public function toRGBA() : int{
+		return ($this->red << 24) | ($this->green << 16) | ($this->blue << 8) | $this->a;
+	}
+
+	public function toABGR() : int{
+		return ($this->a << 24) | ($this->blue << 16) | ($this->green << 8) | $this->red;
+	}
+
+	/** ========== PM3 END ========== */
 
 	/**
 	 * @return int
