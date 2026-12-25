@@ -16,6 +16,7 @@
  * @link https://github.com/NewmoomCat
  *
  */
+
 use pmmp\thread\Thread;
 
 abstract class ThreadedLogger extends Thread implements Logger{

@@ -103,6 +103,8 @@ use pocketmine\level\Location;
 use pocketmine\level\Position;
 use pocketmine\level\sound\LaunchSound;
 use pocketmine\level\WeakPosition;
+use pocketmine\maps\MapData;
+use pocketmine\maps\MapManager;
 use pocketmine\math\AxisAlignedBB;
 use pocketmine\math\Vector2;
 use pocketmine\math\Vector3;
@@ -158,7 +160,6 @@ use pocketmine\plugin\Plugin;
 use pocketmine\resourcepacks\ResourcePack;
 use pocketmine\tile\ItemFrame;
 use pocketmine\tile\Spawnable;
-use pocketmine\utils\MapUtils;
 use pocketmine\utils\TextFormat;
 use pocketmine\utils\UUID;
 
@@ -3033,18 +3034,25 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 				}
 				break;
 			case ProtocolInfo::MAP_INFO_REQUEST_PACKET:
-				/** @var MapInfoRequestPacket $packet */
-				$path = Server::getInstance()->getFilePath() . "src/pocketmine/resources/map.png";
-				if($this->getServer()->mapEnabled){
-					if($packet->uuid == -1 || !file_exists($path)){
-						$map = new Map($packet->uuid);
-						$map->update(ClientboundMapItemDataPacket::BITFLAG_TEXTURE_UPDATE, $this);
-					}else{
-						$map = new Map($packet->uuid);
-						$map->fromPng($path);
-						$map->update(ClientboundMapItemDataPacket::BITFLAG_TEXTURE_UPDATE, $this);
-						MapUtils::cacheMap($map);
+				$data = MapManager::getMapDataById($packet->uuid);
+				if($data instanceof MapData){
+					// this is for first appearance
+					$pk = new ClientboundMapItemDataPacket();
+					$pk->scale = $data->getScale();
+					$pk->colors = $data->getColors();
+					$pk->mapId = $data->getId();
+					$pk->decorations = [];
+					foreach($data->getDecorations() as $decoration){
+						$pk->decorations[] = [
+							"rot" => $decoration->getRotation(),
+							"img" => $decoration->getIcon(),
+							"xOffset" => $decoration->getXOffset(),
+							"yOffset" => $decoration->getYOffset(),
+							"label" => $decoration->getLabel(),
+							"color" => $decoration->getColor()
+						];
 					}
+					$this->dataPacket($pk);
 				}
 				break;
 			case ProtocolInfo::DROP_ITEM_PACKET:

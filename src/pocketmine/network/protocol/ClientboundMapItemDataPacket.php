@@ -120,4 +120,30 @@ class ClientboundMapItemDataPacket extends DataPacket {
 			}
 		}
 	}
+
+	public function cropTexture(int $minX, int $minY, int $maxX, int $maxY) : void{
+		$this->height = $maxY;
+		$this->width = $maxX;
+		$this->xOffset = $minX;
+		$this->yOffset = $minY;
+		$newColors = [];
+		for($y = 0; $y < $maxY; $y++){
+			for($x = 0; $x < $maxX; $x++){
+				$newColors[$y][$x] = $this->colors[$minY + $y][$minX + $x];
+			}
+		}
+		$this->colors = $newColors;
+	}
+
+	public function setEncodedData(int $mapId, string $encodedData, int $protocol){
+		$this->mapId = $mapId;
+		$this->type = self::BITFLAG_TEXTURE_UPDATE;
+		$this->scale = 0;
+		$this->width = 128;
+		$this->height = 128;
+		$this->xOffset = 0;
+		$this->yOffset = 0;
+		$this->encodedColors = $encodedData;
+		$this->encodedProtocol = $protocol;
+	}
 }

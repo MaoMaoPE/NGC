@@ -42,10 +42,7 @@ class Color {
 	const COLOR_DYE_ORANGE = 14;
 	const COLOR_DYE_WHITE = 15;
 
-	private $red;
-	private $green;
-	private $blue;
-	private $a;
+	private int $r, $g, $b, $a;
 
 	/** @var \SplFixedArray */
 	public static $dyeColors = null;
@@ -79,27 +76,56 @@ class Color {
 	 *
 	 * @return Color
 	 */
-	public static function getRGB($r, $g, $b){
+	public static function getRGB(int $r, int $g, int $b): Color{
 		return new Color((int) $r, (int) $g, (int) $b);
 	}
 
 	/**
-	 * @param Color[] ...$colors
+     * Mixes the supplied list of colours together to produce a result colour.
+     *
+     * @param Color ...$colors
+     * @return Color
+     * @throws \ArgumentCountError
+     */
+	public static function mix(Color ...$colors): Color{
+		$count = count($colors);
+		if ($count < 1) {
+			throw new \ArgumentCountError("No colors given");
+		}
+
+		$a = $r = $g = $b = 0;
+
+		foreach($colors as $color) {
+			$a += $color->a;
+			$r += $color->r;
+			$g += $color->g;
+			$b += $color->b;
+		}
+
+		return new Color((int) ($r / $count), (int) ($g / $count), (int) ($b / $count), (int) ($a / $count));
+	}
+
+	/**
+	 * @param Color ...$colors
 	 *
 	 * @return Color
 	 */
-	public static function averageColor(Color ...$colors){
+	public static function averageColor(Color ...$colors): Color{
 		$tr = 0;//total red
 		$tg = 0;//green
 		$tb = 0;//blue
 		$count = 0;
 		foreach($colors as $c){
-			$tr += $c->getRed();
-			$tg += $c->getGreen();
-			$tb += $c->getBlue();
+			$tr += $c->getR();
+			$tg += $c->getG();
+			$tb += $c->getB();
 			++$count;
 		}
 		return Color::getRGB($tr / $count, $tg / $count, $tb / $count);
+	}
+
+	public function equals(Color $color) : bool{
+		return $this->r === $color->r and $this->g === $color->g and $this->b === $color->b and $this->a === $color->a;
 	}
 
 	/**
@@ -121,65 +147,44 @@ class Color {
 	 * @param $g
 	 * @param $b
 	 */
-	public function __construct($r = null, $g = null, $b = null, $a = null){
-		$this->red = $r & 0xff;
-		$this->green = $g & 0xff;
-		$this->blue = $b & 0xff;
+	public function __construct(int $r, int $g, int $b, int $a = 0xff){
+		$this->r = $r & 0xff;
+		$this->g = $g & 0xff;
+		$this->b = $b & 0xff;
 		$this->a = $a & 0xff;
-	}
-
-	/**
-	 * @return int
-	 */
-	public function getRed(){
-		return (int) $this->red;
-	}
-
-	/**
-	 * @return int
-	 */
-	public function getBlue(){
-		return (int) $this->blue;
-	}
-
-	/**
-	 * @return int
-	 */
-	public function getGreen(){
-		return (int) $this->green;
 	}
 
 	/** ========== PM3 START ========== */
-	public function getA(){
-		return (int) $this->a;
+	public function getA(): int{
+		return $this->a;
 	}
 
-	public function setA(int $a) {
+	public function setA(int $a): void{
 		$this->a = $a & 0xff;
 	}
 
-	public function getR() {
-		return self::getRed();
+	public function getR(): int{
+		return $this->r;
 	}
 
-	public function setR(int $r){
-		$this->red = $r & 0xff;
+	public function setR(int $r): void{
+		$this->r = $r & 0xff;
 	}
 
-	public function getG() {
-		return self::getGreen();
+	public function getG(): int{
+		return $this->g;
 	}
 
-	public function setG(int $g){
-		$this->green = $g & 0xff;
+	public function setG(int $g): void{
+		$this->g = $g & 0xff;
 	}
 
-	public function getB() {
-		return self::getBlue();
+	public function getB(): int{
+		return $this->b;
 	}
 
-	public function setB(int $b){
-		$this->blue = $b & 0xff;
+	public function setB(int $b): void{
+		$this->b = $b & 0xff;
 	}
 
 
@@ -196,19 +201,19 @@ class Color {
 	}
 
 	public function toARGB() : int{
-		return ($this->a << 24) | ($this->red << 16) | ($this->green << 8) | $this->blue;
+		return ($this->a << 24) | ($this->r << 16) | ($this->g << 8) | $this->b;
 	}
 
 	public function toBGRA() : int{
-		return ($this->blue << 24) | ($this->green << 16) | ($this->red << 8) | $this->a;
+		return ($this->b << 24) | ($this->g << 16) | ($this->r << 8) | $this->a;
 	}
 
 	public function toRGBA() : int{
-		return ($this->red << 24) | ($this->green << 16) | ($this->blue << 8) | $this->a;
+		return ($this->r << 24) | ($this->g << 16) | ($this->b << 8) | $this->a;
 	}
 
 	public function toABGR() : int{
-		return ($this->a << 24) | ($this->blue << 16) | ($this->green << 8) | $this->red;
+		return ($this->a << 24) | ($this->b << 16) | ($this->g << 8) | $this->r;
 	}
 
 	/** ========== PM3 END ========== */
@@ -217,13 +222,13 @@ class Color {
 	 * @return int
 	 */
 	public function getColorCode(){
-		return ($this->red << 16 | $this->green << 8 | $this->blue) & 0xffffff;
+		return ($this->r << 16 | $this->g << 8 | $this->b) & 0xffffff;
 	}
 
 	/**
 	 * @return string
 	 */
 	public function __toString(){
-		return "Color(red:" . $this->red . ", green:" . $this->green . ", blue:" . $this->blue . ", a:" . $this->a . ")";
+		return "Color(red:" . $this->r . ", green:" . $this->g . ", blue:" . $this->b . ", alpha:" . $this->a . ")";
 	}
 }

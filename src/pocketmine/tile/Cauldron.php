@@ -94,7 +94,7 @@ class Cauldron extends Spawnable{
 
 	public function setCustomColor($r, $g = 0xff, $b = 0xff){
 		if($r instanceof Color){
-			$color = ($r->getRed() << 16 | $r->getGreen() << 8 | $r->getBlue()) & 0xffffff;
+			$color = ($r->getR() << 16 | $r->getG() << 8 | $r->getB()) & 0xffffff;
 		}else{
 			$color = ($r << 16 | $g << 8 | $b) & 0xffffff;
 		}
