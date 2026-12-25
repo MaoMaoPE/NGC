@@ -120,9 +120,11 @@ class Network {
 
 	public static $BATCH_THRESHOLD = 512;
 
-	/** @var \SplFixedArray */
+	/** @var \SplFixedArray|mixed */
 	private $packetPool = [];
+	/** @var \SplFixedArray|mixed */
 	private $packetPool113 = [];
+	/** @var \SplFixedArray|mixed */
 	private $packetPool100 = [];
 
 	/** @var Server */
@@ -194,7 +196,8 @@ class Network {
 	 * @param SourceInterface $interface
 	 */
 	public function registerInterface(SourceInterface $interface) {
-		$this->interfaces[$hash = spl_object_hash($interface)] = $interface;
+		$hash = spl_object_hash($interface);
+		$this->interfaces[$hash] = $interface;
 		if ($interface instanceof AdvancedSourceInterface) {
 			$this->advancedInterfaces[$hash] = $interface;
 			$interface->setNetwork($this);
@@ -206,8 +209,8 @@ class Network {
 	 * @param SourceInterface $interface
 	 */
 	public function unregisterInterface(SourceInterface $interface) {
-		unset($this->interfaces[$hash = spl_object_hash($interface)],
-			$this->advancedInterfaces[$hash]);
+		unset($this->interfaces[spl_object_hash($interface)],
+			$this->advancedInterfaces[spl_object_hash($interface)]);
 	}
 
 	/**

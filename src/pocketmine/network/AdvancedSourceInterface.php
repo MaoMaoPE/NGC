@@ -42,4 +42,10 @@ interface AdvancedSourceInterface extends SourceInterface{
 	 */
 	public function sendRawPacket($address, $port, $payload);
 
+	/**
+	 * Summary of unblockAddress
+	 * @param string $address
+	 * @return  void
+	 */
+	public function unblockAddress($address);
 }
