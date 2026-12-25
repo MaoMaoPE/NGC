@@ -27,7 +27,7 @@ class AnimatePacket extends DataPacket{
 
 	public $action;
 	public $eid;
-	public $float;
+	public $float = 0.0;
 
 	public function decode($protocol){
 		if ($protocol > 107) {

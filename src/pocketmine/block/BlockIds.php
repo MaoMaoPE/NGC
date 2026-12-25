@@ -141,7 +141,7 @@ interface BlockIds{
 	const ENCHANTING_TABLE = 116; const ENCHANT_TABLE = 116; const ENCHANTMENT_TABLE = 116;
 	const BREWING_STAND_BLOCK = 117;
 	const CAULDRON_BLOCK = 118;
-	const END_PORTAL = 119; //EndPortal is 119 not 120 :)
+	const END_PORTAL = 119; const END_PORTAL_BLOCK = 119; //EndPortal is 119 not 120 :)
 	const END_PORTAL_FRAME = 120;
 	const END_STONE = 121;
     const DRAGON_EGG = 122;
@@ -224,7 +224,7 @@ interface BlockIds{
 
 	const PURPUR_STAIRS = 203;
 
-	const END_STONE_BRICKS = 206;
+	const END_STONE_BRICKS = 206; const END_BRICKS = 206;
 	const FROSTED_ICE = 207;
 	const END_ROD = 208;
 	const END_GATEWAY = 209;

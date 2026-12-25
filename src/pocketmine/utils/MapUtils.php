@@ -287,7 +287,7 @@ return t;
 			case Block::SAND && $meta == 1:
 			case Block::RED_SANDSTONE:
 			case Block::RED_SANDSTONE_STAIRS:
-			case Block::SLAB2 && ($meta & 0x07) == Slab2::RED_SANDSTONE:
+			//case Block::SLAB2 && ($meta & 0x07) == Slab2::RED_SANDSTONE:
 			case Block::LOG && $meta == Planks::JUNGLE:
 			case Block::PLANK && $meta == Planks::JUNGLE:
 			case Block::JUNGLE_FENCE_GATE:
@@ -389,7 +389,7 @@ return t;
 			case Block::STAINED_HARDENED_CLAY && $meta == Dye::MAGENTA:
 			case Block::PURPUR:
 			case Block::PURPUR_STAIRS:
-			case Block::SLAB2 && ($meta & 0x07) == Slab2::PURPUR:
+			//case Block::SLAB2 && ($meta & 0x07) == Slab2::PURPUR:
 				return new Color(178, 76, 216);
 				break;
 			case Block::WOOL && $meta == Dye::LIGHT_BLUE:
@@ -442,11 +442,11 @@ return t;
 			case Block::CHORUS_FLOWER:
 				return new Color(127, 63, 178);
 				break;
-			case Block::WOOL && $meta == Dye::DARK_BLUE:
-			case Block::CARPET && $meta == Dye::DARK_BLUE:
-			case Block::STAINED_HARDENED_CLAY && $meta == Dye::DARK_BLUE:
-				return new Color(51, 76, 178);
-				break;
+			//case Block::WOOL && $meta == Dye::DARK_BLUE:
+			//case Block::CARPET && $meta == Dye::DARK_BLUE:
+			//case Block::STAINED_HARDENED_CLAY && $meta == Dye::DARK_BLUE:
+				//return new Color(51, 76, 178);
+				//break;
 			case Block::WOOL && $meta == Dye::BROWN:
 			case Block::CARPET && $meta == Dye::BROWN:
 			case Block::STAINED_HARDENED_CLAY && $meta == Dye::BROWN:
