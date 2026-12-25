@@ -18,6 +18,8 @@ Server for 1.0.0 ~ 1.1.5
 
 Supports PHP 8.1+
 
+This project has migrated from [pthreads](https://github.com/krakjoe/pthreads) to [pmmpthread](https://github.com/pmmp/ext-pmmpthread).
+
 > This server is currently not very stable
 
 ## No-Claude / Anti-Anthropic Usage Policy
@@ -51,6 +53,8 @@ composer run-script make-server
 适用于 1.0.0 ~ 1.1.5 的服务端
 
 支持 PHP 8.1+
+
+本项目已从[pthreads](https://github.com/krakjoe/pthreads)迁移至[pmmpthread](https://github.com/pmmp/ext-pmmpthread)
 
 > 目前此服务端还不太稳定
 
@@ -86,6 +90,8 @@ composer run-script make-server
 Servidor para 1.0.0 ~ 1.1.5
 
 Suporta PHP 8.1+
+
+Este projeto foi migrado de [pthreads](https://github.com/krakjoe/pthreads) para [pmmpthread](https://github.com/pmmp/ext-pmmpthread).
 
 > Este servidor atualmente não é muito estável
 
@@ -123,6 +129,8 @@ Servidor para 1.0.0 ~ 1.1.5
 
 Compatible con PHP 8.1+
 
+Este proyecto se ha migrado de [pthreads](https://github.com/krakjoe/pthreads) a [pmmpthread](https://github.com/pmmp/ext-pmmpthread).
+
 > Este servidor actualmente no es muy estable
 
 ## Política Sin Claude / Anti-Anthropic
@@ -157,6 +165,8 @@ composer run-script make-server
 
 PHP 8.1+ に対応
 
+本プロジェクトは [pthreads](https://github.com/krakjoe/pthreads) から [pmmpthread](https://github.com/pmmp/ext-pmmpthread) に移行しました。
+
 > このサーバーは現在あまり安定していません
 
 ## No-Claude / 反 Anthropic 利用ポリシー
@@ -190,6 +200,8 @@ composer run-script make-server
 1.0.0 ~ 1.1.5용 서버
 
 PHP 8.1+ 지원
+
+이 프로젝트는 [pthreads](https://github.com/krakjoe/pthreads)에서 [pmmpthread](https://github.com/pmmp/ext-pmmpthread)로 마이그레이션되었습니다.
 
 > 이 서버는 현재 아직 안정적이지 않습니다
 
