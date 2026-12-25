@@ -30,7 +30,7 @@ class CommandReader extends Thread{
 	const TYPE_STREAM = 1;
 	const TYPE_PIPED = 2;
 
-	/** @var \pmmp\thread\ThreadSafe */
+	/** @var \pmmp\thread\ThreadSafeArray */
 	protected $buffer;
 	private $shutdown = false;
 

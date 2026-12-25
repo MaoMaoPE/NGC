@@ -20,6 +20,7 @@
 namespace pocketmine\scheduler;
 
 use pmmp\thread\Runnable;
+use pmmp\thread\ThreadSafe;
 use pocketmine\Server;
 
 /**
@@ -173,7 +174,7 @@ abstract class AsyncTask extends Runnable{
 			if (strpos($p, "\0") !== false) {
 				continue;
 			}
-			if(!($v instanceof \Threaded) and !in_array($p, ["isFinished", "isGarbage", "cancelRun"])){
+			if(!($v instanceof ThreadSafe) and !in_array($p, ["isFinished", "isGarbage", "cancelRun"])){
 				$this->{$p} = null;
 			}
 		}
