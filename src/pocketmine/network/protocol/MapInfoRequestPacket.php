@@ -25,12 +25,12 @@ class MapInfoRequestPacket extends DataPacket{
 	public $uuid;
 
 	public function decode($protocol){
-		$this->uuid = $this->getEntityId();
+		$this->uuid = $this->getLong();
 	}
 
 	public function encode($protocol){
 		$this->reset($protocol);
-		$this->putEntityId($this->uuid);
+		$this->putLong($this->uuid);
 	}
 
 }
