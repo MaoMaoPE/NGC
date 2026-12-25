@@ -41,7 +41,7 @@ interface Info{
 	 * 1.1.0 至 1.1.7 -> 113
 	 * 以上协议均对应正式版版本号
 	 */
-	const MINECRAFT_VERSION = ["v1.0.0","v1.0.3","v1.0.4","v1.0.5","v1.0.6","v1.0.7","1.1.0"];
+	const MINECRAFT_VERSION = ["v1.0.0","v1.0.3","v1.0.4","v1.0.5","v1.0.6","v1.0.7","v1.1.0"];
 	const MINECRAFT_VERSION_NETWORK = "1.0.7";
 
 	const LOGIN_PACKET = 0x01;
