@@ -24,6 +24,7 @@ namespace pocketmine\event;
 
 abstract class Event{
 
+	private static $handlerList;
 	/**
 	 * Any callable event must declare the static variable
 	 *

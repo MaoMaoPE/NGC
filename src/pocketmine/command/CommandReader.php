@@ -119,6 +119,10 @@ class CommandReader extends Thread{
 			switch($this->type){
 				case self::TYPE_STREAM:
 					$r = [$stdin];
+					/** @var array|null $w */
+					$w = null;
+					/** @var array|null $e */
+					$e = null;
 					if(($count = stream_select($r, $w, $e, 0, 200000)) === 0){ //nothing changed in 200000 microseconds
 						return true;
 					}elseif($count === false){ //stream error

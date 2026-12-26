@@ -20,7 +20,7 @@
 /* 为凋零而准备! */
 namespace pocketmine\entity;
 
-use pocketmine\level\format\Chunk as FullChunk;
+use pocketmine\level\Level as FullChunk;
 use pocketmine\level\particle\CriticalParticle;
 use pocketmine\nbt\tag\CompoundTag;
 use pocketmine\network\protocol\AddEntityPacket;
@@ -75,11 +75,7 @@ class FireBall extends Projectile {
 
         if ($this->age > 1200 or $this->isCollided) {
             if ($this->isCollided and $this->canExplode) {
-                    $explosion = new Explosion($this, $ev->getForce(), $this->shootingEntity);
-                    if ($ev->isBlockBreaking()) {
-                        $explosion->explodeA();
-                    }
-                    $explosion->explodeB();
+                // 
             }
             $this->kill();
             $hasUpdate = true;
