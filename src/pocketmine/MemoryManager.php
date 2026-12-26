@@ -356,9 +356,6 @@ class MemoryManager{
 						continue;
 					}
 
-					if(!$property->isPublic()){
-						$property->setAccessible(true);
-					}
 					$this->continueDump($property->getValue($object), $info["properties"][$property->getName()], $objects, $refCounts, 0, $maxNesting, $maxStringSize);
 				}
 
@@ -371,9 +368,6 @@ class MemoryManager{
 							continue;
 						}
 
-						if(!$property->isPublic()){
-							$property->setAccessible(true);
-						}
 						$this->continueDump($property->getValue($object), $staticProperties[$className][$property->getName()], $objects, $refCounts, 0, $maxNesting, $maxStringSize);
 					}
 				}

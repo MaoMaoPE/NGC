@@ -4264,7 +4264,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 	 * @return int
 	 */
 	public function getWindowId(Inventory $inventory) : int{
-		if($this->windows->contains($inventory)){
+		if($this->windows->offsetExists($inventory)){
 			return $this->windows[$inventory];
 		}
 
@@ -4280,7 +4280,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 	 * @return int
 	 */
 	public function addWindow(Inventory $inventory, $forceId = null) : int{
-		if($this->windows->contains($inventory)){
+		if($this->windows->offsetExists($inventory)){
 			return $this->windows[$inventory];
 		}
 
@@ -4290,7 +4290,7 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 			$cnt = (int) $forceId;
 		}
 		$this->windowIndex[$cnt] = $inventory;
-		$this->windows->attach($inventory, $cnt);
+		$this->windows->offsetSet($inventory, $cnt);
 		if($inventory->open($this)){
 			return $cnt;
 		}else{
@@ -4302,9 +4302,9 @@ class Player extends Human implements CommandSender, InventoryHolder, ChunkLoade
 
 	public function removeWindow(Inventory $inventory){
 		$inventory->close($this);
-		if($this->windows->contains($inventory)){
+		if($this->windows->offsetGet($inventory)){
 			$id = $this->windows[$inventory];
-			$this->windows->detach($this->windowIndex[$id]);
+			$this->windows->offsetUnset($this->windowIndex[$id]);
 			unset($this->windowIndex[$id]);
 		}
 	}

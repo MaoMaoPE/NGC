@@ -102,7 +102,7 @@ class BanEntry{
 	 *
 	 * @return BanEntry
 	 */
-	public static function fromString($str){
+	public static function fromString($str): ?self{
 		if(strlen($str) < 2){
 			return null;
 		}else{

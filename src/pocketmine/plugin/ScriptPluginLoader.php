@@ -48,7 +48,7 @@ class ScriptPluginLoader implements PluginLoader{
 	 *
 	 * @throws \Throwable
 	 */
-	public function loadPlugin($file){
+	public function loadPlugin($file): ?Plugin{
 		if(($description = $this->getPluginDescription($file)) instanceof PluginDescription){
 			$this->server->getLogger()->info($this->server->getLanguage()->translateString("pocketmine.plugin.load", [$description->getFullName()]));
 			$dataFolder = dirname($file) . DIRECTORY_SEPARATOR . $description->getName();
@@ -80,7 +80,7 @@ class ScriptPluginLoader implements PluginLoader{
 	 *
 	 * @return PluginDescription
 	 */
-	public function getPluginDescription($file){
+	public function getPluginDescription($file): ?PluginDescription{
 		$content = file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 
 		$data = [];
