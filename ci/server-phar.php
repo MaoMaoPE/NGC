@@ -4,12 +4,13 @@
  * 构建 PocketMine / GenisysPro PHAR
  * 用法: php -dphar.readonly=0 ci/server-phar.php
  */
-require __DIR__ . "/../src/pocketmine/network/protocol/Info.php";
-
-use pocketmine\network\protocol\Info;
 
 $root = dirname(__DIR__);
 $root = rtrim(str_replace("\\", "/", realpath($root)), "/") . "/";
+
+require $root . "src/pocketmine/network/protocol/Info.php";
+
+use pocketmine\network\protocol\Info;
 
 if (!defined("pocketmine\\PATH")) {
     define("pocketmine\\PATH", $root);
