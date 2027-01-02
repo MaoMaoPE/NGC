@@ -38,7 +38,7 @@ class EnderPearl extends Projectile{
 
 	private $hasTeleportedShooter = false;
 
-	public function __construct(Level $level, CompoundTag $nbt, Entity $shootingEntity = null){
+	public function __construct(Level $level, CompoundTag $nbt, ?Entity $shootingEntity = null){
 		parent::__construct($level, $nbt, $shootingEntity);
 	}
 

@@ -41,7 +41,7 @@ class FireBall extends Projectile {
     protected $isCritical;
     protected $canExplode = false;
 
-    public function __construct(FullChunk $chunk, CompoundTag $nbt, Entity $shootingEntity = null, bool $critical = false) {
+    public function __construct(FullChunk $chunk, CompoundTag $nbt, ?Entity $shootingEntity = null, bool $critical = false) {
         parent::__construct($chunk, $nbt, $shootingEntity);
 
         $this->isCritical = $critical;

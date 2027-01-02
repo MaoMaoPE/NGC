@@ -528,7 +528,7 @@ class Level implements ChunkManager, Metadatable{
 		$this->closed = true;
 	}
 
-	public function addSound(Sound $sound, array $players = null){
+	public function addSound(Sound $sound, ?array $players = null){
 		$pk = $sound->encode(Info::CURRENT_PROTOCOL);
 
 		if($players === null){
@@ -552,7 +552,7 @@ class Level implements ChunkManager, Metadatable{
 		}
 	}
 
-	public function addParticle(Particle $particle, array $players = null){
+	public function addParticle(Particle $particle, ?array $players = null){
 		$pk = $particle->encode(Info::CURRENT_PROTOCOL);
 
 		if($players === null){
@@ -907,7 +907,7 @@ class Level implements ChunkManager, Metadatable{
 		}
 	}
 
-	public function sendBlockExtraData(int $x, int $y, int $z, int $id, int $data, array $targets = null){
+	public function sendBlockExtraData(int $x, int $y, int $z, int $id, int $data, ?array $targets = null){
 		$pk = new LevelEventPacket;
 		$pk->evid = LevelEventPacket::EVENT_SET_DATA;
 		$pk->x = $x + 0.5;
@@ -1584,8 +1584,8 @@ class Level implements ChunkManager, Metadatable{
 	 *
 	 * @return null|Entity|DroppedItem|\pocketmine\entity\Projectile
 	 */
-	public function dropItem(Vector3 $source, Item $item, Vector3 $motion = null, int $delay = 10){
-		$motion = $motion === null ? new Vector3(lcg_value() * 0.2 - 0.1, 0.2, lcg_value() * 0.2 - 0.1) : $motion;
+	public function dropItem(Vector3 $source, Item $item, ?Vector3 $motion = null, int $delay = 10){
+		$motion = $motion === null ? new Vector3((mt_rand() / mt_getrandmax()) * 0.2 - 0.1, 0.2, (mt_rand() / mt_getrandmax()) * 0.2 - 0.1) : $motion;
 
 		if($item->getId() > 0 and $item->getCount() > 0){
 			$itemEntity = Entity::createEntity("Item", $this, new CompoundTag("", [
@@ -1791,7 +1791,7 @@ class Level implements ChunkManager, Metadatable{
 	 *
 	 * @return bool
 	 */
-	public function useItemOn(Vector3 $vector, Item &$item, int $face, float $fx = 0.0, float $fy = 0.0, float $fz = 0.0, Player $player = null) : bool{
+	public function useItemOn(Vector3 $vector, Item &$item, int $face, float $fx = 0.0, float $fy = 0.0, float $fz = 0.0, ?Player $player = null) : bool{
 		$target = $this->getBlock($vector);
 		$block = $target->getSide($face);
 

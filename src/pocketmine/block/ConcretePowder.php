@@ -99,7 +99,7 @@ class ConcretePowder extends Fallable {
         return 0;
     }
 
-    public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null) {
+    public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null) {
         (bool) $concrete = false;
         
         for ((int) $side = 1; $side <= 5; $side++) {

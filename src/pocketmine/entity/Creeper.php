@@ -54,7 +54,7 @@ class Creeper extends Monster{
 		$this->setDataFlag(self::DATA_FLAGS, self::DATA_FLAG_POWERED, $this->isPowered());
 	}
 
-	public function setPowered(bool $powered, Lightning $lightning = null){
+	public function setPowered(bool $powered, ?Lightning $lightning = null){
 		if($lightning != null){
 			$powered = true;
 			$cause = CreeperPowerEvent::CAUSE_LIGHTNING;

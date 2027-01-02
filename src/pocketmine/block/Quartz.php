@@ -51,7 +51,7 @@ class Quartz extends Solid{
 		return $names[$this->meta & 0x03];
 	}
 	
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		if($this->meta === 1 or $this->meta === 2){
 			//Quartz pillar block and chiselled quartz have different orientations
 			$faces = [

@@ -54,7 +54,7 @@ class Hopper extends Transparent{
 		return 3;
 	}
 
-	public function onActivate(Item $item, Player $player = null){
+	public function onActivate(Item $item, ?Player $player = null){
 		if($player instanceof Player){
 			$t = $this->getLevel()->getTile($this);
 			if($t instanceof TileHopper){
@@ -72,7 +72,7 @@ class Hopper extends Transparent{
 		//TODO: Hopper content freezing (requires basic redstone system upgrade)
 	}
 
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		$faces = [
 			0 => 0,
 			1 => 0,

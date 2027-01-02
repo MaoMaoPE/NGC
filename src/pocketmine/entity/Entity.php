@@ -791,7 +791,7 @@ abstract class Entity extends Location implements Metadatable{
 	 * @param Player[]|Player $player
 	 * @param array           $data Properly formatted entity data, defaults to everything
 	 */
-	public function sendData($player, array $data = null){
+	public function sendData($player, ?array $data = null){
 		if(!is_array($player)){
 			$player = [$player];
 		}

@@ -71,7 +71,7 @@ class EndPortalFrame extends Solid implements SolidLight{
 		);
 	}
 
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		$faces = [
 			0 => 3,
 			1 => 0,
@@ -83,7 +83,7 @@ class EndPortalFrame extends Solid implements SolidLight{
 		return true;
 	}
 
-	public function onActivate(Item $item, Player $player = null): bool{
+	public function onActivate(Item $item, ?Player $player = null): bool{
 		if(($this->getDamage() & 0x04) === 0 && $player instanceof Player && $item->getId() === Item::EYE_OF_ENDER){
 			$this->eye = true;
 			$this->setDamage($this->getDamage() + 4);

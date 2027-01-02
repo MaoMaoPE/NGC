@@ -21,6 +21,7 @@ namespace pocketmine\block;
 
 use pocketmine\Player;
 use pocketmine\item\Item;
+use pocketmine\math\Vector3;
 
 class EndRod extends Flowable{
 
@@ -46,7 +47,7 @@ class EndRod extends Flowable{
         return 0;
     }
 
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 			$faces = [
 				0 => 0,
 				1 => 1,

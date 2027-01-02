@@ -1772,7 +1772,7 @@ class Server{
 				$this->logger->warning("Debugging assertions are enabled, this may impact on performance. To disable them, set `zend.assertions = -1` in php.ini.");
 			}
 
-			ini_set('assert.exception', (bool) $this->getProperty("debug.assertions.throw-exception", 0));
+			/* deprecated ini_set('assert.exception', (bool) $this->getProperty("debug.assertions.throw-exception", 0)); */
 
 			if($this->logger instanceof MainLogger){
 				$this->logger->setLogDebug(\pocketmine\DEBUG > 1);

@@ -69,7 +69,7 @@ class FishingHook extends Projectile {
 	 * @param CompoundTag $nbt
 	 * @param Entity|null $shootingEntity
 	 */
-	public function __construct(Level $level, CompoundTag $nbt, Entity $shootingEntity = null) {
+	public function __construct(Level $level, CompoundTag $nbt, ?Entity $shootingEntity = null) {
 		parent::__construct($level, $nbt, $shootingEntity);
 	}
 
