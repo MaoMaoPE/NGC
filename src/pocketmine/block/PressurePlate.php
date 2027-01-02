@@ -51,7 +51,7 @@ class PressurePlate extends RedstoneSource{
 		}
 	}
 
-	public function isActivated(Block $from = null){
+	public function isActivated(?Block $from = null){
 		return ($this->meta == 0) ? false : true;
 	}
 
@@ -94,10 +94,11 @@ class PressurePlate extends RedstoneSource{
 		return false;
 	}*/
 
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		$below = $this->getSide(Vector3::SIDE_DOWN);
-		if($below instanceof Transparent) return;
+		if($below instanceof Transparent) return true;
 		else $this->getLevel()->setBlock($block, $this, true, false);
+		return true;
 	}
 
 	public function onBreak(Item $item){

@@ -53,7 +53,7 @@ class IronDoor extends Door{
 		}
 	}
 
-	public function onActivate(Item $item, Player $player = null){
+	public function onActivate(Item $item, ?Player $player = null){
 		if($player instanceof Player) return true;
 		else return parent::onActivate($item, $player);
 	}

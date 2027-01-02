@@ -48,7 +48,7 @@ class Workbench extends Solid{
 		return Tool::TYPE_AXE;
 	}
 
-	public function onActivate(Item $item, Player $player = null){
+	public function onActivate(Item $item, ?Player $player = null){
 		if($player instanceof Player){
 			if($player->getServer()->limitedCreative and $player->isCreative()) return true;
 			$player->craftingType = Player::CRAFTING_BIG;

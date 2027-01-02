@@ -76,7 +76,7 @@ class Piston extends Solid{
 		return null;
 	}
 	
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		$this->meta = $face;
 		/*switch ($this->meta) {
 			case 2:

@@ -54,7 +54,7 @@ class SignPost extends Transparent{
 	}
 
 
-	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, Player $player = null){
+	public function place(Item $item, Block $block, Block $target, $face, $fx, $fy, $fz, ?Player $player = null){
 		if($face !== 0){
 			$nbt = new CompoundTag("", [
 				"id" => new StringTag("id", Tile::SIGN),
